@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15aa3b97222acab478241b1f416a544d, type: 3}
+  m_Name: ArmoredBug
+  m_EditorClassIdentifier: FrogGame::FrogGame.BugData
+  id: armored_bug
+  displayName: Armored Bug
+  description: Grey shell. Dies in 3 taps.
+  bugSprite: {fileID: 21300000, guid: 21fb2939e2d96ca48823534c13982954, type: 3}
+  animationFrames:
+  - {fileID: 21300000, guid: 21fb2939e2d96ca48823534c13982954, type: 3}
+  - {fileID: 21300000, guid: 1beca08811e554049b462b0372a63814, type: 3}
+  animationFramesPerSecond: 14
+  visualScale: 0.86
+  tint: {r: 1, g: 1, b: 1, a: 1}
+  deathColor: {r: 0.6039216, g: 0.65882355, b: 0.7372549, a: 1}
+  rarity: 1
+  health: 30
+  maximumTaps: 3
+  movementSpeed: 1.2
+  manualTapDamageMultiplier: 1
+  abilities: []
+  biteDamage: 5
+  biteInterval: 1.3
+  spawnWeight: 17
+  firstStage: 4
+  showBossBar: 0
+  ignoredByFrogs: 0
+  baseCoinReward: 5
+  rewards:
+  - reward: {fileID: 11400000, guid: 74a4c07c12505d54b8a19f2b28c2fc0c, type: 2}
+    probability: 0.2
+    minQuantity: 1
+    maxQuantity: 1
+  deathEffect: {fileID: 0}
+  deathShake: 0

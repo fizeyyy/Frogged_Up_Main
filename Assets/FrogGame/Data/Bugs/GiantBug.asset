@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15aa3b97222acab478241b1f416a544d, type: 3}
+  m_Name: GiantBug
+  m_EditorClassIdentifier: FrogGame::FrogGame.BugData
+  id: giant_bug
+  displayName: Giant Beetle
+  description: Slow, huge and hungry. Frogs cannot hurt it, only you can!
+  bugSprite: {fileID: 21300000, guid: 58801c3aa9377e245a3fc82beabd8bd4, type: 3}
+  animationFrames:
+  - {fileID: 21300000, guid: 58801c3aa9377e245a3fc82beabd8bd4, type: 3}
+  - {fileID: 21300000, guid: d50635369b8b8fa468cc56fb73506e0b, type: 3}
+  animationFramesPerSecond: 14
+  visualScale: 3
+  tint: {r: 1, g: 0.62, b: 0.55, a: 1}
+  deathColor: {r: 0.7529412, g: 0.3529412, b: 0.84705883, a: 1}
+  rarity: 3
+  health: 600
+  maximumTaps: 25
+  movementSpeed: 0.34
+  manualTapDamageMultiplier: 1
+  abilities: []
+  biteDamage: 20
+  biteInterval: 1.8
+  spawnWeight: 0
+  firstStage: 1
+  showBossBar: 1
+  isGiant: 1
+  ignoredByFrogs: 1
+  baseCoinReward: 60
+  rewards:
+  - reward: {fileID: 11400000, guid: f7a34467e6ceb5543bd86290870e20e2, type: 2}
+    probability: 1
+    minQuantity: 2
+    maxQuantity: 3
+  - reward: {fileID: 11400000, guid: 74a4c07c12505d54b8a19f2b28c2fc0c, type: 2}
+    probability: 1
+    minQuantity: 2
+    maxQuantity: 4
+  - reward: {fileID: 11400000, guid: f5d91591f0022d443a4194bb61f189ae, type: 2}
+    probability: 0.3
+    minQuantity: 20
+    maxQuantity: 30
+  - reward: {fileID: 11400000, guid: 1760e612c775611468f6435222023de9, type: 2}
+    probability: 0.2
+    minQuantity: 1
+    maxQuantity: 1
+  deathEffect: {fileID: 0}
+  deathShake: 1

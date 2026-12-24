@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f928e097dc1e64f41967626f2e3a99f8, type: 3}
+  m_Name: LongTongues
+  m_EditorClassIdentifier: FrogGame::FrogGame.UpgradeData
+  id: long_tongues
+  displayName: Long Tongues
+  description: Frogs reach further.
+  icon: {fileID: 21300000, guid: 94a9d032e623be143b83630c4bb265b6, type: 3}
+  tab: 2
+  sortOrder: 8
+  costCurrency: {fileID: 11400000, guid: 6bf7c19cdbb817d43b555b5b3f08df51, type: 2}
+  unlockStage: 4
+  baseCost: 5
+  costMultiplier: 1.4
+  stat: 8
+  operation: 1
+  effectPerLevel: 0.08
+  maximumLevel: 20
+  milestones:
+  - level: 4
+    perk: 9
+    title: Long Chain
+    text: all frogs' hits jump once

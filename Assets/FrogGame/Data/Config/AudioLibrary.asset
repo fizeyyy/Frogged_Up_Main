@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a687e9100d08d3144985ee7931246ee6, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: FrogGame::FrogGame.AudioLibrary
+  music: {fileID: 8300000, guid: 3246e321195d1d546b8c7492a0ea926f, type: 3}
+  musicVolume: 0.5
+  sounds:
+  - sound: 0
+    clips:
+    - {fileID: 8300000, guid: fcdf39d5604a5904894a23b12e3eeeb4, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 1
+    clips:
+    - {fileID: 8300000, guid: ee526a0883c68ea499c60b33e2856bbb, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 2
+    clips:
+    - {fileID: 8300000, guid: a7d16f720e580f54d82fc22f4b18a40c, type: 3}
+    volume: 0.4
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 3
+    clips:
+    - {fileID: 8300000, guid: cde64a1f81cb50e40a5119c621d5d10a, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 4
+    clips:
+    - {fileID: 8300000, guid: 008d5dba441f3b243b4a3e81a8ee8093, type: 3}
+    volume: 0.35
+    pitchVariation: 0.08
+    minimumGap: 0.09
+  - sound: 5
+    clips:
+    - {fileID: 8300000, guid: 130326e46baa70e47a6d6eccbd7e12b2, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 6
+    clips:
+    - {fileID: 8300000, guid: f9a13990af8b6494ea9f0d97cdb76afd, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 7
+    clips:
+    - {fileID: 8300000, guid: d0d008391e5bba947a538256a8e5b6d9, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 8
+    clips:
+    - {fileID: 8300000, guid: e45818a5c4adc654ebdc65903c0f07bc, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 9
+    clips:
+    - {fileID: 8300000, guid: 483f9d0b001c9a945afd151bf15b3c6f, type: 3}
+    volume: 0.8
+    pitchVariation: 0.08
+    minimumGap: 0.05
+  - sound: 10
+    clips:
+    - {fileID: 8300000, guid: ce97a0408bc6e5842a7f41a19cefd55b, type: 3}
+    volume: 0.9
+    pitchVariation: 0
+    minimumGap: 0.05

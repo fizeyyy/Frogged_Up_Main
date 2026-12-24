@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe9132645a1e4b0419f523f7ebe05f3d, type: 3}
+  m_Name: CommonFrog
+  m_EditorClassIdentifier: FrogGame::FrogGame.FrogData
+  id: common_frog
+  displayName: Common Frog
+  description: 'Its lick jumps from bug to bug. Best against crowds. Flung: every
+    hit chains.'
+  frogSprite: {fileID: 21300000, guid: bd144b3e9386da742b763f958b50c54d, type: 3}
+  attackSprite: {fileID: 21300000, guid: 0e0d01f0c8355e443892fb61b68c9883, type: 3}
+  flySprite: {fileID: 21300000, guid: cdffbc3199f447d58c19146e31003656, type: 3}
+  idleFrames: []
+  idleFramesPerSecond: 6
+  tongueSprite: {fileID: 0}
+  tongueColor: {r: 1, g: 0.47, b: 0.57, a: 1}
+  shopIcon: {fileID: 0}
+  visualScale: 0.75
+  rarity: 0
+  sortOrder: 0
+  availableInShop: 1
+  purchaseCurrency: {fileID: 0}
+  purchaseCost: 25
+  costGrowthPerOwned: 1.7
+  unlockStage: 1
+  power: 1
+  role: CHAINER
+  roleColor: {r: 0.55, g: 1, b: 0.45, a: 1}
+  baseDamage: 10
+  attackInterval: 1.5
+  attackRange: 7
+  tongueSpeed: 22
+  targeting: 0
+  maximumLifespan: 260
+  coinRewardMultiplier: 1
+  abilityText: Hits jump to 2 more bugs
+  abilities: []
+  auraEffect: {fileID: 0}
+  eatEffect: {fileID: 0}

@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe9132645a1e4b0419f523f7ebe05f3d, type: 3}
+  m_Name: GoldenFrog
+  m_EditorClassIdentifier: FrogGame::FrogGame.FrogData
+  id: golden_frog
+  displayName: Golden Frog
+  description: 'Weak alone. Gold bugs pay triple whoever kills them, so give it strong
+    friends. Flung: gilds the whole path.'
+  frogSprite: {fileID: 21300000, guid: 1868d212f6d4eea4ab2c1eeb3434c794, type: 3}
+  attackSprite: {fileID: 21300000, guid: a2b6b170d1c849048bb193073d838a1d, type: 3}
+  flySprite: {fileID: 21300000, guid: 6af06dc6a61a4840b9eaa0dc60c110ec, type: 3}
+  idleFrames: []
+  idleFramesPerSecond: 6
+  tongueSprite: {fileID: 0}
+  tongueColor: {r: 1, g: 0.47, b: 0.57, a: 1}
+  shopIcon: {fileID: 0}
+  visualScale: 0.75
+  rarity: 3
+  sortOrder: 3
+  availableInShop: 1
+  purchaseCurrency: {fileID: 0}
+  purchaseCost: 3000
+  costGrowthPerOwned: 1.7
+  unlockStage: 10
+  power: 4
+  role: GOLD MAKER
+  roleColor: {r: 1, g: 0.85, b: 0.3, a: 1}
+  baseDamage: 6
+  attackInterval: 1.7
+  attackRange: 8.5
+  tongueSpeed: 22
+  targeting: 0
+  maximumLifespan: 320
+  coinRewardMultiplier: 1
+  abilityText: 'Turns bugs gold: 3x coins'
+  abilities: []
+  auraEffect: {fileID: 9011554034556008347, guid: b15c8f23a4fd13c44b812c2cd4cbe99e, type: 3}
+  eatEffect: {fileID: 0}

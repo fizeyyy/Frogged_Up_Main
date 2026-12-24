@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a87a9fabb8d11d6438ea9f5d77d86dfb, type: 3}
+  m_Name: MasterBalance
+  m_EditorClassIdentifier: FrogGame::FrogGame.MasterBalance
+  secondsPerStage: 60
+  difficulty: 2
+  healthPerStage: 0.02
+  spawnRatePerStage: 0.2
+  bitePerStage: 0.12
+  speedPerStage: 0.03
+  coinsPerStage: 0.005
+  startingSpawnInterval: 0.5
+  maximumSpawnRateMultiplier: 4
+  maximumSpeedMultiplier: 1.5
+  mainFrogHealth: 100
+  dozingFrogSpeed: 0.35
+  hypedFrogSpeed: 1.6
+  hypePerHit: 0.07
+  hypePerSpecialAttack: 0.35
+  hypeFadeSeconds: 7
+  firstGiantDelay: 15
+  giantDelay: 30
+  swarmStage: 4
+  swarmSeconds: 40
+  specialAttacks:
+  - power: 0
+    unlockStage: 2
+    energyCost: 50
+  - power: 1
+    unlockStage: 5
+    energyCost: 60
+  - power: 2
+    unlockStage: 8
+    energyCost: 75
+  - power: 3
+    unlockStage: 12
+    energyCost: 0
+  godSlashCooldown: 90

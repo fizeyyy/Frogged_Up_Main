@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0c6f2b057b94e048ae2fff749e8359e, type: 3}
+  m_Name: GameDatabase
+  m_EditorClassIdentifier: FrogGame::FrogGame.GameDatabase
+  frogs:
+  - {fileID: 11400000, guid: e16adaad6e4499143a18ee0c979d3427, type: 2}
+  - {fileID: 11400000, guid: f55629d5fe270504cadf4f218afac20b, type: 2}
+  - {fileID: 11400000, guid: 9448a50a392a9334fa4dda18b4a4059a, type: 2}
+  - {fileID: 11400000, guid: 1f36ee68625a87b41883efd348bad143, type: 2}
+  - {fileID: 11400000, guid: a7f991749479bb14a84336860129d263, type: 2}
+  bugs:
+  - {fileID: 11400000, guid: bb5b58f72dc95294fa883551f1172853, type: 2}
+  - {fileID: 11400000, guid: 0b4df3cd8274c684cbaf03779091b98f, type: 2}
+  - {fileID: 11400000, guid: d0624c2979257ac47b9146589f52d326, type: 2}
+  - {fileID: 11400000, guid: 9a711bfcae22892449b8f840ca7e8ea8, type: 2}
+  - {fileID: 11400000, guid: 4f12ae2a2e07276448bd87400d0c8bd8, type: 2}
+  - {fileID: 11400000, guid: cfe796dc43f6c364b91f8fae55d4d668, type: 2}
+  rewards:
+  - {fileID: 11400000, guid: 1760e612c775611468f6435222023de9, type: 2}
+  - {fileID: 11400000, guid: f5d91591f0022d443a4194bb61f189ae, type: 2}
+  - {fileID: 11400000, guid: afd00948128abf84b95cab46b2e2877e, type: 2}
+  - {fileID: 11400000, guid: 74a4c07c12505d54b8a19f2b28c2fc0c, type: 2}
+  - {fileID: 11400000, guid: f7a34467e6ceb5543bd86290870e20e2, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: 9391a7661c06220408402a7a1033efc3, type: 2}
+  - {fileID: 11400000, guid: 8532f3c64d1b2ac428b59ec4e171cb97, type: 2}
+  - {fileID: 11400000, guid: da33eefbac6279443875c3e71e3e8620, type: 2}
+  - {fileID: 11400000, guid: 3a7c9d827918a7a49a0e7898e3dc25ca, type: 2}
+  - {fileID: 11400000, guid: 3e1699e7d257963448fed5235ac93224, type: 2}
+  - {fileID: 11400000, guid: 64d1259fad362994ab378b84e63f88ba, type: 2}
+  - {fileID: 11400000, guid: 7d5f4519a7826544d80b598f2c018227, type: 2}
+  - {fileID: 11400000, guid: 75c00821bedfe6c498ca4972d01af1cf, type: 2}
+  - {fileID: 11400000, guid: 8b98bd705f0a5e648b25c54a2e8830ef, type: 2}
+  - {fileID: 11400000, guid: e37cc91be522a724e8e9e2911eeaac73, type: 2}
+  - {fileID: 11400000, guid: f8a5602d32e72454691c80c53942f53f, type: 2}
+  - {fileID: 11400000, guid: 6b0eb726259dbe2469587919178506a6, type: 2}
+  - {fileID: 11400000, guid: 61e6898fcbd3c5c4292c7fae67a59f0a, type: 2}
+  currencies:
+  - {fileID: 11400000, guid: 3d8c4369e997a1d44b51ff287b4fbda0, type: 2}
+  - {fileID: 11400000, guid: 87fb498a73e6b8e4ba5bd9703254919a, type: 2}
+  - {fileID: 11400000, guid: ab45bcbb6dc47964a8fb7fedfe8aac8f, type: 2}
+  - {fileID: 11400000, guid: 6bf7c19cdbb817d43b555b5b3f08df51, type: 2}

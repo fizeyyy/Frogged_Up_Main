@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47fc2ad4046afcc46a116010760b5672, type: 3}
+  m_Name: CoinShower
+  m_EditorClassIdentifier: FrogGame::FrogGame.RewardData
+  id: coin_shower
+  displayName: Coin Shower
+  description: A burst of bonus coins.
+  icon: {fileID: 0}
+  showPopup: 0
+  kind: 0
+  currency: {fileID: 11400000, guid: 3d8c4369e997a1d44b51ff287b4fbda0, type: 2}
+  affectedByCoinMultipliers: 1
+  coinMultiplier: 2

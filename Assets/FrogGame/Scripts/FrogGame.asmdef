@@ -1,0 +1,6 @@
+{
+    "name": "FrogGame",
+    "rootNamespace": "FrogGame",
+    "references": ["Unity.TextMeshPro", "Unity.InputSystem", "UnityEngine.UI"],
+    "autoReferenced": true
+}

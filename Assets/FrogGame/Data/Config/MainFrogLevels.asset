@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01d331ad7fbd2e64f9aad9b1258d45b0, type: 3}
+  m_Name: MainFrogLevels
+  m_EditorClassIdentifier: FrogGame::FrogGame.MainFrogLevels
+  costCurrency: {fileID: 11400000, guid: 87fb498a73e6b8e4ba5bd9703254919a, type: 2}
+  levels:
+  - title: Hero Frog
+    unlockStage: 1
+    cost: 0
+    damageMultiplier: 1
+    healthMultiplier: 1
+    idleFrames:
+    - {fileID: 21300000, guid: 20c86c9822e541a8a8459b5040958a07, type: 3}
+    - {fileID: 21300000, guid: 82543423f2854fb79b59f9d9ef990216, type: 3}
+    - {fileID: 21300000, guid: 5d59345ae1c14844b55e13704d4db00b, type: 3}
+    - {fileID: 21300000, guid: 6e22810c82e347f2a89ec1bd8f3d14fd, type: 3}
+    - {fileID: 21300000, guid: 8fe00d4d75b444d8b182b112375fb3fd, type: 3}
+    attackFrames:
+    - {fileID: 21300000, guid: 379048b429724451b240f9dafa28c26e, type: 3}
+    - {fileID: 21300000, guid: 1a4ff35b2db6463d8bc0b2301cf3fc19, type: 3}
+    - {fileID: 21300000, guid: e55bf1db859d4a0886c3500d4c790793, type: 3}
+    - {fileID: 21300000, guid: 42f6668f1fe043af83bd4ddcdba35a5e, type: 3}
+    - {fileID: 21300000, guid: ba81f1343032481fa7e47b2b8d791fae, type: 3}
+  - title: Squire Frog
+    unlockStage: 4
+    cost: 5
+    damageMultiplier: 1.5
+    healthMultiplier: 1.3
+    idleFrames:
+    - {fileID: 21300000, guid: efeba8fe48539aa428d9c1f6e48fa8f0, type: 3}
+    - {fileID: 21300000, guid: 48b4abb6cce6b134e97539bd54b5eec5, type: 3}
+    - {fileID: 21300000, guid: d0721242f4ef36d479a335453d30f079, type: 3}
+    - {fileID: 21300000, guid: d4ba90906f788404f90f4d8cdd51a572, type: 3}
+    - {fileID: 21300000, guid: 5472463754b211a458bfccf7ce99b9f1, type: 3}
+    attackFrames:
+    - {fileID: 21300000, guid: 325725c2dbb6913408493414c97b7448, type: 3}
+    - {fileID: 21300000, guid: cab17dac48aa99d4a84e432403a3423d, type: 3}
+    - {fileID: 21300000, guid: c34a9b35a2b0ea143ad21b034d6554fc, type: 3}
+    - {fileID: 21300000, guid: 0326150c4474dc84ba305b9de7c13264, type: 3}
+    - {fileID: 21300000, guid: d2198cfab33a6554bb606a67d6da75f4, type: 3}
+  - title: Knight Frog
+    unlockStage: 8
+    cost: 12
+    damageMultiplier: 2.2
+    healthMultiplier: 1.7
+    idleFrames:
+    - {fileID: 21300000, guid: 784978910e48039408f9db6f5add5bf0, type: 3}
+    - {fileID: 21300000, guid: 33219346607ebe348915a1f659657a54, type: 3}
+    - {fileID: 21300000, guid: c33368899ac057c439ec102b9a974550, type: 3}
+    - {fileID: 21300000, guid: 825e0873e6f5b0b4890ebee90b96a3db, type: 3}
+    - {fileID: 21300000, guid: 76064ea319412894bbc5d67bf22cc8c9, type: 3}
+    attackFrames:
+    - {fileID: 21300000, guid: 02a2d9516d0dd504aa4b4541dcee188b, type: 3}
+    - {fileID: 21300000, guid: db95e2990792b28438fab4af06b0fa0f, type: 3}
+    - {fileID: 21300000, guid: cc96c1fb4543f4642965b474778a2982, type: 3}
+    - {fileID: 21300000, guid: 9896192df7a6c054fb496002a61cd4c8, type: 3}
+    - {fileID: 21300000, guid: d4d2884046b83bb45a97632f7de6b408, type: 3}
+  - title: Winged Frog
+    unlockStage: 13
+    cost: 20
+    damageMultiplier: 3.2
+    healthMultiplier: 2.2
+    idleFrames:
+    - {fileID: 21300000, guid: d79878d7b4ce1014b935da5b80a045ec, type: 3}
+    - {fileID: 21300000, guid: b4f7c920ce6386145a2588a8e9990320, type: 3}
+    - {fileID: 21300000, guid: f4f22c026d4a2f1419796c1578da1850, type: 3}
+    - {fileID: 21300000, guid: 2fe0f29e70d4acf42822b0d044200b5b, type: 3}
+    - {fileID: 21300000, guid: b8a380970d867844da5f859b48e3edf6, type: 3}
+    attackFrames:
+    - {fileID: 21300000, guid: 759a444cb61086841b3bb2a444b4b258, type: 3}
+    - {fileID: 21300000, guid: 601b996a7444c12458e9cb6149da1286, type: 3}
+    - {fileID: 21300000, guid: 87fd9593594ae084cadc4ce93466a4ae, type: 3}
+    - {fileID: 21300000, guid: 702d6ad6e58570545b9f51a91b62ae86, type: 3}
+    - {fileID: 21300000, guid: f770fa46916c6d44c95be70ee588aedc, type: 3}
+  - title: Legendary Frog
+    unlockStage: 20
+    cost: 30
+    damageMultiplier: 4.5
+    healthMultiplier: 3
+    idleFrames:
+    - {fileID: 21300000, guid: 9a44d2eb988814a4a8519174a262609c, type: 3}
+    - {fileID: 21300000, guid: 9fe350e27c657fc4d9feae661e56fda9, type: 3}
+    - {fileID: 21300000, guid: ca7c64fa3cd94a44aaab3e5d3edfb953, type: 3}
+    - {fileID: 21300000, guid: 27b16ea024df3f340a7e0695da3a0069, type: 3}
+    - {fileID: 21300000, guid: 6226f2460cf22e049b981d76aa472bd9, type: 3}
+    attackFrames:
+    - {fileID: 21300000, guid: c82c8862cec6e25469444052a85fa64d, type: 3}
+    - {fileID: 21300000, guid: fab6233f9512abd468da423261a2efdc, type: 3}
+    - {fileID: 21300000, guid: 1acfe5ff096b24945b7098d1004fa085, type: 3}
+    - {fileID: 21300000, guid: fc2a5b25ae4ff3c45883902dc8607126, type: 3}
+    - {fileID: 21300000, guid: 2d90259ecade6dd4c86c07325a5359d7, type: 3}

@@ -1,0 +1,23 @@
+# Unity generated
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/.utmp/
+/MemoryCaptures/
+*.csproj
+*.sln
+*.slnx
+*.user
+.vs/
+.idea/
+.vscode/
+*.apk
+*.aab
+# Large videos, kept on disk only
+/Recordings/
+# Machine-local Claude settings
+.claude/settings.local.json

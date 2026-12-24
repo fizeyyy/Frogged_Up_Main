@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f928e097dc1e64f41967626f2e3a99f8, type: 3}
+  m_Name: LuckyPond
+  m_EditorClassIdentifier: FrogGame::FrogGame.UpgradeData
+  id: lucky_pond
+  displayName: Lucky Pond
+  description: Special rewards drop more often.
+  icon: {fileID: 21300000, guid: c49de3bdc2d7e354fb24668ae9c5749c, type: 3}
+  tab: 2
+  sortOrder: 10
+  costCurrency: {fileID: 11400000, guid: 87fb498a73e6b8e4ba5bd9703254919a, type: 2}
+  unlockStage: 9
+  baseCost: 8
+  costMultiplier: 1.6
+  stat: 10
+  operation: 1
+  effectPerLevel: 0.1
+  maximumLevel: 15

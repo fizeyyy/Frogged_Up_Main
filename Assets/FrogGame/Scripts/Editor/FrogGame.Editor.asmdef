@@ -1,0 +1,7 @@
+{
+    "name": "FrogGame.Editor",
+    "rootNamespace": "FrogGame.EditorTools",
+    "references": ["FrogGame"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

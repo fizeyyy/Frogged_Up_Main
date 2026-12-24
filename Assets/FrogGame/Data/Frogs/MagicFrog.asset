@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe9132645a1e4b0419f523f7ebe05f3d, type: 3}
+  m_Name: MagicFrog
+  m_EditorClassIdentifier: FrogGame::FrogGame.FrogData
+  id: magic_frog
+  displayName: Magic Frog
+  description: 'Stops bugs in their tracks so others can shatter them. Slows bosses.
+    Flung: freezes everything it passes.'
+  frogSprite: {fileID: 21300000, guid: 9ae0852fd74a630449061a56a48732a9, type: 3}
+  attackSprite: {fileID: 21300000, guid: f23b62e4b56f9f84a8bb3fed032c5c42, type: 3}
+  flySprite: {fileID: 21300000, guid: f0a9e031760749749b0da78353169407, type: 3}
+  idleFrames: []
+  idleFramesPerSecond: 6
+  tongueSprite: {fileID: 0}
+  tongueColor: {r: 0.8980392, g: 0.54509807, b: 1, a: 1}
+  shopIcon: {fileID: 0}
+  visualScale: 0.75
+  rarity: 4
+  sortOrder: 4
+  availableInShop: 1
+  purchaseCurrency: {fileID: 0}
+  purchaseCost: 8000
+  costGrowthPerOwned: 1.7
+  unlockStage: 14
+  power: 5
+  role: FREEZER
+  roleColor: {r: 0.8, g: 0.6, b: 1, a: 1}
+  baseDamage: 9
+  attackInterval: 2.3
+  attackRange: 8.5
+  tongueSpeed: 22
+  targeting: 3
+  maximumLifespan: 320
+  coinRewardMultiplier: 1
+  abilityText: 'Freezes bugs: +50% damage taken'
+  abilities:
+  - type: 0
+    chance: 1
+    value: 2
+    radius: 1.5
+    bonusReward:
+      reward: {fileID: 11400000, guid: afd00948128abf84b95cab46b2e2877e, type: 2}
+      probability: 0.15
+      minQuantity: 20
+      maxQuantity: 40
+  - type: 0
+    chance: 1
+    value: 2
+    radius: 1.5
+    bonusReward:
+      reward: {fileID: 11400000, guid: f7a34467e6ceb5543bd86290870e20e2, type: 2}
+      probability: 0.02
+      minQuantity: 1
+      maxQuantity: 1
+  - type: 0
+    chance: 1
+    value: 2
+    radius: 1.5
+    bonusReward:
+      reward: {fileID: 11400000, guid: f5d91591f0022d443a4194bb61f189ae, type: 2}
+      probability: 0.01
+      minQuantity: 10
+      maxQuantity: 15
+  auraEffect: {fileID: 1029476959196531891, guid: b60d8466ae8d68d44b78c23d55ecb852, type: 3}
+  eatEffect: {fileID: 0}

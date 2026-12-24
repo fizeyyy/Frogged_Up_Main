@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f928e097dc1e64f41967626f2e3a99f8, type: 3}
+  m_Name: FrogCapacity
+  m_EditorClassIdentifier: FrogGame::FrogGame.UpgradeData
+  id: frog_capacity
+  displayName: Frog Capacity
+  description: Unlocks another spot on the dock.
+  icon: {fileID: 21300000, guid: def1793454390694cae88a54a81c5fdc, type: 3}
+  tab: 1
+  sortOrder: 7
+  costCurrency: {fileID: 0}
+  unlockStage: 2
+  baseCost: 150
+  costMultiplier: 3
+  stat: 7
+  operation: 0
+  effectPerLevel: 1
+  maximumLevel: 0
