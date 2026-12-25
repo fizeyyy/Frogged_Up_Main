@@ -39,10 +39,12 @@ namespace FrogGame
             }
         }
 
-        public void Initialize(GameEvents events)
+        /// <summary>Loads the library and starts the music. Other games can call Play themselves after this.</summary>
+        public void Setup()
         {
             soundVolume = PlayerPrefs.GetFloat(SoundKey, 0.8f);
             MusicVolume = PlayerPrefs.GetFloat(MusicKey, 0.6f);
+            UIButtonFeedback.Clicked += PlayClick;
             if (library == null) return;
 
             foreach (AudioLibrary.Entry entry in library.sounds) entries[entry.sound] = entry;
@@ -52,6 +54,12 @@ namespace FrogGame
                 musicSource.loop = true;
                 musicSource.Play();
             }
+        }
+
+        public void Initialize(GameEvents events)
+        {
+            Setup();
+            if (library == null) return;
 
             events.OnBugTapped += (_, __) => Play(SoundId.BugTap);
             events.OnBugKilled += info => Play(info.frog != null ? SoundId.BugEaten : SoundId.BugDeath);
@@ -67,7 +75,6 @@ namespace FrogGame
             events.OnFrogPurchased += _ => Play(SoundId.FrogPurchased);
             events.OnFrogDied += _ => Play(SoundId.FrogDeath);
             events.OnUpgradePurchased += (_, __) => Play(SoundId.UpgradePurchased);
-            UIButtonFeedback.Clicked += PlayClick;
         }
 
         private void OnDestroy() => UIButtonFeedback.Clicked -= PlayClick;

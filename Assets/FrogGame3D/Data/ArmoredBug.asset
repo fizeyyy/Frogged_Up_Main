@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11418021a58666f4a8ec813dfcf72962, type: 3}
+  m_Name: ArmoredBug
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.EnemyData
+  displayName: Stag Beetle
+  prefab: {fileID: 4469280682430524710, guid: d9b308f903461c2499f02f8453e5e580, type: 3}
+  isGiant: 0
+  moveSpeed: 2.1
+  speedVariation: 0.12
+  turnSpeed: 220
+  bodyRadius: 0.72
+  maximumHealth: 70
+  knockbackResistance: 0.65
+  deathColor: {r: 0.627451, g: 0.54901963, b: 0.5176471, a: 1}
+  attackDamage: 8
+  attackInterval: 1.3
+  attackWindup: 0.25
+  attackReach: 0.9
+  experience: 4
+  coins: 3
+  coinChance: 0.7
+  pieces: 1

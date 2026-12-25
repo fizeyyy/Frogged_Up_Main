@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11418021a58666f4a8ec813dfcf72962, type: 3}
+  m_Name: SpiderArcher
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.EnemyData
+  displayName: Spider Archer
+  prefab: {fileID: 8151042091495195736, guid: 4d528cdaa5a9541489df1dfbeae58bec, type: 3}
+  isGiant: 1
+  moveSpeed: 2.4
+  speedVariation: 0
+  turnSpeed: 160
+  bodyRadius: 1.2
+  maximumHealth: 14500
+  knockbackResistance: 1
+  deathColor: {r: 0.9490196, g: 0.6627451, b: 0.22745098, a: 1}
+  attackDamage: 5
+  attackInterval: 1.4
+  attackWindup: 0.4
+  attackReach: 0.5
+  experience: 45
+  coins: 180
+  coinChance: 1
+  pieces: 10

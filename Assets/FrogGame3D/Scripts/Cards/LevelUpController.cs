@@ -1,0 +1,84 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FroggedUp
+{
+    /// <summary>Pauses the run at a level-up, offers cards and applies the chosen one. Several level-ups follow each other.</summary>
+    public class LevelUpController : MonoBehaviour
+    {
+        [SerializeField] private CardLibrary library;
+        [SerializeField] private LevelUpPanel panel;
+
+        private readonly List<RunCard> offer = new List<RunCard>();
+        private ExperienceSystem experience;
+        private CardContext context;
+        private int waiting;
+        private float previousTimeScale = 1;
+
+        public CardDeck Deck { get; private set; }
+        public IReadOnlyList<RunCard> Offer => offer;
+        /// <summary>The run stands still while cards are shown.</summary>
+        public bool IsOpen { get; private set; }
+
+        public event Action Opened;
+        public event Action<RunCard> Chosen;
+
+        public void Initialize(ExperienceSystem experienceSystem, CardContext cardContext)
+        {
+            experience = experienceSystem;
+            context = cardContext;
+            Deck = new CardDeck(library);
+            experience.LeveledUp += () => waiting++;
+            panel.Initialize(Choose);
+        }
+
+        /// <summary>Called at the end of a frame, so a level-up never interrupts other systems halfway.</summary>
+        public void Tick()
+        {
+            if (IsOpen || waiting == 0 || !context.Health.IsAlive) return;
+            IsOpen = true;
+            previousTimeScale = Time.timeScale;
+            Time.timeScale = 0;
+            ShowNext();
+        }
+
+        /// <param name="index">Position in the offer.</param>
+        public void Choose(int index)
+        {
+            if (!IsOpen || index < 0 || index >= offer.Count) return;
+            RunCard card = offer[index];
+            Deck.Take(card, context);
+            Chosen?.Invoke(card);
+            if (waiting > 0) ShowNext();
+            else Close();
+        }
+
+        private void ShowNext()
+        {
+            // The level this offer belongs to, when several came at once.
+            int level = experience.Level - waiting + 1;
+            waiting--;
+            Deck.Deal(level, panel.Choices, offer);
+            if (offer.Count == 0)
+            {
+                Close();
+                return;
+            }
+            panel.Show(level, offer, Deck);
+            Opened?.Invoke();
+        }
+
+        private void Close()
+        {
+            IsOpen = false;
+            Time.timeScale = previousTimeScale;
+            panel.Hide();
+        }
+
+        private void OnDestroy()
+        {
+            if (IsOpen) Time.timeScale = previousTimeScale;
+        }
+    }
+}

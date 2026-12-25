@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/FrogGame3D/Scenes/Menu.unity
+    guid: 2b0d46fe6099a9d45b588774e3502c60
+  - enabled: 1
+    path: Assets/FrogGame3D/Scenes/Pond3D.unity
+    guid: 8fd4e3ad7bf71af468ff4492958f604d
+  - enabled: 0
     path: Assets/FrogGame/Scenes/Main.unity
     guid: a373a2820d976c84ca1cae0edafdb66d
   m_configObjects:

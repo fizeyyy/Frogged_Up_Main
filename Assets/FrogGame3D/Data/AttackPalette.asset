@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d1a7c39d3223454a9513d7a6e29cc4d, type: 3}
+  m_Name: AttackPalette
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.AttackPalette
+  entries:
+  - label: SWORDS
+    icon: {fileID: 21300000, guid: 39c2be0585095a549bf460919608a563, type: 3}
+    color: {r: 1, g: 1, b: 1, a: 1}
+  - label: TONGUES
+    icon: {fileID: 21300000, guid: 72cf7c93d7e27bf49bdda244f676b2f4, type: 3}
+    color: {r: 1, g: 0.56078434, b: 0.6901961, a: 1}
+  - label: SHURIKENS
+    icon: {fileID: 21300000, guid: f3b53e77d1f08f141a65bee1e0d7e098, type: 3}
+    color: {r: 0.3529412, g: 0.65882355, b: 1, a: 1}
+  - label: EXPLOSIONS
+    icon: {fileID: 21300000, guid: eda3d68e388dec04bbe492873f241bd0, type: 3}
+    color: {r: 1, g: 0.627451, b: 0.2509804, a: 1}
+  - label: FROST
+    icon: {fileID: 21300000, guid: 6d9798bbd62780046a8b3b84eafc45e0, type: 3}
+    color: {r: 0.43529412, g: 0.9490196, b: 1, a: 1}
+  - label: GOD SLASH
+    icon: {fileID: 21300000, guid: 539baa784d833c9478a2e62af7d3359a, type: 3}
+    color: {r: 1, g: 0.85882354, b: 0.34901962, a: 1}

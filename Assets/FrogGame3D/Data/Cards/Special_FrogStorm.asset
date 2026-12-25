@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 915f58782a9e97e48bc015b8fec1b92c, type: 3}
+  m_Name: Special_FrogStorm
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.SpecialCard
+  title: Frog Storm
+  icon: {fileID: 21300000, guid: d24db4435b6a29040a2fb60445de0622, type: 3}
+  category: 3
+  weight: 1
+  minimumHeroLevel: 4
+  requiresAny:
+  - {fileID: 11400000, guid: cfaf2a0c1d3242c4db07ce3a490f4217, type: 2}
+  - {fileID: 11400000, guid: 2bd3946dd579b874ab68e88ac3d08151, type: 2}
+  - {fileID: 11400000, guid: 1316cb755bc85234490640996eedafd2, type: 2}
+  - {fileID: 11400000, guid: 8106a4d77a789e0458f5d8fe081266ca, type: 2}
+  - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
+  special: 2
+  unlockText: Now and then all frogs leap into the swarm and crash down
+  upgradeText: +30% crash damage
+  maximumLevel: 5

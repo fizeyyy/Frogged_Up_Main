@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace FroggedUp
+{
+    /// <summary>All helper frogs of this run and their places around the hero.</summary>
+    public class HelperSquad : MonoBehaviour
+    {
+        [Header("Formation (rings around the hero)")]
+        [SerializeField, Min(1)] private int innerPlaces = 5;
+        [SerializeField, Min(0.5f)] private float innerRadius = 2.1f;
+        [SerializeField, Min(0.5f)] private float outerRadius = 3.4f;
+        [Tooltip("Seconds of the hero's movement the frogs jump ahead, so they do not trail behind.")]
+        [SerializeField, Min(0)] private float lead = 0.3f;
+
+        private readonly List<HelperFrog> frogs = new List<HelperFrog>();
+        private CombatServices services;
+        private PlayerMotor player;
+        private Arena arena;
+
+        public IReadOnlyList<HelperFrog> Frogs => frogs;
+        /// <summary>Attack speed of all frogs for a while. 1 = normal.</summary>
+        public float AttackBoost { get; set; } = 1;
+        /// <summary>A frog joined.</summary>
+        public event Action<HelperFrog> Joined;
+
+        public void Initialize(CombatServices combat, PlayerMotor hero, Arena pond)
+        {
+            services = combat;
+            player = hero;
+            arena = pond;
+        }
+
+        public int Count(HelperFrogData data)
+        {
+            int count = 0;
+            foreach (HelperFrog frog in frogs)
+                if (frog.Data == data) count++;
+            return count;
+        }
+
+        public bool CanAdd(HelperFrogData data) => Count(data) < data.maximumCount;
+
+        /// <summary>The first frog of a kind unlocks it; further ones strengthen it. Returns false at the maximum.</summary>
+        public bool Add(HelperFrogData data)
+        {
+            if (!CanAdd(data)) return false;
+            HelperFrog frog = Instantiate(data.prefab, transform);
+            frogs.Add(frog);
+            frog.Initialize(data, services, arena, arena.Clamp(GetPlace(frogs.Count - 1), 0.5f));
+            Joined?.Invoke(frog);
+            return true;
+        }
+
+        /// <param name="mayAttack">When false, frogs only finish what they have started.</param>
+        public void Tick(float deltaTime, bool mayAttack)
+        {
+            for (int i = 0; i < frogs.Count; i++) frogs[i].Tick(arena.Clamp(GetPlace(i), 0.5f), deltaTime, mayAttack ? AttackBoost : 0);
+        }
+
+        /// <summary>Evenly spread, starting behind the hero. The outer ring fills up once the inner one is full.</summary>
+        private Vector3 GetPlace(int index)
+        {
+            bool inner = index < innerPlaces;
+            int places = inner ? Mathf.Min(innerPlaces, frogs.Count) : frogs.Count - innerPlaces;
+            float angle = 180 + (inner ? index : index - innerPlaces) * 360f / Mathf.Max(1, places) + (places == 2 ? 90 : 0) + (inner ? 0 : 18);
+            Vector3 offset = Quaternion.Euler(0, angle, 0) * Vector3.forward * (inner ? innerRadius : outerRadius);
+            return player.Position + player.Velocity * lead + offset;
+        }
+    }
+}

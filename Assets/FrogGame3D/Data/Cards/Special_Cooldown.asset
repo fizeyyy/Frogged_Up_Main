@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
+  m_Name: Special_Cooldown
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
+  title: Battle Rhythm
+  icon: {fileID: 21300000, guid: 2a8fc1cc0f3c6fe42959cada8f2f5d91, type: 3}
+  category: 3
+  weight: 0.8
+  minimumHeroLevel: 1
+  requiresAny:
+  - {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
+  - {fileID: 11400000, guid: 131809a46eae9794384e934d7162b2ef, type: 2}
+  - {fileID: 11400000, guid: 993f2bb53ea60814bbf7b27f3566ff8d, type: 2}
+  stat: 14
+  amount: 0.15
+  description: Automatic specials recharge {0}% faster
+  maximumLevel: 4

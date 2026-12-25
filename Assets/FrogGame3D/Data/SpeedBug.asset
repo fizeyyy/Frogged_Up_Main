@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11418021a58666f4a8ec813dfcf72962, type: 3}
+  m_Name: SpeedBug
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.EnemyData
+  displayName: Fly
+  prefab: {fileID: 4683055117504839666, guid: 4fc25870854eec8459a671994a9c45ff, type: 3}
+  isGiant: 0
+  moveSpeed: 4.6
+  speedVariation: 0.12
+  turnSpeed: 300
+  bodyRadius: 0.46
+  maximumHealth: 9
+  knockbackResistance: 0
+  deathColor: {r: 0.42352942, g: 0.46666667, b: 0.6392157, a: 1}
+  attackDamage: 3
+  attackInterval: 0.8
+  attackWindup: 0.13
+  attackReach: 0.6
+  experience: 1
+  coins: 2
+  coinChance: 0.4
+  pieces: 1

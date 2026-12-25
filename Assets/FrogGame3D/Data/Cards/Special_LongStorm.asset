@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
+  m_Name: Special_LongStorm
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
+  title: Long Storm
+  icon: {fileID: 21300000, guid: 125e3fd6c10b76744bdf28fb6a8164db, type: 3}
+  category: 3
+  weight: 0.6
+  minimumHeroLevel: 8
+  requiresAny:
+  - {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
+  stat: 15
+  amount: 1
+  description: Blade Storm lasts twice as long
+  maximumLevel: 1
