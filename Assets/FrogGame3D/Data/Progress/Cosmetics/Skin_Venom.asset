@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51474e7052c464b4091aec8b520cf792, type: 3}
+  m_Name: Skin_Venom
+  m_EditorClassIdentifier: 
+  id: skin_venom
+  displayName: Purple Frog
+  description: Skin
+  icon: {fileID: 21300000, guid: cf6ed4d1230084e4aa04970a696c2821, type: 3}
+  iconColor: {r: 1, g: 1, b: 1, a: 1}
+  rarity: 2
+  slot: 0
+  color: {r: 0.5568628, g: 0.30980393, b: 0.8156863, a: 1}
+  secondColor: {r: 0.8509804, g: 0.9411765, b: 0.4392157, a: 1}
+  hat: {fileID: 0}
+  startsOwned: 0
+  price:
+    currency: 0
+    amount: 900

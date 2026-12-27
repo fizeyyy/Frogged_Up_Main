@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 915f58782a9e97e48bc015b8fec1b92c, type: 3}
   m_Name: Special_WarCry
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.SpecialCard
-  title: War Cry
+  title: Big Croak
   icon: {fileID: 21300000, guid: a14becebe46c75c48812b8fd5bd3df92, type: 3}
   category: 3
   weight: 1
@@ -24,6 +24,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8106a4d77a789e0458f5d8fe081266ca, type: 2}
   - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
   special: 1
-  unlockText: Now and then your shout makes all frogs attack twice as fast
-  upgradeText: Your frogs attack even faster, and for longer
+  unlockText: Every so often your frogs attack twice as fast
+  upgradeText: Faster still, and it lasts longer
   maximumLevel: 5

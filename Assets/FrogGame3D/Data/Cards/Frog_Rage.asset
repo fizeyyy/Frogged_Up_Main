@@ -19,5 +19,5 @@ MonoBehaviour:
   minimumHeroLevel: 1
   requiresAny: []
   frog: {fileID: 11400000, guid: 6a7e7cd6ee8b00c42a65470c70b9e105, type: 2}
-  unlockText: Lobs bombs into crowds and blows bugs away
-  furtherText: One more joins you
+  unlockText: Throws bombs
+  furtherText: One more of them

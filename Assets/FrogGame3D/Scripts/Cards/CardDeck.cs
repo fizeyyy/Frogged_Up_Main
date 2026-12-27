@@ -10,7 +10,14 @@ namespace FroggedUp
         private readonly Dictionary<RunCard, int> levels = new Dictionary<RunCard, int>();
         private readonly List<RunCard> candidates = new List<RunCard>();
 
-        public CardDeck(CardLibrary cardLibrary) => library = cardLibrary;
+        private readonly System.Predicate<RunCard> allowed;
+
+        /// <param name="isAllowed">Cards for which this is false never appear, such as frogs the player has not equipped.</param>
+        public CardDeck(CardLibrary cardLibrary, System.Predicate<RunCard> isAllowed)
+        {
+            library = cardLibrary;
+            allowed = isAllowed;
+        }
 
         public int GetLevel(RunCard card) => levels.TryGetValue(card, out int level) ? level : 0;
 
@@ -45,7 +52,7 @@ namespace FroggedUp
 
         public bool IsAvailable(RunCard card, int heroLevel)
         {
-            if (card.weight <= 0 || heroLevel < card.minimumHeroLevel || GetLevel(card) >= card.MaximumLevel) return false;
+            if (!allowed(card) || card.weight <= 0 || heroLevel < card.minimumHeroLevel || GetLevel(card) >= card.MaximumLevel) return false;
             if (card.requiresAny.Count == 0) return true;
             foreach (RunCard required in card.requiresAny)
                 if (GetLevel(required) > 0) return true;

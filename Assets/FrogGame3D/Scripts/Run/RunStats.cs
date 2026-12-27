@@ -8,11 +8,13 @@ namespace FroggedUp
         SwordDamage, AttackSpeed, SwordRange, CriticalChance, MaximumHealth, MoveSpeed,
         FrogDamage, FrogAttackSpeed,
         ShurikenDamage, ShurikenCount, Area, Knockback, FreezeDuration, Chains,
-        SpecialSpeed, StormDuration, GodCharge
+        SpecialSpeed, StormDuration, GodCharge,
+        CoinGain
     }
 
     /// <summary>
-    /// The upgrades of this run. Starts empty every time and is never saved, so permanent progress stays separate.
+    /// The upgrades of this run. Starts empty every time and is never saved. The bought upgrades of PlayerAccount are added at the start,
+    /// cards during the run.
     /// </summary>
     public class RunStats
     {

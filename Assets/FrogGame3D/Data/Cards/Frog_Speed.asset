@@ -19,5 +19,5 @@ MonoBehaviour:
   minimumHeroLevel: 1
   requiresAny: []
   frog: {fileID: 11400000, guid: 508de11b026b63e4f8d8d4636a438458, type: 2}
-  unlockText: Throws shurikens that pierce three bugs
-  furtherText: One more joins you
+  unlockText: Shurikens go through three bugs
+  furtherText: One more of them

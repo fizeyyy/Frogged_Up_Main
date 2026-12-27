@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Frog_Training
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Frog Training
+  title: Mean Frogs
   icon: {fileID: 21300000, guid: 104ec39abd2c8e34aa0417b22f3faa3b, type: 3}
   category: 0
   weight: 0.9
@@ -25,5 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
   stat: 6
   amount: 0.15
-  description: All helper frogs deal +{0}% damage
+  description: 'Frogs deal +{0}% damage'
   maximumLevel: 5

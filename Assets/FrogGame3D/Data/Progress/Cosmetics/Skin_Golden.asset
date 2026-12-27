@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51474e7052c464b4091aec8b520cf792, type: 3}
+  m_Name: Skin_Golden
+  m_EditorClassIdentifier: 
+  id: skin_golden
+  displayName: Golden Toad
+  description: Skin
+  icon: {fileID: 21300000, guid: 788d21f0c6d7f3446b822c335440921c, type: 3}
+  iconColor: {r: 1, g: 1, b: 1, a: 1}
+  rarity: 4
+  slot: 0
+  color: {r: 1, g: 0.7607843, b: 0.18039216, a: 1}
+  secondColor: {r: 1, g: 0.9411765, b: 0.6901961, a: 1}
+  hat: {fileID: 0}
+  startsOwned: 0
+  price:
+    currency: 1
+    amount: 120

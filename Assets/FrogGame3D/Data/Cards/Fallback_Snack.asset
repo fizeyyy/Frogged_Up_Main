@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c54b829ffca74f47bd030c44d438b9e, type: 3}
   m_Name: Fallback_Snack
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.HealCard
-  title: Fly Snack
+  title: Fat Fly
   icon: {fileID: 21300000, guid: 842c2120e52769541a4cb1c1e9e8287a, type: 3}
   category: 1
   weight: 1

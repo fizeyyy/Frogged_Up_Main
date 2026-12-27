@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 915f58782a9e97e48bc015b8fec1b92c, type: 3}
   m_Name: Special_FrogStorm
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.SpecialCard
-  title: Frog Storm
+  title: Frog Rain
   icon: {fileID: 21300000, guid: d24db4435b6a29040a2fb60445de0622, type: 3}
   category: 3
   weight: 1
@@ -24,6 +24,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8106a4d77a789e0458f5d8fe081266ca, type: 2}
   - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
   special: 2
-  unlockText: Now and then all frogs leap into the swarm and crash down
+  unlockText: Every so often your frogs drop on the bugs
   upgradeText: +30% crash damage
   maximumLevel: 5

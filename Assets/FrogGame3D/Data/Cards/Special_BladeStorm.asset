@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 915f58782a9e97e48bc015b8fec1b92c, type: 3}
   m_Name: Special_BladeStorm
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.SpecialCard
-  title: Blade Storm
+  title: Spin Cut
   icon: {fileID: 21300000, guid: f94dd0c3dbceeda499ae9b770808e398, type: 3}
   category: 3
   weight: 1
   minimumHeroLevel: 4
   requiresAny: []
   special: 0
-  unlockText: Now and then you whirl and cut everything around you
+  unlockText: Every few seconds you spin and cut all around you
   upgradeText: +25% damage and a wider whirl
   maximumLevel: 5

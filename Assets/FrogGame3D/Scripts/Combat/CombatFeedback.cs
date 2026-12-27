@@ -39,6 +39,9 @@ namespace FroggedUp
         private FollowCamera view;
         private int activeNumbers;
 
+        /// <summary>The trail of a normal swing.</summary>
+        public Color SlashColor { get => slashColor; set => slashColor = value; }
+
         public void Initialize(EnemySystem enemies, SwordAttack sword, PlayerHealth health, FollowCamera followCamera,
             HelperSquad squad, PickupSystem pickups, LevelUpController levelUps,
             BossDirector boss, RunController run, SwarmMemory swarm, GodSlash godSlash)

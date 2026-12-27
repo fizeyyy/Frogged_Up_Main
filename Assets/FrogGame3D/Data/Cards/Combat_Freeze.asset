@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Combat_Freeze
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Deep Freeze
+  title: Cold Snap
   icon: {fileID: 21300000, guid: 6d9798bbd62780046a8b3b84eafc45e0, type: 3}
   category: 2
   weight: 1

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86e988891a9b6814380e659d70daffa5, type: 3}
+  m_Name: CoinSense
+  m_EditorClassIdentifier: 
+  id: coin_sense
+  displayName: Coin Drops
+  description: 
+  icon: {fileID: 21300000, guid: 24bc22737e5c0aa46954cc01a373d47d, type: 3}
+  color: {r: 0.604, g: 0.357, b: 0.933, a: 1}
+  stat: 17
+  amountPerLevel: 0.08
+  maximumLevel: 10
+  requiredLevel: 3
+  baseCost: 150
+  costGrowth: 1.24

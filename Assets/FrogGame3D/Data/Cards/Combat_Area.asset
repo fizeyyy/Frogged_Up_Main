@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Combat_Area
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Big Splash
+  title: Wider Splash
   icon: {fileID: 21300000, guid: e7dd018f8230cef4dab3446ded7f93b2, type: 3}
   category: 2
   weight: 1

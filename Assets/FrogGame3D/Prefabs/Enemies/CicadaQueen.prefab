@@ -281,7 +281,7 @@ MonoBehaviour:
     summonCount: 0
     enraged: 0
   - healthShare: 0.7
-    title: IT CALLS FOR HELP!
+    title: IT CALLS FOR HELP
     hint: 'Get out of the red circle
 
       when it slams'
@@ -298,7 +298,7 @@ MonoBehaviour:
     summonCount: 6
     enraged: 0
   - healthShare: 0.35
-    title: IT'S FURIOUS!
+    title: NOW IT'S MAD
     hint: 'Dodge 3 charges in a row
 
       to stun it'

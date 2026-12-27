@@ -14,6 +14,7 @@ namespace FroggedUp
         [Header("Experience")]
         [SerializeField] private Image experienceFill;
         [SerializeField] private TMP_Text level;
+        [SerializeField] private Image portrait;
 
         [Header("Health")]
         [SerializeField] private RectTransform healthBar;
@@ -30,8 +31,9 @@ namespace FroggedUp
         private Camera view;
         private int shownSeconds = -1, shownKills = -1, shownCoins = -1, shownLevel = -1, shownHealth = -1;
 
-        public void Initialize(RunController runController, PlayerHealth playerHealth, ExperienceSystem experienceSystem, Camera worldCamera)
+        public void Initialize(RunController runController, PlayerHealth playerHealth, ExperienceSystem experienceSystem, Camera worldCamera, Sprite heroPortrait)
         {
+            portrait.sprite = heroPortrait;
             run = runController;
             health = playerHealth;
             view = worldCamera;

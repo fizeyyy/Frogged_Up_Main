@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02e8881f2f727ac43a228d6c5085a6b1, type: 3}
+  m_Name: Progression
+  m_EditorClassIdentifier: 
+  unlocks:
+  - {fileID: 11400000, guid: 2a97f6d7d3a8dac45bbd855d8a29ab02, type: 2}
+  - {fileID: 11400000, guid: c31072826020a0d4b9ba891bff3dea1e, type: 2}
+  - {fileID: 11400000, guid: 25bc82c42fdf791419aaf4ddb736b7e6, type: 2}
+  - {fileID: 11400000, guid: ec31316831c631a43ac8d8c9c85b15a2, type: 2}
+  - {fileID: 11400000, guid: 04ec5671c13a1da4f95f15de9af0d752, type: 2}
+  - {fileID: 11400000, guid: 01ddafb94f3148649b56d730fbbbb18e, type: 2}
+  - {fileID: 11400000, guid: 2c4bc2a032940834685d28eb2f878f08, type: 2}
+  - {fileID: 11400000, guid: 773b90e5f3e913543bc26f58715b0213, type: 2}
+  - {fileID: 11400000, guid: 0d3e3e59217a49440b3862ae2a73a0d0, type: 2}
+  upgrades:
+  - {fileID: 11400000, guid: 0c55442aa0e126549822689d84f8ada2, type: 2}
+  - {fileID: 11400000, guid: 24b91b96ef1570c44bc8e5b4e1fa41a7, type: 2}
+  - {fileID: 11400000, guid: c142cc85ca1e0754eb6e22e442c09937, type: 2}
+  - {fileID: 11400000, guid: 18520662ad431c548a4c59b231503811, type: 2}
+  - {fileID: 11400000, guid: a1a231143f51a7845a342267a18ae79d, type: 2}
+  - {fileID: 11400000, guid: 12f43e3c714dc934cbaf42bb466a1059, type: 2}
+  - {fileID: 11400000, guid: d64681f32dface74393b1555f97b4817, type: 2}
+  - {fileID: 11400000, guid: 6808467caeef8d84292d55750234385e, type: 2}
+  ranks:
+  - title: Hero Frog
+    upgrades: 0
+    diamonds: 0
+  - title: Squire Frog
+    upgrades: 8
+    diamonds: 15
+  - title: Knight Frog
+    upgrades: 22
+    diamonds: 25
+  - title: Winged Frog
+    upgrades: 45
+    diamonds: 40
+  - title: Legend Frog
+    upgrades: 75
+    diamonds: 80
+  cosmetics:
+  - {fileID: 11400000, guid: 356b4ddfe416f6249a340c8fbd6b1e94, type: 2}
+  - {fileID: 11400000, guid: 16debc4f55b0a5346866b3e9190d0102, type: 2}
+  - {fileID: 11400000, guid: e83145b255c57b24281e7fce548e3080, type: 2}
+  - {fileID: 11400000, guid: 96bf06e5ffe4b4f48a13da6dd4366ef9, type: 2}
+  - {fileID: 11400000, guid: 90af37f13306031419a27c66a9a599f5, type: 2}
+  - {fileID: 11400000, guid: 8846dde19bb459b43999ef3e70dd2d37, type: 2}
+  - {fileID: 11400000, guid: 66b3c3a7f1a507749aa78c57687a57a7, type: 2}
+  - {fileID: 11400000, guid: ef66b3ebcadfc6a4d8fa6ddbe04432a0, type: 2}
+  - {fileID: 11400000, guid: 09c90fad04118fb48b3b73566c141ecd, type: 2}
+  - {fileID: 11400000, guid: eaa67ed04fd60644181fae704e22a96d, type: 2}
+  - {fileID: 11400000, guid: ad201ff1625c4394dad8d8b320d8a89e, type: 2}
+  - {fileID: 11400000, guid: 01eb5fbfa4a2b9e4a8c6a28e60ed0041, type: 2}
+  - {fileID: 11400000, guid: 3301dbe4d4cca884286107673e825d4d, type: 2}
+  - {fileID: 11400000, guid: c64f808006a909e47b991053043f88c4, type: 2}
+  - {fileID: 11400000, guid: 331feaa8771a6614ebb385bee0c06062, type: 2}
+  - {fileID: 11400000, guid: 00011be5801791742b544adb80078cc8, type: 2}
+  - {fileID: 11400000, guid: 8a03d069253087d40b3429dcd180c67d, type: 2}
+  - {fileID: 11400000, guid: 8d41967a7cd476747b192ff1cf87d0bb, type: 2}
+  - {fileID: 11400000, guid: d80f77232f0831b4fad43bc891855a36, type: 2}
+  - {fileID: 11400000, guid: 1f6b9a06211b98e4694502f8d7e39089, type: 2}
+  - {fileID: 11400000, guid: d46e369d71a16354ab5c62e73efd2403, type: 2}
+  - {fileID: 11400000, guid: aee61ce7af34c744d967a2eab4dfb6bb, type: 2}
+  - {fileID: 11400000, guid: 10e6ac868d257b840ba50c4e6cd877de, type: 2}
+  - {fileID: 11400000, guid: 1b97045ec8efba54d98d4249d0d70266, type: 2}
+  - {fileID: 11400000, guid: d8464a9f889a41f4a8d68f7b51e97bb8, type: 2}
+  - {fileID: 11400000, guid: c2203a369a448ff409074d28cbf6739d, type: 2}
+  - {fileID: 11400000, guid: ca05fb0247bf617499bee7938a650e4b, type: 2}
+  offers:
+  - {fileID: 11400000, guid: f08869bef64de744692323d0e0c8ebf1, type: 2}
+  - {fileID: 11400000, guid: 18bdac74b2041fc40aea4a7be30f7d8d, type: 2}
+  - {fileID: 11400000, guid: d494507322b0eed43b60657953e50e00, type: 2}
+  - {fileID: 11400000, guid: fa631d4017c829b48b62b77fcc7b0a81, type: 2}
+  hero: {fileID: 11400000, guid: 7dbabd837e1252945904d41c4865e6ad, type: 2}
+  coinIcon: {fileID: 21300000, guid: 36898ccaf4b6eed4a9041f4d5700c91a, type: 3}
+  diamondIcon: {fileID: 21300000, guid: 385fdd8bd5089784891b09908dcd7a1c, type: 3}
+  frogSlots: 01000000010000000100000009000000
+  abilitySlots: 01000000010000000c000000
+  firstLevel: 60
+  levelGrowth: 40
+  maximumLevel: 50
+  levelCoins: 100
+  levelCoinsGrowth: 25
+  levelDiamonds: 10
+  fifthLevelDiamonds: 30
+  experiencePerKill: 0.2
+  bossExperience: 60
+  winExperience: 100
+  firstWinDiamonds: 25
+  repeatWinDiamonds: 6
+  oldWinExperience: 220
+  oldWinCoins: 300

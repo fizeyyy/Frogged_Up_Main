@@ -7,7 +7,7 @@ using static FroggedUp.EditorTools.PlaceholderArt;
 namespace FroggedUp.EditorTools
 {
     /// <summary>
-    /// Draws all pictures of the user interface in the style of Referance/Artstyle and UI: cream panels, flat colours, dark silhouettes in square badges.
+    /// Draws all pictures of the user interface in the style of Referance/Artstyle and UI: cream panels cut by hand, flat colours, dark silhouettes in square badges.
     /// Shapes are distance functions; portraits are photographs of the models. White pictures are coloured by the Image that shows them.
     /// </summary>
     public static class UiArt
@@ -22,6 +22,15 @@ namespace FroggedUp.EditorTools
             BuildFrames();
             BuildGlyphs();
             BuildPortraits();
+            BuildShop();
+        }
+
+        /// <summary>Everything the menu pages show. Photographs the main frog in every cosmetic, so run it again after adding or changing one.</summary>
+        [MenuItem("Frogged Up 3D/Rebuild Shop Pictures")]
+        public static void BuildShop()
+        {
+            BuildShopGlyphs();
+            BuildCosmetics();
             AssetDatabase.SaveAssets();
         }
 
@@ -190,7 +199,7 @@ namespace FroggedUp.EditorTools
             Glyph("Glyph_Heart", p =>
             {
                 var q = new Vector2(Mathf.Abs(p.x), p.y);
-                return Mathf.Min(Circle(q, new Vector2(0.36f, 0.26f), 0.42f), Polygon(q, new Vector2(0, 0.34f), new Vector2(0.2f, 0.34f), new Vector2(0.69f, 0), new Vector2(0, -0.78f)));
+                return Mathf.Min(Circle(q, new Vector2(0.36f, 0.26f), 0.42f), Polygon(q, new Vector2(-0.1f, 0.34f), new Vector2(0.2f, 0.34f), new Vector2(0.69f, 0), new Vector2(0, -0.78f), new Vector2(-0.1f, -0.7f)));
             });
             Glyph("Glyph_Bolt", Bolt);
             Glyph("Glyph_Critical", p =>
@@ -230,12 +239,118 @@ namespace FroggedUp.EditorTools
             });
             Draw("Coin", 192, 192, 0, c =>
             {
-                var middle = new Vector2(96, 96);
-                c.Fill(p => Circle(p, middle, 90), Hex("8A5A1E"));
-                c.Fill(p => Circle(p, middle + Vector2.up * 4, 78), Hex("FFC93C"));
-                c.Fill(p => Circle(p, middle + Vector2.up * 4, 58), Hex("E9A227"));
-                c.Fill(p => Polygon(p - middle - Vector2.up * 4, Star(5, 44, 20, 0)), Hex("FFE38A"));
+                CoinAt(c, new Vector2(96, 96), 1);
             }, IconFolder);
+        }
+
+        // ---------------------------------------------------------------- shop
+
+        private static void BuildShopGlyphs()
+        {
+            void Glyph(string name, Func<Vector2, float> shape, Color? color = null) =>
+                Draw(name, 192, 192, 0, c => c.Fill(p => shape((p - Vector2.one * 96) / 90) * 90, color ?? Ink), IconFolder);
+
+            Glyph("Glyph_Lock", p =>
+            {
+                float shackle = Mathf.Max(Ring(p, new Vector2(0, 0.26f), 0.36f, 0.1f), 0.2f - p.y);
+                float legs = Line(new Vector2(Mathf.Abs(p.x), p.y), new Vector2(0.36f, 0.28f), new Vector2(0.36f, 0), 0.1f);
+                float hole = Mathf.Min(Circle(p, new Vector2(0, -0.28f), 0.12f), Line(p, new Vector2(0, -0.3f), new Vector2(0, -0.5f), 0.06f));
+                return Mathf.Min(Mathf.Min(shackle, legs), Mathf.Max(Box(p - new Vector2(0, -0.38f), new Vector2(0.62f, 0.44f), 0.14f), -hole));
+            }, Cream);
+            Glyph("Glyph_Check", p => Mathf.Min(Line(p, new Vector2(-0.6f, -0.02f), new Vector2(-0.18f, -0.46f), 0.17f), Line(p, new Vector2(-0.18f, -0.46f), new Vector2(0.62f, 0.46f), 0.17f)), White);
+            Glyph("Glyph_Close", p => Mathf.Min(Line(p, new Vector2(-0.52f, -0.52f), new Vector2(0.52f, 0.52f), 0.17f), Line(p, new Vector2(-0.52f, 0.52f), new Vector2(0.52f, -0.52f), 0.17f)), Cream);
+            // Shown in the colour of the trail it stands for.
+            Glyph("Glyph_Slash", p => Mathf.Max(Circle(p, new Vector2(-0.12f, -0.12f), 0.92f), -Circle(p, new Vector2(-0.42f, -0.36f), 0.86f)), White);
+            Glyph("Glyph_Shop", p =>
+            {
+                float bag = Polygon(p, new Vector2(-0.6f, 0.3f), new Vector2(0.6f, 0.3f), new Vector2(0.72f, -0.72f), new Vector2(-0.72f, -0.72f)) - 0.08f;
+                float handle = Mathf.Max(Ring(p, new Vector2(0, 0.38f), 0.32f, 0.08f), 0.3f - p.y);
+                return Mathf.Min(bag, handle);
+            });
+            Glyph("Glyph_Upgrade", p => Mathf.Min(Polygon(p, new Vector2(0, 0.86f), new Vector2(0.74f, 0.08f), new Vector2(0.3f, 0.08f), new Vector2(0.3f, -0.36f), new Vector2(-0.3f, -0.36f), new Vector2(-0.3f, 0.08f), new Vector2(-0.74f, 0.08f)) - 0.03f,
+                Line(p, new Vector2(-0.24f, -0.7f), new Vector2(0.24f, -0.7f), 0.1f)));
+            Glyph("Glyph_Hat", p => Mathf.Min(Line(p, new Vector2(-0.76f, -0.42f), new Vector2(0.76f, -0.42f), 0.14f),
+                Mathf.Max(Box(p - new Vector2(0, 0.12f), new Vector2(0.44f, 0.52f), 0.16f), -Box(p - new Vector2(0, -0.12f), new Vector2(0.6f, 0.06f), 0.01f))));
+            Glyph("Glyph_Cape", p => Mathf.Min(Mathf.Max(Polygon(p, new Vector2(-0.28f, 0.6f), new Vector2(0.28f, 0.6f), new Vector2(0.72f, -0.78f), new Vector2(0.3f, -0.6f), new Vector2(0, -0.8f), new Vector2(-0.3f, -0.6f), new Vector2(-0.72f, -0.78f)) - 0.04f,
+                -Mathf.Min(Line(p, new Vector2(-0.14f, 0.14f), new Vector2(-0.26f, -0.44f), 0.04f), Line(p, new Vector2(0.14f, 0.14f), new Vector2(0.26f, -0.44f), 0.04f))), Line(p, new Vector2(-0.3f, 0.7f), new Vector2(0.3f, 0.7f), 0.13f)));
+
+            Draw("Diamond", 192, 192, 0, c => Gem(c, new Vector2(96, 96), 1), IconFolder);
+            Draw("Offer_Gift", 192, 192, 0, c =>
+            {
+                c.Fill(p => Box(p - new Vector2(96, 74), new Vector2(76, 62), 14), Hex("7C2A2E"));
+                c.Fill(p => Box(p - new Vector2(96, 74), new Vector2(68, 54), 10), Hex("F05353"));
+                c.Fill(p => Box(p - new Vector2(96, 126), new Vector2(86, 26), 12), Hex("7C2A2E"));
+                c.Fill(p => Box(p - new Vector2(96, 126), new Vector2(78, 18), 8), Hex("FF7A70"));
+                c.Fill(p => Box(p - new Vector2(96, 82), new Vector2(15, 62), 2), Hex("FFD54A"));
+                foreach (int side in new[] { -1, 1 })
+                {
+                    c.Fill(p => Ring(p, new Vector2(96 + side * 28, 160), 19, 13), Hex("8A5A1E"));
+                    c.Fill(p => Ring(p, new Vector2(96 + side * 28, 160), 19, 7), Hex("FFD54A"));
+                }
+            }, IconFolder);
+            Draw("Offer_CoinsSmall", 192, 192, 0, c =>
+            {
+                CoinAt(c, new Vector2(62, 74), 0.6f);
+                CoinAt(c, new Vector2(130, 74), 0.6f);
+                CoinAt(c, new Vector2(96, 124), 0.6f);
+            }, IconFolder);
+            Draw("Offer_CoinsLarge", 192, 192, 0, c =>
+            {
+                for (int row = 0; row < 3; row++)
+                for (int i = 0; i < 3 - row; i++) CoinAt(c, new Vector2(96 + (i - (2 - row) / 2f) * 52, 48 + row * 44), 0.46f);
+            }, IconFolder);
+            Draw("Offer_Diamonds", 192, 192, 0, c =>
+            {
+                Gem(c, new Vector2(56, 78), 0.56f);
+                Gem(c, new Vector2(138, 78), 0.56f);
+                Gem(c, new Vector2(96, 118), 0.7f);
+            }, IconFolder);
+        }
+
+        private static void CoinAt(Canvas c, Vector2 middle, float size)
+        {
+            c.Fill(p => Circle(p, middle, 90 * size), Hex("8A5A1E"));
+            c.Fill(p => Circle(p, middle + Vector2.up * 4 * size, 78 * size), Hex("FFC93C"));
+            c.Fill(p => Circle(p, middle + Vector2.up * 4 * size, 58 * size), Hex("E9A227"));
+            c.Fill(p => Frog((p - middle - Vector2.up * 3 * size) / (56 * size)) * 56 * size, Hex("FFE38A"));
+        }
+
+        private static void Gem(Canvas c, Vector2 middle, float size)
+        {
+            Vector2 At(float x, float y) => middle + new Vector2(x, y) * size;
+            void Facet(string color, params Vector2[] corners) => c.Fill(p => Polygon(p, corners) - 0.6f, Hex(color));
+            Vector2 left = At(-78, 20), right = At(78, 20), topLeft = At(-44, 62), topRight = At(44, 62), bottom = At(0, -72), innerLeft = At(-34, 20), innerRight = At(34, 20), top = At(0, 62);
+            c.Fill(p => Polygon(p, left, topLeft, topRight, right, bottom) - 11 * size, Hex("1C4E86"));
+            Facet("8FE3FF", left, topLeft, innerLeft);
+            Facet("C9F4FF", topLeft, top, innerLeft);
+            Facet("F0FCFF", innerLeft, top, innerRight);
+            Facet("A8EBFF", top, topRight, innerRight);
+            Facet("5CC6F5", innerRight, topRight, right);
+            Facet("4DB8F0", left, innerLeft, bottom);
+            Facet("7ED7FB", innerLeft, innerRight, bottom);
+            Facet("2F92DC", innerRight, right, bottom);
+        }
+
+        /// <summary>Photographs of the main frog for skins, hats and capes. Blades use a glyph in their colour.</summary>
+        private static void BuildCosmetics()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:ProgressionConfig"))
+            {
+                var config = AssetDatabase.LoadAssetAtPath<ProgressionConfig>(AssetDatabase.GUIDToAssetPath(guid));
+                CosmeticData Plain(CosmeticSlot slot) => config.cosmetics.Find(item => item.slot == slot && item.startsOwned);
+                foreach (CosmeticData item in config.cosmetics)
+                {
+                    if (item.slot == CosmeticSlot.Blade) continue;
+                    CosmeticData Pick(CosmeticSlot slot) => item.slot == slot ? item : Plain(slot);
+                    void Dress(GameObject hero) => hero.GetComponent<HeroOutfit>().Wear(Pick(CosmeticSlot.Skin), Pick(CosmeticSlot.Hat), Pick(CosmeticSlot.Cape), Pick(CosmeticSlot.Blade));
+                    string picture = "Shop_" + item.name;
+                    if (item.slot == CosmeticSlot.Skin) Photograph(picture, "Hero", new Vector3(0, 1.32f, 0), 1.08f, 158, 10, Dress);
+                    else if (item.slot == CosmeticSlot.Hat) Photograph(picture, "Hero", new Vector3(0, 1.98f, 0), 0.9f, 158, 10, Dress);
+                    else Photograph(picture, "Hero", new Vector3(0, 1.2f, 0), 1.1f, 336, 10, Dress);
+                    item.icon = AssetDatabase.LoadAssetAtPath<Sprite>(IconFolder + picture + ".png");
+                    EditorUtility.SetDirty(item);
+                }
+            }
         }
 
         // ---------------------------------------------------------------- portraits
@@ -249,11 +364,12 @@ namespace FroggedUp.EditorTools
             Photograph("Pearl", "Pearl", new Vector3(0, 0.1f, 0), 0.3f, 180, 30);
         }
 
-        private static void Photograph(string name, string prefab, Vector3 middle, float size, float yaw, float pitch)
+        private static void Photograph(string name, string prefab, Vector3 middle, float size, float yaw, float pitch, Action<GameObject> prepare = null)
         {
             const int Side = 256;
             var stage = new Vector3(500, 0, 500);
             var model = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/FrogGame3D/Prefabs/" + prefab + ".prefab"), stage, Quaternion.Euler(0, yaw, 0));
+            prepare?.Invoke(model);
             foreach (Renderer item in model.GetComponentsInChildren<Renderer>())
                 if (item.name == "Blob" || item.transform.parent != null && item.transform.parent.name == "Tongue" || !(item is MeshRenderer)) item.enabled = false;
             var camera = new GameObject("Photographer").AddComponent<Camera>();
@@ -341,9 +457,14 @@ namespace FroggedUp.EditorTools
         {
             public readonly int Width, Height;
             public readonly Color[] Pixels;
+            /// <summary>How many pixels an outline strays from its exact shape, and how much each layer strays on its own.</summary>
+            public float Wobble, LayerWobble;
+            private readonly float seed;
+            private int layer;
 
-            public Canvas(int width, int height)
+            public Canvas(int width, int height, float wobbleSeed)
             {
+                seed = wobbleSeed;
                 Width = width;
                 Height = height;
                 Pixels = new Color[width * height];
@@ -363,19 +484,34 @@ namespace FroggedUp.EditorTools
 
             private void Paint(Func<Vector2, float> distance, Func<Color, float, Color> mix)
             {
+                layer++;
                 for (int y = 0; y < Height; y++)
                 for (int x = 0; x < Width; x++)
                 {
-                    float cover = Mathf.Clamp01(0.5f - distance(new Vector2(x + 0.5f, y + 0.5f)));
+                    var point = new Vector2(x + 0.5f, y + 0.5f);
+                    point += Stray(point, seed) * Wobble + Stray(point, seed + layer * 7.3f) * LayerWobble;
+                    float cover = Mathf.Clamp01(0.5f - distance(point));
                     if (cover > 0) Pixels[y * Width + x] = mix(Pixels[y * Width + x], cover);
                 }
             }
         }
 
+        private const float WobbleLength = 46;
+
+        /// <summary>A smooth direction from -1 to 1 that changes slowly over the picture.</summary>
+        private static Vector2 Stray(Vector2 p, float seed) => new Vector2(
+            Mathf.PerlinNoise(p.x / WobbleLength + seed, p.y / WobbleLength + 3.7f) * 2 - 1,
+            Mathf.PerlinNoise(p.x / WobbleLength + 91.3f, p.y / WobbleLength + seed) * 2 - 1);
+
         /// <param name="border">Pixels at each side that keep their size when the picture is stretched.</param>
         private static void Draw(string name, int width, int height, int border, Action<Canvas> paint, string folder = Folder)
         {
-            var canvas = new Canvas(width, height);
+            float seed = 0;
+            foreach (char letter in name) seed = (seed * 31 + letter) % 97;
+            bool frame = border > 0;
+            // Bars are thin and lie on top of each other, so they stay calmer.
+            float wobble = height < 64 ? 1.5f : frame ? 5 : 6;
+            var canvas = new Canvas(width, height, seed + 0.37f) { Wobble = wobble, LayerWobble = frame ? 2.5f : 0 };
             paint(canvas);
             var picture = new Texture2D(width, height, TextureFormat.RGBA32, false);
             picture.SetPixels(canvas.Pixels);

@@ -11,7 +11,9 @@ namespace FroggedUp
         private EnemySystem enemies;
         private BossDirector boss;
         private PlayerHealth hero;
-        private PondProgress progress;
+        private PlayerAccount account;
+        private RunStats stats;
+        private float coinsLeft;
 
         public float Seconds { get; private set; }
         public float Minutes => Seconds / 60;
@@ -21,6 +23,8 @@ namespace FroggedUp
         public bool IsLastLevel => PondLevel >= config.LevelCount;
         public bool IsOver { get; private set; }
         public bool IsWon { get; private set; }
+        /// <summary>What the run paid. Set before Lost or Won is raised.</summary>
+        public RunReward Reward { get; private set; }
 
         public event Action Lost;
         public event Action Won;
@@ -28,23 +32,26 @@ namespace FroggedUp
         private float PondHealth => 1 + config.healthPerPond * (PondLevel - 1);
         private float PondDamage => 1 + config.damagePerPond * (PondLevel - 1);
 
-        public void Initialize(EnemySystem enemySystem, PlayerHealth health, PickupSystem pickups, BossDirector bossDirector, PondProgress pondProgress)
+        public void Initialize(EnemySystem enemySystem, PlayerHealth health, PickupSystem pickups, BossDirector bossDirector, PlayerAccount playerAccount,
+            RunStats runStats)
         {
             enemies = enemySystem;
             boss = bossDirector;
             hero = health;
-            progress = pondProgress;
-            PondLevel = progress.GetLevel(config.LevelCount);
+            account = playerAccount;
+            stats = runStats;
+            PondLevel = account.GetPondLevel(config.LevelCount);
             boss.Initialize();
             // Paid at once, because the run is over before its coins could be collected.
-            boss.Defeated += enemy => Coins += enemy.CoinReward;
-            pickups.CoinsCollected += amount => { if (!IsOver && !boss.IsDefeated) Coins += amount; };
+            boss.Defeated += enemy => AddCoins(enemy.CoinReward);
+            pickups.CoinsCollected += amount => { if (!IsOver && !boss.IsDefeated) AddCoins(amount); };
             enemies.Killed += _ => { if (!IsOver) Kills++; };
             health.Died += () =>
             {
                 // Falling together with the boss still counts as a win.
                 if (IsOver || boss.IsDefeated) return;
                 IsOver = true;
+                Pay();
                 Lost?.Invoke();
             };
             UpdateStrength();
@@ -59,6 +66,21 @@ namespace FroggedUp
             if (boss.IsDefeated) Win();
         }
 
+        /// <summary>Parts of a coin are kept until they add up to a whole one.</summary>
+        private void AddCoins(int amount)
+        {
+            coinsLeft += amount * stats.Factor(RunStat.CoinGain);
+            int whole = Mathf.FloorToInt(coinsLeft + 0.001f);
+            coinsLeft -= whole;
+            Coins += whole;
+        }
+
+        /// <summary>Saved at once, so leaving on the result screen still counts.</summary>
+        private void Pay() => Reward = account.CompleteRun(new RunResult
+        {
+            won = IsWon, pondLevel = PondLevel, kills = Kills, coins = Coins, bossDamage = IsWon ? 1 : boss.Boss != null ? 1 - boss.HealthShare : 0
+        }, config.LevelCount);
+
         private void UpdateStrength()
         {
             enemies.HealthFactor = config.health.Evaluate(Minutes) * PondHealth;
@@ -68,8 +90,7 @@ namespace FroggedUp
         private void Win()
         {
             IsOver = IsWon = true;
-            // Saved at once, so leaving on the result screen still counts.
-            if (!IsLastLevel) progress.SetLevel(PondLevel + 1);
+            Pay();
             enemies.Clear();
             Won?.Invoke();
         }

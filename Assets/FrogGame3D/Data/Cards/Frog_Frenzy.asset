@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Frog_Frenzy
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Frog Frenzy
+  title: Hungry Frogs
   icon: {fileID: 21300000, guid: 96c736f024b030942b5c4e1667f2b62c, type: 3}
   category: 0
   weight: 0.9
@@ -25,5 +25,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
   stat: 7
   amount: 0.12
-  description: All helper frogs attack {0}% faster
+  description: 'Frogs attack {0}% faster'
   maximumLevel: 5

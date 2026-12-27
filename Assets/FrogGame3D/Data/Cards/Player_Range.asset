@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Player_Range
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Long Blade
+  title: Longer Sword
   icon: {fileID: 21300000, guid: f9731bbb00e6df3419b758897a5154ef, type: 3}
   category: 1
   weight: 1

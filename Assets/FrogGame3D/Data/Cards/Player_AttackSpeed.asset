@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Player_AttackSpeed
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Quick Blade
+  title: Loose Wrist
   icon: {fileID: 21300000, guid: da0615056bc58d84db32f4971d2dd14f, type: 3}
   category: 1
   weight: 1

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f2576b8ac2cc2e4da97b426253ae2e4, type: 3}
+  m_Name: BladeStorm
+  m_EditorClassIdentifier: 
+  id: ability_blade_storm
+  displayName: Spin Cut
+  description: Every few seconds you spin and cut all around you
+  icon: {fileID: 21300000, guid: f94dd0c3dbceeda499ae9b770808e398, type: 3}
+  role: SWORD
+  color: {r: 0.6039216, g: 0.35686275, b: 0.93333334, a: 1}
+  kind: 1
+  card: {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
+  startsOwned: 1
+  requiredLevel: 1
+  price:
+    currency: 0
+    amount: 0

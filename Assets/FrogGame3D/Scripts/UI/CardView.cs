@@ -13,7 +13,8 @@ namespace FroggedUp
         [SerializeField] private Image levelTag;
         [SerializeField] private Image icon;
         [SerializeField] private TMP_Text title;
-        [SerializeField] private TMP_Text category;
+        [Tooltip("Behind portraits. Symbols lie directly on the colour.")]
+        [SerializeField] private GameObject paper;
         [SerializeField] private TMP_Text description;
         [SerializeField] private TMP_Text level;
         [SerializeField] private Color newColor = new Color(0.95f, 0.45f, 0.1f);
@@ -28,10 +29,10 @@ namespace FroggedUp
             icon.sprite = card.icon;
             icon.enabled = card.icon != null;
             title.text = card.title;
-            category.text = card.category.ToString().ToUpperInvariant();
+            paper.SetActive(card is HelperCard);
             description.text = card.Describe(ownedLevel + 1);
             bool repeatable = card.MaximumLevel == int.MaxValue;
-            level.text = repeatable ? "" : ownedLevel == 0 ? "NEW!" : ownedLevel + 1 >= card.MaximumLevel ? "MAX" : $"LV {ownedLevel + 1}";
+            level.text = repeatable ? "" : ownedLevel == 0 ? "NEW" : ownedLevel + 1 >= card.MaximumLevel ? "MAX" : $"LV {ownedLevel + 1}";
             level.color = ownedLevel == 0 ? newColor : levelColor;
             levelTag.enabled = !repeatable;
         }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Special_Cooldown
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Battle Rhythm
+  title: Short Breath
   icon: {fileID: 21300000, guid: 2a8fc1cc0f3c6fe42959cada8f2f5d91, type: 3}
   category: 3
   weight: 0.8
@@ -23,5 +23,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 993f2bb53ea60814bbf7b27f3566ff8d, type: 2}
   stat: 14
   amount: 0.15
-  description: Automatic specials recharge {0}% faster
+  description: 'Spin Cut, Big Croak and Frog Rain come {0}% sooner'
   maximumLevel: 4

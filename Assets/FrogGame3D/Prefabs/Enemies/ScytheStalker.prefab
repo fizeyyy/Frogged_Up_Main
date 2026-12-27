@@ -144,7 +144,7 @@ MonoBehaviour:
     summonCount: 0
     enraged: 0
   - healthShare: 0.7
-    title: IT SPITS ACID!
+    title: IT SPITS ACID
     hint: Keep moving
     speed: 1
     damage: 0.75
@@ -159,7 +159,7 @@ MonoBehaviour:
     summonCount: 6
     enraged: 0
   - healthShare: 0.35
-    title: BLADE FRENZY!
+    title: ALL SCYTHES
     hint: 'Dodge 3 charges in a row
 
       to stun it'

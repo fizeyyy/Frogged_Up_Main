@@ -19,5 +19,5 @@ MonoBehaviour:
   minimumHeroLevel: 1
   requiresAny: []
   frog: {fileID: 11400000, guid: e86209f158d42e1428b4069af6d1b4fa, type: 2}
-  unlockText: Its tongue hits a bug and chains to two more
-  furtherText: One more joins you
+  unlockText: Tongue hits three bugs in a row
+  furtherText: One more of them

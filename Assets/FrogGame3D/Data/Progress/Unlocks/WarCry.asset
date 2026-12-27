@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f2576b8ac2cc2e4da97b426253ae2e4, type: 3}
+  m_Name: WarCry
+  m_EditorClassIdentifier: 
+  id: ability_war_cry
+  displayName: Big Croak
+  description: Every so often your frogs attack twice as fast
+  icon: {fileID: 21300000, guid: a14becebe46c75c48812b8fd5bd3df92, type: 3}
+  role: SUPPORT
+  color: {r: 0.9411765, g: 0.64705884, b: 0.22745098, a: 1}
+  kind: 1
+  card: {fileID: 11400000, guid: 131809a46eae9794384e934d7162b2ef, type: 2}
+  startsOwned: 0
+  requiredLevel: 4
+  price:
+    currency: 0
+    amount: 1000

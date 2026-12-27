@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Player_Critical
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Lucky Strike
+  title: Sore Spot
   icon: {fileID: 21300000, guid: ca822b5a62258964cb18d5a32682b17d, type: 3}
   category: 1
   weight: 1

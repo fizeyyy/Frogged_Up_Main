@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Player_SwordDamage
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Sharp Sword
+  title: Whetstone
   icon: {fileID: 21300000, guid: 39c2be0585095a549bf460919608a563, type: 3}
   category: 1
   weight: 1

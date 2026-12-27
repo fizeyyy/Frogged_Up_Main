@@ -24,14 +24,18 @@ namespace FroggedUp
         public event Action Opened;
         public event Action<RunCard> Chosen;
 
-        public void Initialize(ExperienceSystem experienceSystem, CardContext cardContext)
+        /// <param name="isAllowed">Which cards may be offered.</param>
+        public void Initialize(ExperienceSystem experienceSystem, CardContext cardContext, Predicate<RunCard> isAllowed)
         {
             experience = experienceSystem;
             context = cardContext;
-            Deck = new CardDeck(library);
+            Deck = new CardDeck(library, isAllowed);
             experience.LeveledUp += () => waiting++;
             panel.Initialize(Choose);
         }
+
+        /// <summary>Takes a card without asking, for what the hero brings along from the start.</summary>
+        public void Give(RunCard card) => Deck.Take(card, context);
 
         /// <summary>Called at the end of a frame, so a level-up never interrupts other systems halfway.</summary>
         public void Tick()

@@ -29,6 +29,7 @@ namespace FroggedUp.EditorTools
             BuildHelpers();
             BuildShots();
             BuildIconShapes();
+            HatArt.Build();
             AssetDatabase.SaveAssets();
         }
 

@@ -1,7 +1,7 @@
 {
     "name": "FrogGame3D.Editor",
     "rootNamespace": "FroggedUp.EditorTools",
-    "references": ["FrogGame3D"],
+    "references": ["FrogGame", "FrogGame3D"],
     "includePlatforms": ["Editor"],
     "autoReferenced": true
 }

@@ -603,7 +603,7 @@ MonoBehaviour:
     summonCount: 0
     enraged: 0
   - healthShare: 0.7
-    title: ROCKS FROM ABOVE!
+    title: ROCKS FROM ABOVE
     hint: Leave the red circles
     speed: 1
     damage: 0.75
@@ -618,7 +618,7 @@ MonoBehaviour:
     summonCount: 8
     enraged: 0
   - healthShare: 0.35
-    title: THE POND SHAKES!
+    title: THE POND SHAKES
     hint: 'Dodge 3 charges in a row
 
       to stun it'

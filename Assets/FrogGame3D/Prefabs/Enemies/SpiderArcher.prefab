@@ -881,7 +881,7 @@ MonoBehaviour:
     summonCount: 0
     enraged: 0
   - healthShare: 0.7
-    title: MORE ARROWS!
+    title: MORE ARROWS
     hint: Its charge still leaves it stunned
     speed: 1
     damage: 0.75
@@ -896,7 +896,7 @@ MonoBehaviour:
     summonCount: 6
     enraged: 0
   - healthShare: 0.35
-    title: ARROW RAIN!
+    title: ARROW RAIN
     hint: Leave the red circles
     speed: 1.15
     damage: 1

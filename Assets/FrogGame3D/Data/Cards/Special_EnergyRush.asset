@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Special_EnergyRush
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Energy Rush
+  title: Bug Juice
   icon: {fileID: 21300000, guid: 539baa784d833c9478a2e62af7d3359a, type: 3}
   category: 3
   weight: 0.5
@@ -20,5 +20,5 @@ MonoBehaviour:
   requiresAny: []
   stat: 16
   amount: 0.5
-  description: Kills charge the God Slash {0}% faster
+  description: 'Bugs charge God Slash {0}% faster'
   maximumLevel: 1

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9926057acc5bd6d48a8b24fc79e52c9d, type: 3}
   m_Name: Player_Speed
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.StatCard
-  title: Swift Legs
+  title: Long Legs
   icon: {fileID: 21300000, guid: 78de30307fb855945a94f3fbaa89c44b, type: 3}
   category: 1
   weight: 1

@@ -19,5 +19,5 @@ MonoBehaviour:
   minimumHeroLevel: 1
   requiresAny: []
   frog: {fileID: 11400000, guid: 63b979427642708418e84ad0740a520d, type: 2}
-  unlockText: Turns bugs to gold. They drop triple coins
-  furtherText: One more joins you
+  unlockText: Turns bugs to gold for triple coins
+  furtherText: One more of them

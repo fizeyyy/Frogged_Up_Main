@@ -41,7 +41,7 @@ namespace FroggedUp
         public void Show(int level, IReadOnlyList<RunCard> offer, CardDeck deck)
         {
             shown = offer.Count;
-            levelText.text = $"You reached level {level}. Choose a card!";
+            levelText.text = $"Level {level}: pick one";
             for (int i = 0; i < cards.Count; i++)
             {
                 bool used = i < shown;

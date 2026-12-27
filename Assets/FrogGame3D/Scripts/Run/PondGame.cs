@@ -6,6 +6,9 @@ namespace FroggedUp
     [DefaultExecutionOrder(-100)]
     public class PondGame : MonoBehaviour
     {
+        [Header("Progress")]
+        [SerializeField] private ProgressionConfig progression;
+
         [Header("World")]
         [SerializeField] private Arena arena;
         [SerializeField] private FollowCamera followCamera;
@@ -18,6 +21,7 @@ namespace FroggedUp
         [SerializeField] private PlayerHealth health;
         [SerializeField] private SwordAttack sword;
         [SerializeField] private HeroView heroView;
+        [SerializeField] private HeroOutfit outfit;
 
         [Header("Helpers")]
         [SerializeField] private ShotSystem shots;
@@ -49,6 +53,7 @@ namespace FroggedUp
             Application.targetFrameRate = 60;
             Screen.sleepTimeout = SleepTimeout.NeverSleep;
 
+            var account = new PlayerAccount(new PondProgress(), progression);
             var stats = new RunStats();
             health.Initialize(stats);
             player.Initialize(input, arena, stats);
@@ -58,7 +63,7 @@ namespace FroggedUp
             followCamera.Initialize(player.transform);
             pickups.Initialize(enemies, player, arena);
             shots.Initialize(enemies);
-            run.Initialize(enemies, health, pickups, boss, new PondProgress());
+            run.Initialize(enemies, health, pickups, boss, account, stats);
             feedback.Initialize(enemies, sword, health, followCamera, squad, pickups, levelUps, boss, run, swarm, godSlash);
             var services = new CombatServices(enemies, shots, feedback, stats);
             squad.Initialize(services, player, arena);
@@ -68,14 +73,19 @@ namespace FroggedUp
             specials.Initialize(specialContext);
             godSlash.Initialize(specialContext);
             experience.Initialize(pickups);
-            levelUps.Initialize(experience, new CardContext(stats, squad, health, specials));
-            hud.Initialize(run, health, experience, followCamera.GetComponent<Camera>());
+            levelUps.Initialize(experience, new CardContext(stats, squad, health, specials), account.IsAvailable);
+            outfit.Wear(account);
+            feedback.SlashColor = account.GetWorn(CosmeticSlot.Blade).color;
+            hud.Initialize(run, health, experience, followCamera.GetComponent<Camera>(), account.GetWorn(CosmeticSlot.Skin).icon);
             runEnd.Initialize(run, boss);
             bossBar.Initialize(boss, followCamera.GetComponent<Camera>());
             banner.Initialize(run, boss, swarm);
             swarmChip.Initialize(swarm);
             specialsBar.Initialize(specials);
             godButton.Initialize(godSlash, run);
+            // Last, because everything that reacts to stats and frogs is ready now.
+            account.ApplyUpgrades(stats);
+            if (account.Leader != null) levelUps.Give(account.Leader.card);
         }
 
         private void Update()
