@@ -38,6 +38,12 @@ namespace FroggedUp
         protected override void OnOpen() => list.verticalNormalizedPosition = 1;
         protected override void OnClose() => Context.Dialog.Close();
 
+        public RectTransform GetPlace(UnlockData item) => (RectTransform)Find(item).transform;
+        public RectTransform GetBuyPlace(UnlockData item) => Find(item).BuyPlace;
+        /// <summary>Scrolls to a frog or ability.</summary>
+        public void Reveal(UnlockData item) => ScrollTo(list, GetPlace(item));
+        private UnlockCard Find(UnlockData item) => cards.Find(card => card.Data == item);
+
         private void Use(UnlockCard card)
         {
             UnlockData item = card.Data;

@@ -19,6 +19,8 @@ MonoBehaviour:
   price:
     currency: 0
     amount: 1000
-  daily: 0
+  productId: 
+  testPrice: 
+  adsPerDay: 0
   coins: 0
   diamonds: 10

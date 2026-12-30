@@ -51,6 +51,8 @@ GameObject:
   - component: {fileID: 7437457852699326645}
   - component: {fileID: 5475898236238212004}
   - component: {fileID: 5031780434592941574}
+  - component: {fileID: 1842527256966922843}
+  - component: {fileID: 8115616409236921279}
   m_Layer: 0
   m_Name: ScytheStalker
   m_TagString: Untagged
@@ -128,15 +130,15 @@ MonoBehaviour:
   phases:
   - healthShare: 1
     title: 
-    hint: 'Its scythes reach far:
+    hint: 'It cuts to the front:
 
-      leave the red circle'
-    speed: 0.85
+      get behind it'
+    speed: 1.05
     damage: 0.45
-    pause: 3.6
+    pause: 2.6
     chargesInRow: 1
-    chargeWeight: 1
-    slamWeight: 2
+    chargeWeight: 0
+    slamWeight: 0
     volleyWeight: 0
     barrageWeight: 0
     volleyShots: 3
@@ -144,36 +146,38 @@ MonoBehaviour:
     summonCount: 0
     enraged: 0
   - healthShare: 0.7
-    title: IT SPITS ACID
-    hint: Keep moving
-    speed: 1
+    title: IT DIGS IN
+    hint: 'Keep moving! It gets stuck
+
+      when its ambush misses'
+    speed: 1.2
     damage: 0.75
-    pause: 2.5
+    pause: 2
     chargesInRow: 2
-    chargeWeight: 1
-    slamWeight: 2
+    chargeWeight: 0
+    slamWeight: 0
     volleyWeight: 0
-    barrageWeight: 1.2
+    barrageWeight: 0
     volleyShots: 3
     barrageShots: 5
-    summonCount: 6
+    summonCount: 0
     enraged: 0
   - healthShare: 0.35
     title: ALL SCYTHES
-    hint: 'Dodge 3 charges in a row
+    hint: '3 cuts, 3 ambushes:
 
-      to stun it'
-    speed: 1.25
+      never stand still'
+    speed: 1.45
     damage: 1
-    pause: 1.7
+    pause: 1.4
     chargesInRow: 3
-    chargeWeight: 1.5
-    slamWeight: 2
+    chargeWeight: 0
+    slamWeight: 0
     volleyWeight: 0
-    barrageWeight: 1
+    barrageWeight: 0
     volleyShots: 3
     barrageShots: 7
-    summonCount: 6
+    summonCount: 0
     enraged: 1
   roarSeconds: 1.3
   firstPause: 5
@@ -208,9 +212,13 @@ MonoBehaviour:
   barrageSpread: 5
   barrageDelay: 0.16
   barrageDamage: 14
-  summoned: {fileID: 11400000, guid: 7959df2bfd3674e43b0260c26cb624de, type: 2}
+  summoned: {fileID: 0}
   summonSeconds: 0.9
   helperDamage: 0.5
+  frontDamage: 1
+  frontAngle: 80
+  attacksUntilTired: 5
+  repeatFactor: 0.3
 --- !u!114 &5475898236238212004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280,6 +288,60 @@ MonoBehaviour:
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.BossShots
   markTemplate: {fileID: 366282659391340565}
   shotTemplate: {fileID: 1728399830646800447}
+--- !u!114 &1842527256966922843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964720618036056936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5101893e7ba62ec43afde9b495141007, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weights:
+  - 2
+  - 1.4
+  - 1.2
+  minimumRange: 0
+  maximumRange: 5.2
+  warning: 0.85
+  damage: 15
+  cuts: 010000000200000003000000
+  radius: 5
+  angle: 150
+  step: 1.6
+  nextWarning: 0.7
+  push: 6
+--- !u!114 &8115616409236921279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964720618036056936}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbbadda6437646c4bb7ac3a51d27c816, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weights:
+  - 0
+  - 1.3
+  - 1.6
+  minimumRange: 0
+  maximumRange: 30
+  warning: 0.75
+  damage: 16
+  strikes: 010000000200000003000000
+  digSeconds: 0.5
+  followSeconds: 1
+  followSpeed: 9
+  radius: 2.7
+  push: 9
+  burstSeconds: 0.4
+  depth: 4.5
 --- !u!1 &1284223813586217008
 GameObject:
   m_ObjectHideFlags: 0
@@ -341,8 +403,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -364,11 +424,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2423033876410924570
 GameObject:
@@ -431,8 +489,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -454,11 +510,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2813109157078657038
 GameObject:
@@ -521,8 +575,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -544,11 +596,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2876779902545847755
 GameObject:
@@ -611,8 +661,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -634,11 +682,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2933929323598553082
 GameObject:
@@ -702,8 +748,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -725,11 +769,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &366282659391340565
 MonoBehaviour:
@@ -804,8 +846,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -827,11 +867,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4671481811290640562
 GameObject:
@@ -894,8 +932,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -917,11 +953,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &4828927749880112139
 GameObject:
@@ -984,8 +1018,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1007,11 +1039,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &6502236946246233502
 GameObject:
@@ -1074,8 +1104,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1097,11 +1125,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &6711513793352692151
 GameObject:
@@ -1197,8 +1223,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1220,11 +1244,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8922218209714672552
 MonoBehaviour:
@@ -1299,8 +1321,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1322,11 +1342,9 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &9138033958211527966
 GameObject:
@@ -1389,8 +1407,6 @@ MeshRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1412,9 +1428,7 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b74238f96fdf42443b3e7e200883591f, type: 3}
+  m_Name: Onboarding
+  m_EditorClassIdentifier: 
+  firstBattle:
+    boss: {fileID: 11400000, guid: ed4a20afb3d1c684b884c258d35641dd, type: 2}
+    spawns: {fileID: 11400000, guid: 26a2fe1274b279146a0a326f2b5bce3e, type: 2}
+    teaches: 1
+    bugHealth: 0.65
+    bugDamage: 0.25
+    heroFloor: 0.3
+    tiresAfter: 70
+    maximumSeconds: 95
+    godSlashCost: 24
+    godSlashDamage: 0.35
+    offers:
+    - heroLevel: 2
+      cards:
+      - {fileID: 11400000, guid: 2d1374371da79ff4eaba7f0a15e3b869, type: 2}
+      - {fileID: 11400000, guid: be766dcf5cf5b3040bba2d2bd735084e, type: 2}
+      - {fileID: 11400000, guid: 9981cd99ca8305649be80f0c02d7bbab, type: 2}
+    - heroLevel: 3
+      cards:
+      - {fileID: 11400000, guid: f82aa6fc3c6f9404abffcc43f39c6953, type: 2}
+      - {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
+      - {fileID: 11400000, guid: acb3297b4929eb443b4d4ed97d764dbf, type: 2}
+    coins: 250
+    diamonds: 10
+    experience: 75
+    playerLevel: 2
+  secondBattle:
+    boss: {fileID: 11400000, guid: 2ca944e4c9bf04346b3f55109bfd5dc1, type: 2}
+    spawns: {fileID: 11400000, guid: 66392a2f017fa4940b0e89a739f153d3, type: 2}
+    teaches: 0
+    bugHealth: 0.85
+    bugDamage: 0.3
+    heroFloor: 0
+    tiresAfter: 125
+    maximumSeconds: 165
+    godSlashCost: 60
+    godSlashDamage: 0.25
+    offers:
+    - heroLevel: 2
+      cards:
+      - {fileID: 11400000, guid: 2bd3946dd579b874ab68e88ac3d08151, type: 2}
+    - heroLevel: 3
+      cards:
+      - {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
+    coins: 450
+    diamonds: 15
+    experience: 110
+    playerLevel: 3
+  unlock: {fileID: 11400000, guid: 25bc82c42fdf791419aaf4ddb736b7e6, type: 2}
+  cosmetic: {fileID: 11400000, guid: 16debc4f55b0a5346866b3e9190d0102, type: 2}

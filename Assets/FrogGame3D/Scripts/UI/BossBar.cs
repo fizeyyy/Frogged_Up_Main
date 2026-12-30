@@ -65,9 +65,10 @@ namespace FroggedUp
             bool hidden = target != null && (place.x < 0 || place.x > 1 || place.y < 0 || place.y > 1);
             if (arrow.gameObject.activeSelf != hidden) arrow.gameObject.SetActive(hidden);
             if (!hidden) return;
-            var center = new Vector2(Screen.width / 2f, Screen.height / 2f);
+            // Not under a notch.
+            Vector2 center = Screen.safeArea.center;
             var offset = new Vector2(place.x * Screen.width, place.y * Screen.height) - center;
-            Vector2 room = center - Vector2.one * (Screen.width * arrowMargin);
+            Vector2 room = Screen.safeArea.size / 2 - Vector2.one * (Screen.width * arrowMargin);
             float scale = Mathf.Min(room.x / Mathf.Max(0.01f, Mathf.Abs(offset.x)), room.y / Mathf.Max(0.01f, Mathf.Abs(offset.y)));
             arrow.position = center + offset * scale;
             arrow.rotation = Quaternion.Euler(0, 0, Vector2.SignedAngle(Vector2.up, offset));

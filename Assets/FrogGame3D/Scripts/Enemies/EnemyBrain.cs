@@ -27,6 +27,9 @@ namespace FroggedUp
         /// <summary>The bug died or left the pond.</summary>
         public virtual void End() { }
         /// <summary>1 = full damage.</summary>
-        public virtual float GetDamageFactor(AttackKind kind) => 1;
+        /// <param name="direction">Where the hit goes.</param>
+        public virtual float GetDamageFactor(AttackKind kind, Vector3 direction) => 1;
+        /// <summary>Whether the hit bounces off armour.</summary>
+        public virtual bool IsBlocked(AttackKind kind, Vector3 direction) => false;
     }
 }

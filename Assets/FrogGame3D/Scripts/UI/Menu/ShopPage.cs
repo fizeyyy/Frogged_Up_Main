@@ -21,7 +21,6 @@ namespace FroggedUp
             [Tooltip("Not used for the treasury.")]
             public CosmeticSlot slot;
             public bool isTreasury;
-            public GameObject notice;
         }
 
         [Header("Shop")]
@@ -34,11 +33,14 @@ namespace FroggedUp
         [SerializeField] private TMP_Text itemDescription;
         [SerializeField] private PriceButton action;
         [SerializeField] private Color offerColor = new Color(0.31f, 0.8f, 0.58f);
+        [Tooltip("Shown instead of the price while the player level is too low.")]
+        [SerializeField] private Sprite lockIcon;
 
         private readonly List<ShopTile> tiles = new List<ShopTile>();
         private readonly List<GameDataAsset> items = new List<GameDataAsset>();
         private Tab open;
-        private int selected;
+        private int selected, storeVersion;
+        private bool hadAd;
 
         private GameDataAsset Selected => items[selected];
 
@@ -65,7 +67,11 @@ namespace FroggedUp
         {
             open = tab;
             items.Clear();
-            if (tab.isTreasury) items.AddRange(Context.Config.offers);
+            if (tab.isTreasury)
+            {
+                Context.Store.Refresh();
+                items.AddRange(Context.Config.offers.FindAll(offer => (!offer.NeedsAd || Context.Ads.IsSupported) && (!offer.IsPurchase || Context.Store.IsSupported)));
+            }
             else items.AddRange(Context.Config.cosmetics.FindAll(item => item.slot == tab.slot));
             while (tiles.Count < items.Count)
             {
@@ -88,6 +94,26 @@ namespace FroggedUp
             Select(Mathf.Max(0, items.FindIndex(item => item is CosmeticData cosmetic && Account.IsWorn(cosmetic))));
         }
 
+        public RectTransform ActionPlace => (RectTransform)action.transform;
+        public bool IsSelected(CosmeticData item) => items.Count > 0 && Selected == item;
+
+        /// <summary>Opens the tab of a cosmetic and scrolls to it.</summary>
+        public void Reveal(CosmeticData item)
+        {
+            if (!items.Contains(item)) Show(tabs.Find(tab => !tab.isTreasury && tab.slot == item.slot));
+            ScrollTo(list, GetPlace(item));
+        }
+
+        /// <summary>The tile of a cosmetic in the open tab.</summary>
+        public RectTransform GetPlace(CosmeticData item) => (RectTransform)tiles[items.IndexOf(item)].transform;
+
+        /// <summary>The first tile in the open tab that needs a higher player level, or null.</summary>
+        public RectTransform GetFirstLocked()
+        {
+            int index = items.FindIndex(item => item is CosmeticData cosmetic && !Account.Owns(cosmetic) && !Account.IsUnlocked(cosmetic));
+            return index < 0 ? null : (RectTransform)tiles[index].transform;
+        }
+
         private void Select(int index)
         {
             selected = index;
@@ -96,37 +122,69 @@ namespace FroggedUp
 
         protected override void Refresh()
         {
+            storeVersion = Context.Store.Version;
             for (int i = 0; i < items.Count; i++)
             {
                 tiles[i].SetSelected(i == selected);
                 if (items[i] is CosmeticData cosmetic)
                 {
                     bool owned = Account.Owns(cosmetic), worn = Account.IsWorn(cosmetic);
-                    tiles[i].ShowState(worn ? "EQUIPPED" : owned ? "OWNED" : cosmetic.price.amount.ToString("N0"),
-                        owned ? null : Context.Config.GetIcon(cosmetic.price.currency), worn);
+                    bool locked = !owned && !Account.IsUnlocked(cosmetic);
+                    tiles[i].ShowState(worn ? "EQUIPPED" : owned ? "OWNED" : locked ? $"LV {cosmetic.requiredLevel}" : cosmetic.price.amount.ToString("N0"),
+                        owned ? null : locked ? lockIcon : Context.Config.GetIcon(cosmetic.price.currency), worn);
+                    tiles[i].SetLocked(locked);
                 }
                 else if (items[i] is OfferData offer)
-                    tiles[i].ShowState(!offer.daily ? offer.price.amount.ToString("N0") : Account.IsAvailable(offer) ? "FREE" : "TOMORROW",
-                        offer.daily ? null : Context.Config.GetIcon(offer.price.currency), false);
+                {
+                    tiles[i].SetLocked(false);
+                    if (offer.NeedsAd) tiles[i].ShowState(Account.IsAvailable(offer) ? $"WATCH AD ({Account.GetAdsLeft(offer)})" : "TOMORROW", null, false);
+                    else if (offer.IsPurchase) tiles[i].ShowState(GetStorePrice(offer) ?? "-", null, false);
+                    else tiles[i].ShowState(offer.price.amount.ToString("N0"), Context.Config.GetIcon(offer.price.currency), false);
+                }
             }
-            foreach (Tab tab in tabs) tab.notice.SetActive(tab.isTreasury && HasGift(Account));
 
             itemName.text = Selected.displayName;
-            itemDescription.text = Selected.description;
+            itemDescription.text = Selected is CosmeticData wanted && !Account.Owns(wanted) && !Account.IsUnlocked(wanted)
+                ? $"Costs {MenuContext.Format(wanted.price)} from player level {wanted.requiredLevel}" : Selected.description;
             if (Selected is CosmeticData chosen)
             {
                 TryOn(chosen);
                 if (Account.IsWorn(chosen)) action.ShowState("EQUIPPED");
                 else if (Account.Owns(chosen)) action.ShowAction("EQUIP");
+                else if (!Account.IsUnlocked(chosen)) action.ShowState($"<size=75%>PLAYER\nLV {chosen.requiredLevel}");
                 else action.ShowPrice(chosen.price, Context.Config.GetIcon(chosen.price.currency), Account.CanAfford(chosen.price));
             }
             else if (Selected is OfferData offer)
             {
                 Context.Stage.Outfit.Wear(Account);
-                if (!offer.daily) action.ShowPrice(offer.price, Context.Config.GetIcon(offer.price.currency), Account.CanAfford(offer.price));
-                else if (Account.IsAvailable(offer)) action.ShowAction("CLAIM", true);
-                else action.ShowState("TOMORROW");
+                hadAd = Context.Ads.HasRewarded;
+                if (offer.IsPurchase)
+                {
+                    string price = GetStorePrice(offer);
+                    if (Context.Store.IsBuying) action.ShowState("<size=75%>PLEASE\nWAIT");
+                    else if (price != null) action.ShowAction(price, true);
+                    else action.ShowState("<size=75%>STORE NOT\nREACHED");
+                }
+                else if (!offer.NeedsAd) action.ShowPrice(offer.price, Context.Config.GetIcon(offer.price.currency), Account.CanAfford(offer.price));
+                else if (!Account.IsAvailable(offer)) action.ShowState("TOMORROW");
+                else if (hadAd) action.ShowAction("WATCH AD", true);
+                else action.ShowState("<size=75%>NO AD\nRIGHT NOW");
             }
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+            // Ads and prices load in the background.
+            if (storeVersion != Context.Store.Version || Selected is OfferData offer && offer.NeedsAd && hadAd != Context.Ads.HasRewarded) Refresh();
+        }
+
+        /// <summary>Null while it cannot be bought.</summary>
+        private string GetStorePrice(OfferData offer)
+        {
+            string price = Context.Store.GetPrice(offer);
+            // The font does not have the symbol of every currency.
+            return price == null || itemName.font.HasCharacters(price, out uint[] _, true, true) ? price : Context.Store.GetPlainPrice(offer);
         }
 
         private void TryOn(CosmeticData item)
@@ -146,7 +204,12 @@ namespace FroggedUp
             else if (Selected is OfferData offer)
             {
                 void Buy() => Context.Report(Account.Buy(offer), GetContent(offer), SoundId.Reward);
-                if (offer.daily) Buy();
+                if (offer.NeedsAd) Context.Ads.ShowRewarded(earned =>
+                {
+                    if (earned) Context.Report(Account.ClaimForAd(offer), GetContent(offer), SoundId.Reward);
+                });
+                // The store asks for itself.
+                else if (offer.IsPurchase) Context.Store.Buy(offer);
                 else Ask(offer.icon, Color.white, offer.price, Buy);
             }
         }
@@ -162,13 +225,6 @@ namespace FroggedUp
             Context.Dialog.Ask(Selected.displayName, picture, color, $"Buy for {MenuContext.Format(price)}?", price, Context.Config.GetIcon(price.currency), buy);
         }
 
-        private static string GetContent(OfferData offer)
-        {
-            string coins = offer.coins > 0 ? $"+{offer.coins:N0} coins" : "", diamonds = offer.diamonds > 0 ? $"+{offer.diamonds} diamonds" : "";
-            return coins + (coins != "" && diamonds != "" ? "  " : "") + diamonds;
-        }
-
-        /// <summary>Whether something free is waiting.</summary>
-        public static bool HasGift(PlayerAccount account) => account.Config.offers.Exists(offer => offer.daily && account.IsAvailable(offer));
+        private static string GetContent(OfferData offer) => MenuContext.Describe(offer.coins, offer.diamonds);
     }
 }

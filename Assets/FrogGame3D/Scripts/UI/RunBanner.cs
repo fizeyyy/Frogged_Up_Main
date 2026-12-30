@@ -22,7 +22,7 @@ namespace FroggedUp
         public void Initialize(RunController run, BossDirector boss, SwarmMemory swarm)
         {
             group.alpha = 0;
-            boss.Arrived += enemy => Show(enemy.Data.displayName.ToUpperInvariant(), $"Level {run.PondLevel}\n{(enemy.Brain is BossBrain brain ? brain.Phases[0].hint : "")}", danger);
+            boss.Arrived += enemy => Show(enemy.Data.displayName.ToUpperInvariant(), (run.Battle == null ? $"Level {run.PondLevel}\n" : "") + (enemy.Brain is BossBrain brain ? brain.Current.hint : ""), danger);
             boss.PhaseChanged += phase => Show(phase.title, phase.hint, danger);
             swarm.Adapted += () => Show("BUBBLES",
                 $"They block {palette.GetLabel(swarm.Resisted)}\nPop them with <color=#{ColorUtility.ToHtmlStringRGB(palette.GetColor(swarm.Weakness))}>{palette.GetLabel(swarm.Weakness)}</color>", calm);

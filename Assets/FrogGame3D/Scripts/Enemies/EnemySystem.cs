@@ -31,6 +31,8 @@ namespace FroggedUp
         /// <summary>Strength of bugs that appear from now on.</summary>
         public float HealthFactor { get; set; } = 1;
         public float DamageFactor { get; set; } = 1;
+        /// <summary>Not for giants.</summary>
+        public float SpeedFactor { get; set; } = 1;
 
         /// <summary>Raised for every hit, including the last one.</summary>
         public event Action<Enemy, DamageInfo> Hurt;
@@ -57,7 +59,7 @@ namespace FroggedUp
         {
             Prewarm(data, 0);
             Enemy enemy = pools[data].Get();
-            enemy.Spawn(data, position, LookAt(player.Position - position, Quaternion.identity), healthFactor, damageFactor);
+            enemy.Spawn(data, position, LookAt(player.Position - position, Quaternion.identity), healthFactor, damageFactor, data.isGiant ? 1 : SpeedFactor);
             if (enemy.Brain != null) enemy.Brain.Begin(enemy, world);
             largestBody = Mathf.Max(largestBody, data.bodyRadius);
             active.Add(enemy);
@@ -88,7 +90,10 @@ namespace FroggedUp
         public bool Damage(Enemy enemy, DamageInfo hit)
         {
             if (!enemy.IsAlive || hit.amount <= 0) return false;
-            hit.amount *= enemy.GetDamageFactor(hit.kind);
+            float factor = enemy.GetDamageFactor(hit.kind, hit.direction);
+            if (factor <= 0) return false;
+            hit.amount *= factor;
+            hit.blocked = enemy.Brain != null && enemy.Brain.IsBlocked(hit.kind, hit.direction);
             hit.bubble = enemy.GetBubbleEffect(hit.kind);
             enemy.ApplyDamage(hit);
             Hurt?.Invoke(enemy, hit);

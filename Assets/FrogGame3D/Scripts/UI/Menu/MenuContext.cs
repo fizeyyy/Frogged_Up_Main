@@ -12,6 +12,8 @@ namespace FroggedUp
         public AccountBar Bar { get; set; }
         public AudioManager Sounds { get; set; }
         public MenuStage Stage { get; set; }
+        public AdService Ads { get; set; }
+        public StoreService Store { get; set; }
 
         public ProgressionConfig Config => Account.Config;
 
@@ -47,8 +49,15 @@ namespace FroggedUp
 
         public void Refuse(string message)
         {
-            Sounds.Play(SoundId.BugTap);
+            Sounds.Play(SoundId.Denied);
             Toast.Show(message, false);
+        }
+
+        /// <summary>What the player just got.</summary>
+        public static string Describe(int coins, int diamonds)
+        {
+            string first = coins > 0 ? $"+{coins:N0} coins" : "", second = diamonds > 0 ? $"+{diamonds:N0} diamonds" : "";
+            return first + (first != "" && second != "" ? "  " : "") + second;
         }
 
         public static string Format(Price price) => $"{price.amount:N0} {(price.currency == Currency.Coins ? "coins" : "diamonds")}";

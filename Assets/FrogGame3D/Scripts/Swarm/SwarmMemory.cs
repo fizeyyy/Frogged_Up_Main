@@ -13,23 +13,10 @@ namespace FroggedUp
         /// <summary>Attacks the swarm can learn. The God Slash is not one of them.</summary>
         public const int Kinds = 5;
 
-        [Header("Rhythm")]
-        [Tooltip("Seconds until the first change. Not a multiple of the boss's arrival, so the two do not overlap.")]
-        [SerializeField, Min(1)] private float firstSeconds = 75f;
-        [SerializeField, Min(5)] private float seconds = 60f;
 
-        [Header("Bubbles")]
-        [Tooltip("Share of new bugs that carry one.")]
-        [SerializeField, Range(0, 1)] private float bubbleShare = 0.6f;
-        [Tooltip("Damage of the resisted attack.")]
-        [SerializeField, Range(0.05f, 1)] private float resistedDamage = 0.35f;
-        [Tooltip("The sword is the player's own attack and never becomes weaker than this.")]
-        [SerializeField, Range(0.05f, 1)] private float resistedSwordDamage = 0.5f;
-        [SerializeField, Min(1)] private float weakDamage = 1.75f;
-        [Tooltip("Experience and coins for a kill with the weak attack.")]
-        [SerializeField, Min(1)] private int weakReward = 2;
 
         private readonly float[] damage = new float[Kinds];
+        private SwarmBalance balance;
         private HelperSquad squad;
         private float left;
 
@@ -38,15 +25,16 @@ namespace FroggedUp
         public AttackKind Resisted { get; private set; }
         public AttackKind Weakness { get; private set; }
         /// <summary>From 0 to 1, until the next change.</summary>
-        public float Progress => 1 - Mathf.Clamp01(left / seconds);
+        public float Progress => 1 - Mathf.Clamp01(left / balance.seconds);
         public float GetDamage(AttackKind kind) => damage[(int)kind];
 
         public event Action Adapted;
 
-        public void Initialize(EnemySystem enemies, HelperSquad helperSquad)
+        public void Initialize(SwarmBalance swarmBalance, EnemySystem enemies, HelperSquad helperSquad)
         {
+            balance = swarmBalance;
             squad = helperSquad;
-            left = firstSeconds;
+            left = balance.firstSeconds;
             enemies.Hurt += (enemy, hit) =>
             {
                 // Damage beyond the last bit of health was wasted and taught nobody anything.
@@ -54,8 +42,8 @@ namespace FroggedUp
             };
             enemies.Spawned += enemy =>
             {
-                if (!HasAdapted || enemy.Data.isGiant || Random.value >= bubbleShare) return;
-                enemy.GrowBubble(Resisted, Resisted == AttackKind.Sword ? resistedSwordDamage : resistedDamage, Weakness, weakDamage, weakReward);
+                if (!HasAdapted || enemy.Data.isGiant || Random.value >= balance.bubbleShare) return;
+                enemy.GrowBubble(Resisted, Resisted == AttackKind.Sword ? balance.resistedSwordDamage : balance.resistedDamage, Weakness, balance.weakDamage, balance.weakReward);
             };
         }
 
@@ -70,7 +58,7 @@ namespace FroggedUp
 
         public void Adapt()
         {
-            left = seconds;
+            left = balance.seconds;
             int favourite = -1, neglected = -1;
             for (int i = 0; i < Kinds; i++)
             {

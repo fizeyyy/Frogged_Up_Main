@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11418021a58666f4a8ec813dfcf72962, type: 3}
+  m_Name: YoungBeetle
+  m_EditorClassIdentifier: FrogGame3D::FroggedUp.EnemyData
+  displayName: Young Beetle
+  prefab: {fileID: 5368702112132311951, guid: 311e4a67dd5483641a07d7986ad304b3, type: 3}
+  isGiant: 1
+  moveSpeed: 2
+  speedVariation: 0
+  turnSpeed: 160
+  bodyRadius: 1.3
+  maximumHealth: 2200
+  knockbackResistance: 1
+  deathColor: {r: 0.627451, g: 0.54901963, b: 0.4862745, a: 1}
+  attackDamage: 4
+  attackInterval: 1.4
+  attackWindup: 0.4
+  attackReach: 0.5
+  experience: 0
+  coins: 0
+  coinChance: 1
+  pieces: 10

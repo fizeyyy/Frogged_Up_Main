@@ -30,6 +30,14 @@ namespace FroggedUp
             }
         }
 
+        /// <summary>The slot of a special attack.</summary>
+        public RectTransform GetPlace(AutoSpecial special)
+        {
+            for (int i = 0; i < slots.Count; i++)
+                if (specials.All[i] == special) return (RectTransform)slots[i].root.transform;
+            return (RectTransform)transform;
+        }
+
         public void Tick()
         {
             for (int i = 0; i < slots.Count; i++)

@@ -28,6 +28,8 @@ namespace FroggedUp
         [Header("Shop")]
         [Tooltip("Owned from the beginning, and worn until something else is chosen. Every slot needs exactly one.")]
         public bool startsOwned;
+        [Tooltip("The player level at which it can be bought. Whoever owns it already keeps it.")]
+        [Min(1)] public int requiredLevel = 1;
         public Price price;
     }
 }

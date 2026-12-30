@@ -23,6 +23,7 @@ namespace FroggedUp
         private float age;
 
         public bool IsOpen => gameObject.activeSelf;
+        public RectTransform ConfirmPlace => (RectTransform)confirm.transform;
 
         public void Initialize()
         {

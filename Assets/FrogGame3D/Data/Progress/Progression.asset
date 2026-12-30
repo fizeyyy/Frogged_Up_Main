@@ -76,13 +76,37 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c2203a369a448ff409074d28cbf6739d, type: 2}
   - {fileID: 11400000, guid: ca05fb0247bf617499bee7938a650e4b, type: 2}
   offers:
-  - {fileID: 11400000, guid: f08869bef64de744692323d0e0c8ebf1, type: 2}
+  - {fileID: 11400000, guid: f483d64d94d82e443927e689c5a4aa1e, type: 2}
+  - {fileID: 11400000, guid: 0a6472329f3282d4e9cc774fde220ea5, type: 2}
+  - {fileID: 11400000, guid: 4ff3187404be9a4429cc8d4578c8dccf, type: 2}
+  - {fileID: 11400000, guid: 60087114c6c6de445968c5f35d71e4f2, type: 2}
+  - {fileID: 11400000, guid: 058b89e0a1da50a4c9380b36e1418c9b, type: 2}
+  - {fileID: 11400000, guid: ad026ab2e0e3c7c47b0884600cf0bc62, type: 2}
+  - {fileID: 11400000, guid: 4054c71c51d0fb54f9d17e0adc7dd733, type: 2}
   - {fileID: 11400000, guid: 18bdac74b2041fc40aea4a7be30f7d8d, type: 2}
   - {fileID: 11400000, guid: d494507322b0eed43b60657953e50e00, type: 2}
   - {fileID: 11400000, guid: fa631d4017c829b48b62b77fcc7b0a81, type: 2}
+  dailyRewards:
+  - coins: 100
+    diamonds: 0
+  - coins: 200
+    diamonds: 0
+  - coins: 0
+    diamonds: 10
+  - coins: 300
+    diamonds: 0
+  - coins: 0
+    diamonds: 15
+  - coins: 500
+    diamonds: 0
+  - coins: 750
+    diamonds: 40
   hero: {fileID: 11400000, guid: 7dbabd837e1252945904d41c4865e6ad, type: 2}
   coinIcon: {fileID: 21300000, guid: 36898ccaf4b6eed4a9041f4d5700c91a, type: 3}
   diamondIcon: {fileID: 21300000, guid: 385fdd8bd5089784891b09908dcd7a1c, type: 3}
+  onboarding: {fileID: 11400000, guid: 4ba133eea0271db4e88d2f7095eb3d8d, type: 2}
+  balance: {fileID: 11400000, guid: fecdced9b487de940afbfa1d72950824, type: 2}
+  ads: {fileID: 11400000, guid: f000a396b514a264f939d30373ecebea, type: 2}
   frogSlots: 01000000010000000100000009000000
   abilitySlots: 01000000010000000c000000
   firstLevel: 60

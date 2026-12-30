@@ -14,6 +14,10 @@ namespace FroggedUp
         [SerializeField] private Color readyColor = Color.white;
         [SerializeField] private Color waitingColor = new Color(0.45f, 0.45f, 0.5f, 0.9f);
 
+        /// <summary>Lets the onboarding stop the battle until the player has tapped.</summary>
+        public bool WorksWhilePaused { get; set; }
+        public RectTransform Place => (RectTransform)button.transform;
+
         private GodSlash slash;
         private RunController run;
 
@@ -26,12 +30,12 @@ namespace FroggedUp
 
         private void Use()
         {
-            if (!run.IsOver && Time.timeScale > 0) slash.TryUse();
+            if (!run.IsOver && !run.IsFallen && (Time.timeScale > 0 || WorksWhilePaused)) slash.TryUse();
         }
 
         public void Tick()
         {
-            bool ready = slash.IsReady && !run.IsOver;
+            bool ready = slash.IsReady && !run.IsOver && !run.IsFallen;
             fill.fillAmount = slash.Charge;
             icon.color = ready ? readyColor : waitingColor;
             button.interactable = ready;

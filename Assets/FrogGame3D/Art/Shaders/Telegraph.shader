@@ -7,6 +7,8 @@ Shader "Frogged Up/Telegraph"
         _Progress ("Progress", Range(0, 1)) = 0.5
         _Strip ("Strip (0 = circle)", Float) = 0
         _Aspect ("Length / Width", Float) = 1
+        _Inner ("Safe middle of a circle", Range(0, 1)) = 0
+        _Cone ("Part of a circle", Range(0, 1)) = 1
     }
     SubShader
     {
@@ -25,7 +27,7 @@ Shader "Frogged Up/Telegraph"
 
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
-                float _Progress, _Strip, _Aspect;
+                float _Progress, _Strip, _Aspect, _Inner, _Cone;
             CBUFFER_END
 
             struct Varyings
@@ -46,10 +48,14 @@ Shader "Frogged Up/Telegraph"
             {
                 float2 centered = input.uv * 2 - 1;
                 // Distance to the edge, where 0 is the edge and 1 is half the width.
-                float circle = 1 - length(centered);
+                float radius = length(centered);
+                float circle = min(1 - radius, _Inner > 0 ? radius - _Inner : 1);
+                // How far it is to the straight sides of a slice.
+                float side = _Cone * PI - abs(atan2(centered.x, centered.y));
+                circle = min(circle, _Cone < 1 ? (abs(side) < HALF_PI ? sin(side) : sign(side)) * radius : 1);
                 float strip = min(1 - abs(centered.x), (1 - abs(centered.y)) * _Aspect);
                 float inside = lerp(circle, strip, _Strip);
-                float position = lerp(length(centered), input.uv.y, _Strip);
+                float position = lerp((radius - _Inner) / (1 - _Inner), input.uv.y, _Strip);
                 float filled = step(position, _Progress);
                 float edge = 1 - smoothstep(0.05, 0.09, inside);
                 float alpha = max(lerp(0.4, 0.72, filled), edge * 0.95) * step(0, inside);

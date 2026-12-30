@@ -7,7 +7,8 @@ namespace FroggedUp
     public class Telegraph : MonoBehaviour
     {
         private const float Height = 0.18f;
-        private static readonly int Progress = Shader.PropertyToID("_Progress"), Strip = Shader.PropertyToID("_Strip"), Aspect = Shader.PropertyToID("_Aspect");
+        private static readonly int Progress = Shader.PropertyToID("_Progress"), Strip = Shader.PropertyToID("_Strip"), Aspect = Shader.PropertyToID("_Aspect"),
+            Inner = Shader.PropertyToID("_Inner"), Cone = Shader.PropertyToID("_Cone");
 
         private MeshRenderer meshRenderer;
         private MaterialPropertyBlock block;
@@ -16,6 +17,21 @@ namespace FroggedUp
         {
             center.y = Height;
             Show(center, Quaternion.Euler(90, 0, 0), new Vector2(radius * 2, radius * 2), 0, progress);
+        }
+
+        /// <summary>Everything between two circles. The middle is safe.</summary>
+        public void ShowRing(Vector3 center, float innerRadius, float radius, float progress)
+        {
+            center.y = Height;
+            Show(center, Quaternion.Euler(90, 0, 0), new Vector2(radius * 2, radius * 2), 0, progress, innerRadius / radius);
+        }
+
+        /// <summary>A slice of a circle.</summary>
+        /// <param name="angle">Its whole width in degrees.</param>
+        public void ShowCone(Vector3 center, Vector3 direction, float radius, float angle, float progress)
+        {
+            center.y = Height;
+            Show(center, Quaternion.LookRotation(Vector3.down, direction), new Vector2(radius * 2, radius * 2), 0, progress, 0, angle / 360);
         }
 
         /// <summary>A strip that starts at a point and leads away from it.</summary>
@@ -28,7 +44,7 @@ namespace FroggedUp
 
         public void Hide() => gameObject.SetActive(false);
 
-        private void Show(Vector3 center, Quaternion rotation, Vector2 size, float strip, float progress)
+        private void Show(Vector3 center, Quaternion rotation, Vector2 size, float strip, float progress, float inner = 0, float cone = 1)
         {
             block ??= new MaterialPropertyBlock();
             if (meshRenderer == null) meshRenderer = GetComponent<MeshRenderer>();
@@ -36,6 +52,8 @@ namespace FroggedUp
             transform.localScale = new Vector3(size.x, size.y, 1);
             block.SetFloat(Progress, Mathf.Clamp01(progress));
             block.SetFloat(Strip, strip);
+            block.SetFloat(Inner, inner);
+            block.SetFloat(Cone, cone);
             block.SetFloat(Aspect, size.y / size.x);
             meshRenderer.SetPropertyBlock(block);
             if (!gameObject.activeSelf) gameObject.SetActive(true);

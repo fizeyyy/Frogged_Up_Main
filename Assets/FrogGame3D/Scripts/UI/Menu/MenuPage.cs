@@ -23,6 +23,7 @@ namespace FroggedUp
         protected PlayerAccount Account => Context.Account;
         public bool IsOpen => gameObject.activeSelf;
         public bool ShowsHero => showsHero;
+        public RectTransform ClosePlace => (RectTransform)close.transform;
         /// <summary>The player wants to leave.</summary>
         public event Action Closed;
 
@@ -45,11 +46,25 @@ namespace FroggedUp
             Refresh();
         }
 
+        /// <summary>Does the same as the close button.</summary>
+        protected void Leave() => Closed?.Invoke();
+
         public void Close()
         {
             if (!IsOpen) return;
             OnClose();
             gameObject.SetActive(false);
+        }
+
+        /// <summary>Scrolls a list until an item is in the middle, as far as possible.</summary>
+        protected static void ScrollTo(ScrollRect list, RectTransform item)
+        {
+            Canvas.ForceUpdateCanvases();
+            float room = list.content.rect.height - list.viewport.rect.height;
+            if (room <= 0) return;
+            float top = list.content.rect.yMax - list.content.InverseTransformPoint(item.TransformPoint(item.rect.center)).y;
+            list.StopMovement();
+            list.verticalNormalizedPosition = 1 - Mathf.Clamp01((top - list.viewport.rect.height / 2) / room);
         }
 
         protected abstract void OnInitialize();

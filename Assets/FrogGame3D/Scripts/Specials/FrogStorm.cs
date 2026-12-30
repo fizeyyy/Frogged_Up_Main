@@ -9,9 +9,6 @@ namespace FroggedUp
     public class FrogStorm : AutoSpecial
     {
         [Header("Frog Storm")]
-        [SerializeField, Min(0)] private float damage = 22f;
-        [SerializeField, Min(0)] private float damagePerLevel = 0.3f;
-        [SerializeField, Min(0.1f)] private float radius = 2.3f;
         [SerializeField, Min(0)] private float knockback = 12f;
         [Tooltip("How far from the hero frogs look for bugs.")]
         [SerializeField, Min(1)] private float range = 8f;
@@ -23,7 +20,9 @@ namespace FroggedUp
         private readonly List<Enemy> found = new List<Enemy>();
         private Action<Vector3> land;
 
+        private FrogStormBalance Balance => Context.Balance.frogStorm;
         public override SpecialKind Kind => SpecialKind.FrogStorm;
+        protected override float Cooldown => Balance.cooldown;
 
         protected override bool TryFire()
         {
@@ -44,13 +43,13 @@ namespace FroggedUp
         private void Land(Vector3 position)
         {
             RunStats stats = Context.Services.Stats;
-            float reach = radius * stats.Factor(RunStat.Area);
+            float reach = Balance.radius * stats.Factor(RunStat.Area);
             Context.Services.Feedback.ShowExplosion(position, reach, color);
             Context.Services.Enemies.Find(position, reach, found);
             foreach (Enemy enemy in found)
                 Context.Services.Enemies.Damage(enemy, new DamageInfo
                 {
-                    kind = AttackKind.Explosion, amount = damage * Growth(damagePerLevel) * stats.Factor(RunStat.FrogDamage),
+                    kind = AttackKind.Explosion, amount = Balance.damage * Growth(Balance.damagePerLevel) * stats.Factor(RunStat.FrogDamage),
                     direction = enemy.Position - position, knockback = knockback * stats.Factor(RunStat.Knockback)
                 });
         }

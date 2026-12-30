@@ -1,7 +1,7 @@
 {
     "name": "FrogGame3D.Tests",
     "rootNamespace": "FroggedUp.Tests",
-    "references": ["FrogGame", "FrogGame3D", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["FrogGame", "FrogGame3D", "FrogGame3D.Editor", "Unity.TextMeshPro", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],

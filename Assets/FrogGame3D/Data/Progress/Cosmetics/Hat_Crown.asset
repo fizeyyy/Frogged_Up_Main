@@ -23,6 +23,7 @@ MonoBehaviour:
   secondColor: {r: 1, g: 1, b: 1, a: 1}
   hat: {fileID: 4300000, guid: ec8d66ef628005f4f8cb424d5966d90a, type: 2}
   startsOwned: 0
+  requiredLevel: 16
   price:
     currency: 1
     amount: 100

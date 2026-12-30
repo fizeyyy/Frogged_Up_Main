@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 760fda1fe012bfc43a0edef3d536fa78, type: 3}
+  m_Name: MasterBalance
+  m_EditorClassIdentifier: 
+  difficulty: 1
+  bugHealth: 1
+  bugDamage: 1
+  bugSpeed: 1
+  bugCount: 1
+  bossHealth: 1
+  bossDamage: 1
+  coins: 1
+  upgradePrices: 1
+  heroLevels:
+    firstLevel: 5
+    growth: 6
+  godSlash:
+    firstCost: 150
+    costGrowth: 1.5
+    perWeakKill: 1
+    perGiant: 40
+    radius: 13
+    giantDamage: 0.1
+  bladeStorm:
+    cooldown: 14
+    waves: 8
+    damage: 0.7
+    damagePerLevel: 0.25
+    reach: 1.35
+    reachPerLevel: 0.08
+  warCry:
+    cooldown: 18
+    seconds: 5
+    secondsPerLevel: 0.5
+    speed: 2
+    speedPerLevel: 0.25
+  frogStorm:
+    cooldown: 16
+    damage: 22
+    damagePerLevel: 0.3
+    radius: 2.3
+  swarm:
+    firstSeconds: 75
+    seconds: 60
+    bubbleShare: 0.5
+    resistedDamage: 0.45
+    resistedSwordDamage: 0.5
+    weakDamage: 1.75
+    weakReward: 2

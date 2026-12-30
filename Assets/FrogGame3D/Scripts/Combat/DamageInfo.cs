@@ -16,6 +16,8 @@ namespace FroggedUp
         public bool critical;
         /// <summary>Filled in by EnemySystem.</summary>
         public BubbleEffect bubble;
+        /// <summary>Bounced off armour. Filled in by EnemySystem.</summary>
+        public bool blocked;
         /// <summary>Where the push goes. Its length does not matter.</summary>
         public Vector3 direction;
         /// <summary>Units per second.</summary>

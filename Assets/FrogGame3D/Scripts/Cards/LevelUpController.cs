@@ -21,6 +21,11 @@ namespace FroggedUp
         /// <summary>The run stands still while cards are shown.</summary>
         public bool IsOpen { get; private set; }
 
+        /// <summary>Decided in advance for some levels. Can be null.</summary>
+        public IReadOnlyList<PlannedOffer> Plan { get; set; }
+        /// <summary>Only cards for which this is true can be chosen. Null = all.</summary>
+        public Predicate<RunCard> Filter { get; set; }
+
         public event Action Opened;
         public event Action<RunCard> Chosen;
 
@@ -52,6 +57,7 @@ namespace FroggedUp
         {
             if (!IsOpen || index < 0 || index >= offer.Count) return;
             RunCard card = offer[index];
+            if (Filter != null && !Filter(card)) return;
             Deck.Take(card, context);
             Chosen?.Invoke(card);
             if (waiting > 0) ShowNext();
@@ -63,7 +69,7 @@ namespace FroggedUp
             // The level this offer belongs to, when several came at once.
             int level = experience.Level - waiting + 1;
             waiting--;
-            Deck.Deal(level, panel.Choices, offer);
+            Deck.Deal(level, panel.Choices, offer, FindPlan(level));
             if (offer.Count == 0)
             {
                 Close();
@@ -72,6 +78,17 @@ namespace FroggedUp
             panel.Show(level, offer, Deck);
             Opened?.Invoke();
         }
+
+        private IReadOnlyList<RunCard> FindPlan(int level)
+        {
+            if (Plan == null) return null;
+            foreach (PlannedOffer planned in Plan)
+                if (planned.heroLevel == level) return planned.cards;
+            return null;
+        }
+
+        /// <summary>The place of a card on the screen, while it is offered.</summary>
+        public RectTransform GetPlace(int index) => panel.GetPlace(index);
 
         private void Close()
         {

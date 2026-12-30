@@ -16,6 +16,8 @@ namespace FrogGame
         private readonly Dictionary<SoundId, AudioLibrary.Entry> entries = new Dictionary<SoundId, AudioLibrary.Entry>();
         private readonly Dictionary<SoundId, float> lastPlayed = new Dictionary<SoundId, float>();
         private int nextSource;
+        private AudioSource layerSource;
+        private float layerTarget;
         private float soundVolume, musicVolume;
 
         public float SoundVolume
@@ -35,7 +37,9 @@ namespace FrogGame
             {
                 musicVolume = Mathf.Clamp01(value);
                 PlayerPrefs.SetFloat(MusicKey, musicVolume);
-                if (library != null) musicSource.volume = musicVolume * library.musicVolume;
+                if (library == null) return;
+                musicSource.volume = musicVolume * library.musicVolume;
+                if (layerSource != null && layerTarget <= 0) layerSource.volume = 0;
             }
         }
 
@@ -52,8 +56,27 @@ namespace FrogGame
             {
                 musicSource.clip = library.music;
                 musicSource.loop = true;
-                musicSource.Play();
+                if (library.musicLayer != null)
+                {
+                    layerSource = musicSource.gameObject.AddComponent<AudioSource>();
+                    layerSource.clip = library.musicLayer;
+                    layerSource.loop = true;
+                    layerSource.volume = 0;
+                    // Both begin at the same sample.
+                    double start = AudioSettings.dspTime + 0.1;
+                    musicSource.PlayScheduled(start);
+                    layerSource.PlayScheduled(start);
+                }
+                else musicSource.Play();
             }
+        }
+
+        /// <summary>How loud the exciting layer of the music becomes, from 0 to 1.</summary>
+        public void SetIntensity(float value) => layerTarget = value;
+
+        private void Update()
+        {
+            if (layerSource != null) layerSource.volume = Mathf.MoveTowards(layerSource.volume, layerTarget * musicVolume * library.musicVolume, Time.unscaledDeltaTime * 0.4f);
         }
 
         public void Initialize(GameEvents events)

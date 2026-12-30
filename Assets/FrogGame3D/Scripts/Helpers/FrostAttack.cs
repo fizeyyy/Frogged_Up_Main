@@ -25,6 +25,7 @@ namespace FroggedUp
         {
             float radius = frostRadius * Services.Stats.Factor(RunStat.Area), seconds = frostSeconds * Services.Stats.Factor(RunStat.FreezeDuration);
             Services.Feedback.ShowRing(position, radius, ringColor, 14);
+            Services.Feedback.PlayFreeze();
             Services.Enemies.Find(position, radius, found);
             foreach (Enemy enemy in found)
             {

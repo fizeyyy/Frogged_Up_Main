@@ -1,6 +1,16 @@
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.google.ads.mobile"
+      ]
+    }
+  ],
   "dependencies": {
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
+    "com.google.ads.mobile": "11.8.0",
     "com.unity.2d.animation": "10.2.4",
     "com.unity.2d.aseprite": "1.1.8",
     "com.unity.2d.common": "9.1.2",
@@ -15,6 +25,7 @@
     "com.unity.inputsystem": "1.18.0",
     "com.unity.multiplayer.center": "1.0.1",
     "com.unity.pipeline": "1.1.0",
+    "com.unity.purchasing": "5.6.2",
     "com.unity.render-pipelines.universal": "17.0.4",
     "com.unity.test-framework": "1.6.0",
     "com.unity.timeline": "1.8.10",

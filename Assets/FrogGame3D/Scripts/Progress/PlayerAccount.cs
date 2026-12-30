@@ -14,6 +14,17 @@ namespace FroggedUp
         Unavailable
     }
 
+    /// <summary>One day in the week of daily rewards.</summary>
+    public enum DailyState
+    {
+        Taken,
+        /// <summary>Free, but only today.</summary>
+        Today,
+        /// <summary>Over, but can still be had for watching an ad.</summary>
+        Missed,
+        Coming
+    }
+
     /// <summary>How a run went.</summary>
     public struct RunResult
     {
@@ -40,6 +51,9 @@ namespace FroggedUp
         public int levelCoins, levelDiamonds;
         /// <summary>Can be bought from now on.</summary>
         public readonly List<UnlockData> unlocked = new List<UnlockData>();
+        public readonly List<CosmeticData> outfits = new List<CosmeticData>();
+        /// <summary>The collected coins were paid a second time.</summary>
+        public bool doubled;
     }
 
     /// <summary>
@@ -48,7 +62,7 @@ namespace FroggedUp
     /// </summary>
     public class PlayerAccount
     {
-        private const int MaximumCurrency = 999999999;
+        private const int MaximumCurrency = 999999999, MaximumPayments = 100;
         private static readonly int Slots = Enum.GetValues(typeof(CosmeticSlot)).Length;
 
         private readonly PondProgress progress;
@@ -71,17 +85,18 @@ namespace FroggedUp
         /// <summary>The main frog reached a new rank and its diamonds were paid.</summary>
         public event Action<HeroRank> RankedUp;
 
-        /// <param name="currentDay">Only for tests. Days since 1970.</param>
+        /// <param name="currentDay">Only for tests. Days since 1970; a new one begins at midnight where the player lives.</param>
         public PlayerAccount(PondProgress pondProgress, ProgressionConfig config, Func<int> currentDay = null)
         {
             progress = pondProgress;
             save = progress.Data;
             Config = config;
-            today = currentDay ?? (() => (int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds() / 86400));
+            today = currentDay ?? (() => (DateTime.Today - new DateTime(1970, 1, 1)).Days);
             Repair();
             if (save.version < PondSave.CurrentVersion) Migrate();
             RefreshLevel();
             CheckLoadout();
+            if (CheckOnboarding()) progress.Save();
         }
 
         // ---------------------------------------------------------------- currencies
@@ -116,7 +131,7 @@ namespace FroggedUp
 
         public bool IsMaxed(HeroUpgradeData upgrade) => GetLevel(upgrade) >= upgrade.maximumLevel;
         public bool IsUnlocked(HeroUpgradeData upgrade) => Level >= upgrade.requiredLevel;
-        public Price GetPrice(HeroUpgradeData upgrade) => new Price(Currency.Coins, upgrade.GetCost(GetLevel(upgrade)));
+        public Price GetPrice(HeroUpgradeData upgrade) => new Price(Currency.Coins, upgrade.GetCost(GetLevel(upgrade), Config.balance.upgradePrices));
         public bool CanBuy(HeroUpgradeData upgrade) => IsUnlocked(upgrade) && !IsMaxed(upgrade) && CanAfford(GetPrice(upgrade));
 
         public int UpgradeCount
@@ -208,6 +223,7 @@ namespace FroggedUp
             if (result != PurchaseResult.Done) return result;
             save.owned.Add(item.Id);
             if (item.kind != UnlockKind.Ultimate && HasFreeSlot(item.kind)) GetLoadout(item.kind).Add(item.Id);
+            CheckOnboarding();
             Commit();
             return result;
         }
@@ -256,6 +272,8 @@ namespace FroggedUp
         // ---------------------------------------------------------------- cosmetics and offers
 
         public bool Owns(CosmeticData item) => item.startsOwned || save.owned.Contains(item.Id);
+        public bool IsUnlocked(CosmeticData item) => item.startsOwned || Level >= item.requiredLevel;
+        public bool CanBuy(CosmeticData item) => !Owns(item) && IsUnlocked(item) && CanAfford(item.price);
         public bool IsWorn(CosmeticData item) => GetWorn(item.slot) == item;
 
         public CosmeticData GetWorn(CosmeticSlot slot)
@@ -268,10 +286,12 @@ namespace FroggedUp
         public PurchaseResult Buy(CosmeticData item)
         {
             if (Owns(item)) return PurchaseResult.AlreadyOwned;
+            if (!IsUnlocked(item)) return PurchaseResult.Locked;
             PurchaseResult result = Pay(item.price);
             if (result != PurchaseResult.Done) return result;
             save.owned.Add(item.Id);
             save.outfit[(int)item.slot] = item.Id;
+            CheckOnboarding();
             Commit();
             return result;
         }
@@ -284,41 +304,148 @@ namespace FroggedUp
             return true;
         }
 
-        /// <summary>A clock that was turned back does not bring the gift back.</summary>
-        public bool IsAvailable(OfferData offer) => !offer.daily || today() > save.giftDay;
+        public bool IsAvailable(OfferData offer) => !offer.NeedsAd || GetAdsLeft(offer) > 0;
+
+        /// <summary>How often an offer can still be taken today for watching an ad.</summary>
+        public int GetAdsLeft(OfferData offer) =>
+            Mathf.Max(0, offer.adsPerDay - (today() > save.adDay ? 0 : save.adOffers.FindAll(id => id == offer.Id).Count));
+
+        /// <summary>Pays for an ad that was watched to the end.</summary>
+        public PurchaseResult ClaimForAd(OfferData offer)
+        {
+            if (!offer.NeedsAd || !IsAvailable(offer)) return PurchaseResult.Unavailable;
+            if (today() > save.adDay)
+            {
+                save.adDay = today();
+                save.adOffers.Clear();
+            }
+            save.adOffers.Add(offer.Id);
+            Earn(Currency.Coins, offer.coins);
+            Earn(Currency.Diamonds, offer.diamonds);
+            Commit();
+            return PurchaseResult.Done;
+        }
 
         public PurchaseResult Buy(OfferData offer)
         {
-            if (!IsAvailable(offer)) return PurchaseResult.Unavailable;
-            PurchaseResult result = offer.daily ? PurchaseResult.Done : Pay(offer.price);
+            if (offer.NeedsAd || offer.IsPurchase) return PurchaseResult.Unavailable;
+            PurchaseResult result = Pay(offer.price);
             if (result != PurchaseResult.Done) return result;
-            if (offer.daily) save.giftDay = today();
             Earn(Currency.Coins, offer.coins);
             Earn(Currency.Diamonds, offer.diamonds);
             Commit();
             return result;
         }
 
+        /// <summary>
+        /// Hands out what was paid with real money. Done and AlreadyOwned mean that the store may close the payment. Unavailable
+        /// means that nothing was given, because it could not be saved.
+        /// </summary>
+        /// <param name="payment">The store's ID of this payment.</param>
+        public PurchaseResult Deliver(OfferData offer, string payment)
+        {
+            if (!offer.IsPurchase) return PurchaseResult.Unavailable;
+            bool known = !string.IsNullOrEmpty(payment);
+            if (known && save.payments.Contains(payment)) return PurchaseResult.AlreadyOwned;
+            int coins = save.coins, diamonds = save.diamonds;
+            Earn(Currency.Coins, offer.coins);
+            Earn(Currency.Diamonds, offer.diamonds);
+            if (known) save.payments.Add(payment);
+            if (!progress.Save())
+            {
+                save.coins = coins;
+                save.diamonds = diamonds;
+                if (known) save.payments.Remove(payment);
+                return PurchaseResult.Unavailable;
+            }
+            // A payment is closed within days, so old IDs never come back.
+            if (save.payments.Count > MaximumPayments) save.payments.RemoveRange(0, save.payments.Count - MaximumPayments);
+            Changed?.Invoke();
+            return PurchaseResult.Done;
+        }
+
+        // ---------------------------------------------------------------- daily rewards
+
+        /// <summary>Days since 1970.</summary>
+        public int Today => today();
+
+        /// <summary>The first reward starts a week. When the week is over, the next one starts whenever the player comes back.</summary>
+        private bool IsWeekOver => save.dailyStart == 0 || today() - save.dailyStart >= Config.dailyRewards.Count;
+
+        /// <summary>The day of the week, starting at 0. Negative when the clock was turned back.</summary>
+        public int DailyDay => IsWeekOver ? 0 : today() - save.dailyStart;
+
+        public bool HasDailyReward => GetDailyState(DailyDay) == DailyState.Today;
+
+        public bool HasMissedDays
+        {
+            get
+            {
+                for (int i = 0; i < DailyDay; i++)
+                    if (GetDailyState(i) == DailyState.Missed) return true;
+                return false;
+            }
+        }
+
+        public DailyState GetDailyState(int day)
+        {
+            if (day < 0 || day >= Config.dailyRewards.Count) return DailyState.Coming;
+            if (!IsWeekOver && save.dailyTaken.Contains(day)) return DailyState.Taken;
+            return day == DailyDay ? DailyState.Today : day < DailyDay ? DailyState.Missed : DailyState.Coming;
+        }
+
+        /// <param name="watchedAd">Missed days are only paid for an ad that was watched to the end.</param>
+        public PurchaseResult TakeDaily(int day, bool watchedAd)
+        {
+            DailyState state = GetDailyState(day);
+            if (state != DailyState.Today && !(state == DailyState.Missed && watchedAd)) return PurchaseResult.Unavailable;
+            if (IsWeekOver)
+            {
+                save.dailyStart = today();
+                save.dailyTaken.Clear();
+            }
+            save.dailyTaken.Add(day);
+            Earn(Currency.Coins, Config.dailyRewards[day].coins);
+            Earn(Currency.Diamonds, Config.dailyRewards[day].diamonds);
+            Commit();
+            return PurchaseResult.Done;
+        }
+
         // ---------------------------------------------------------------- runs
 
-        /// <summary>The boss to fight next, starting at 1.</summary>
-        public int GetPondLevel(int levelCount) => Mathf.Clamp(save.level, 1, Mathf.Max(1, levelCount));
+        /// <summary>The level to play next, starting at 1. There is no last one: the bosses return stronger.</summary>
+        public int PondLevel => Mathf.Max(1, save.level);
 
         /// <summary>Pays for a finished run and, after a win, moves on to the next boss.</summary>
-        public RunReward CompleteRun(RunResult run, int levelCount)
+        public RunReward CompleteRun(RunResult run)
         {
             float experience = run.kills * Config.experiencePerKill + Mathf.Clamp01(run.bossDamage) * Config.bossExperience + (run.won ? Config.winExperience : 0);
-            var reward = new RunReward
-            {
-                coins = Mathf.Max(0, run.coins), experience = Mathf.RoundToInt(experience),
-                levelBefore = Level, progressBefore = LevelProgress
-            };
+            int diamonds = 0;
             if (run.won)
             {
-                reward.diamonds = run.pondLevel > save.bossesBeaten ? Config.firstWinDiamonds : Config.repeatWinDiamonds;
+                diamonds = run.pondLevel > save.bossesBeaten ? Config.firstWinDiamonds : Config.repeatWinDiamonds;
                 save.bossesBeaten = Mathf.Max(save.bossesBeaten, run.pondLevel);
-                save.level = Mathf.Min(run.pondLevel + 1, levelCount);
+                save.level = run.pondLevel + 1;
             }
+            return Pay(run.coins, diamonds, Mathf.RoundToInt(experience));
+        }
+
+        /// <summary>Pays the collected coins of a run a second time. Rewards for player levels stay as they are.</summary>
+        public bool DoubleCoins(RunReward reward)
+        {
+            if (reward.doubled || reward.coins <= 0) return false;
+            reward.doubled = true;
+            Earn(Currency.Coins, reward.coins);
+            Commit();
+            return true;
+        }
+
+        private RunReward Pay(int coins, int diamonds, int experience)
+        {
+            var reward = new RunReward
+            {
+                coins = Mathf.Max(0, coins), diamonds = diamonds, experience = experience, levelBefore = Level, progressBefore = LevelProgress
+            };
             Earn(Currency.Coins, reward.coins);
             Earn(Currency.Diamonds, reward.diamonds);
             save.experience = (int)Math.Min(int.MaxValue, (long)save.experience + reward.experience);
@@ -330,14 +457,84 @@ namespace FroggedUp
                 reward.levelDiamonds += Config.GetLevelDiamonds(level);
                 foreach (UnlockData item in Config.unlocks)
                     if (item.requiredLevel == level && !Owns(item)) reward.unlocked.Add(item);
+                foreach (CosmeticData item in Config.cosmetics)
+                    if (item.requiredLevel == level && !Owns(item)) reward.outfits.Add(item);
             }
             Earn(Currency.Coins, reward.levelCoins);
             Earn(Currency.Diamonds, reward.levelDiamonds);
             reward.levelAfter = Level;
             reward.progressAfter = LevelProgress;
+            CheckOnboarding();
             Commit();
             return reward;
         }
+
+        // ---------------------------------------------------------------- onboarding
+
+        public OnboardingStep Onboarding => Config.onboarding != null ? save.onboarding : OnboardingStep.Done;
+
+        /// <summary>The easy battle a new player has to win next, or null for a battle of the normal game.</summary>
+        public OnboardingBattle OnboardingBattle => Onboarding switch
+        {
+            OnboardingStep.FirstBattle => Config.onboarding.firstBattle,
+            OnboardingStep.SecondBattle => Config.onboarding.secondBattle,
+            _ => null
+        };
+
+        public bool Knows(BattleLesson lesson) => (save.lessons & lesson) != 0;
+
+        public void Learn(BattleLesson lesson)
+        {
+            if (Knows(lesson)) return;
+            save.lessons |= lesson;
+            Commit();
+        }
+
+        /// <summary>Pays for an easy battle. A win leads to the next step; the levels of the normal game stay untouched.</summary>
+        public RunReward CompleteOnboardingBattle(RunResult run)
+        {
+            OnboardingBattle battle = OnboardingBattle;
+            if (battle == null || !run.won)
+            {
+                run.won = false;
+                return CompleteRun(run);
+            }
+            save.onboarding++;
+            return Pay(run.coins + battle.coins, battle.diamonds, Mathf.Max(battle.experience, Config.GetTotalExperience(battle.playerLevel) - save.experience));
+        }
+
+        /// <summary>The player has seen everything and starts the normal game.</summary>
+        public void FinishOnboarding()
+        {
+            if (Onboarding != OnboardingStep.FinalBattle) return;
+            save.onboarding = OnboardingStep.Done;
+            Commit();
+        }
+
+        /// <summary>
+        /// Moves on when the thing to buy is owned, or cannot be bought at all. Makes sure it can be paid for, because nothing else is
+        /// open to the player. Returns whether anything changed.
+        /// </summary>
+        private bool CheckOnboarding()
+        {
+            OnboardingStep before = Onboarding;
+            int coins = save.coins, diamonds = save.diamonds;
+            UnlockData unlock = before != OnboardingStep.Done ? Config.onboarding.unlock : null;
+            CosmeticData cosmetic = before != OnboardingStep.Done ? Config.onboarding.cosmetic : null;
+            if (Onboarding == OnboardingStep.BuyUnlock)
+            {
+                if (unlock == null || Owns(unlock) || !IsUnlocked(unlock)) save.onboarding = OnboardingStep.Customize;
+                else Lend(unlock.price);
+            }
+            if (Onboarding == OnboardingStep.Customize)
+            {
+                if (cosmetic == null || Owns(cosmetic) || !IsUnlocked(cosmetic)) save.onboarding = OnboardingStep.FinalBattle;
+                else Lend(cosmetic.price);
+            }
+            return before != Onboarding || coins != save.coins || diamonds != save.diamonds;
+        }
+
+        private void Lend(Price price) => Earn(price.currency, price.amount - GetBalance(price.currency));
 
         // ---------------------------------------------------------------- saving
 
@@ -370,11 +567,24 @@ namespace FroggedUp
             save.frogs ??= new List<string>();
             save.abilities ??= new List<string>();
             save.outfit ??= new List<string>();
+            save.adOffers ??= new List<string>();
+            save.dailyTaken ??= new List<int>();
+            save.payments ??= new List<string>();
+            save.onboarding = (OnboardingStep)Mathf.Clamp((int)save.onboarding, 0, (int)OnboardingStep.Done);
             while (save.outfit.Count < Slots) save.outfit.Add("");
         }
 
-        /// <summary>A new game gets its first loadout. Bosses beaten before player levels existed are paid for now.</summary>
         private void Migrate()
+        {
+            // Whoever has played before knows the game.
+            save.onboarding = save.HasProgress ? OnboardingStep.Done : OnboardingStep.FirstBattle;
+            if (save.version < 1) StartPlayerLevels();
+            save.version = PondSave.CurrentVersion;
+            progress.Save();
+        }
+
+        /// <summary>A new game gets its first loadout. Bosses beaten before player levels existed are paid for now.</summary>
+        private void StartPlayerLevels()
         {
             int beaten = save.level - 1;
             save.bossesBeaten = Mathf.Max(save.bossesBeaten, beaten);
@@ -383,8 +593,6 @@ namespace FroggedUp
             Earn(Currency.Diamonds, beaten * Config.firstWinDiamonds);
             foreach (UnlockData item in Config.unlocks)
                 if (item.startsOwned && item.kind != UnlockKind.Ultimate && !GetLoadout(item.kind).Contains(item.Id)) GetLoadout(item.kind).Add(item.Id);
-            save.version = PondSave.CurrentVersion;
-            progress.Save();
         }
 
         /// <summary>Drops whatever is not owned, listed twice or beyond the open slots.</summary>

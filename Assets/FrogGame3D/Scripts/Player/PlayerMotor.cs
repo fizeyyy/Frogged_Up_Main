@@ -12,7 +12,7 @@ namespace FroggedUp
         private RunStats stats;
         private Arena arena;
         private Vector3 facing;
-        private float facingLeft;
+        private float facingLeft, slowdown = 1;
 
         public Vector3 Position => transform.position;
         public Vector3 Velocity { get; private set; }
@@ -31,6 +31,10 @@ namespace FroggedUp
             if (velocity.sqrMagnitude > 0) Velocity = velocity;
         }
 
+        /// <summary>Slower for the next frame. The strongest slowdown counts.</summary>
+        /// <param name="factor">1 = normal speed.</param>
+        public void Slow(float factor) => slowdown = Mathf.Min(slowdown, factor);
+
         /// <summary>Places the frog, but never outside the pond.</summary>
         public void MoveTo(Vector3 position) => transform.position = arena.Clamp(position, data.bodyRadius);
 
@@ -46,7 +50,8 @@ namespace FroggedUp
         {
             // The camera never turns, so screen up is always world forward.
             Vector2 wish = input.Move;
-            float moveSpeed = data.moveSpeed * stats.Factor(RunStat.MoveSpeed);
+            float moveSpeed = data.moveSpeed * stats.Factor(RunStat.MoveSpeed) * slowdown;
+            slowdown = 1;
             Velocity = Vector3.MoveTowards(Velocity, new Vector3(wish.x, 0, wish.y) * moveSpeed, data.acceleration * deltaTime);
             transform.position = arena.Clamp(transform.position + Velocity * deltaTime, data.bodyRadius);
 

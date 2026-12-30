@@ -5,16 +5,16 @@ using Random = UnityEngine.Random;
 
 namespace FroggedUp
 {
-    public enum BossAction { Charge, Slam, Summon, Stunned, Enraged, Shoot, Impact }
+    public enum BossAction { Charge, Slam, Summon, Stunned, Enraged, Shoot, Impact, Shriek, Web, Leap, Slice, Burrow, Dust, Burst, Fly, Sting, Dive, Roll, Quake }
 
     /// <summary>
     /// The boss of a run: walks after the hero and uses attacks that are announced on the ground or by a pose.
-    /// It fights harder in every phase. Which attacks it knows is set per phase, so every boss can fight differently.
-    /// When its last charge in a row misses, it is stunned, which is the moment to strike.
+    /// It fights harder in every phase. The charge, the slam and the shots are shared; what makes a boss special are the
+    /// BossMoves beside this component. Every boss has a way to get stunned, which is the moment to strike.
     /// </summary>
     public class BossBrain : EnemyBrain
     {
-        private enum State { Walk, AimCharge, Charge, AimSlam, AimVolley, Barrage, Summon, Recover, Stunned, Roar }
+        private enum State { Walk, AimCharge, Charge, AimSlam, AimVolley, Barrage, Summon, Recover, Stunned, Roar, Special }
 
         /// <summary>How it fights below a share of its health.</summary>
         [Serializable]
@@ -124,6 +124,14 @@ namespace FroggedUp
         [Header("Defence")]
         [Tooltip("Share of the damage from helper frogs that gets through while it is not stunned.")]
         [SerializeField, Range(0, 1)] private float helperDamage = 0.5f;
+        [Tooltip("Share of any damage that gets through from the front while it is not stunned. 1 = no armour.")]
+        [SerializeField, Range(0, 1)] private float frontDamage = 1f;
+        [Tooltip("Degrees to each side that count as the front.")]
+        [SerializeField, Range(0, 180)] private float frontAngle = 80f;
+        [Tooltip("Needs a rest after this many attacks and is stunned meanwhile. 0 = never.")]
+        [SerializeField, Min(0)] private int attacksUntilTired;
+        [Tooltip("How likely an attack is right after itself, compared to its normal weight.")]
+        [SerializeField, Range(0, 1)] private float repeatFactor = 0.3f;
 
         private Enemy self;
         private EnemyWorld world;
@@ -133,16 +141,42 @@ namespace FroggedUp
         private Vector3 direction, chargeStart;
         private float chargeDistance, plannedLength;
         private bool isWalking;
+        private BossMove[] moves;
+        private BossMove special;
+        private BossMove lastMove;
+        private State lastAttack;
+        private int attacksDone;
 
         /// <summary>Arguments: what, where, and how large. One listener, because bosses are reused.</summary>
-        public Action<BossAction, Vector3, float> Acted { private get; set; }
+        public Action<BossAction, Vector3, float, Quaternion> Acted { private get; set; }
         public Action<Phase> PhaseChanged { private get; set; }
         public IReadOnlyList<Phase> Phases => phases;
-        private Phase Current => phases[phaseIndex];
+        public Phase Current => phases[phaseIndex];
+
+        /// <summary>Fights like in a later phase from the start. The last phase stays a surprise.</summary>
+        public void SkipPhases(int count) => phaseIndex = Mathf.Clamp(count, 0, Mathf.Max(0, phases.Count - 2));
         private float ChargeWarning => chargeWarning * (chargesLeft < Current.chargesInRow ? nextWarning : 1);
         public bool IsStunned => state == State.Stunned;
 
-        public override float GetDamageFactor(AttackKind kind) => kind is AttackKind.Sword or AttackKind.Divine || IsStunned ? 1 : helperDamage;
+        internal Enemy Self => self;
+        internal EnemyWorld World => world;
+        internal Telegraph MarkTemplate => telegraph;
+
+        public override float GetDamageFactor(AttackKind kind, Vector3 direction)
+        {
+            if (kind == AttackKind.Divine || IsStunned) return 1;
+            float factor = kind == AttackKind.Sword ? 1 : helperDamage;
+            if (state == State.Special) factor *= special.GetDamageFactor(kind);
+            return IsBlocked(kind, direction) ? factor * frontDamage : factor;
+        }
+
+        /// <param name="direction">Where the hit goes.</param>
+        public override bool IsBlocked(AttackKind kind, Vector3 direction)
+        {
+            if (frontDamage >= 1 || kind == AttackKind.Divine || IsStunned) return false;
+            direction.y = 0;
+            return Vector3.Angle(-direction, self.transform.forward) <= frontAngle;
+        }
 
         public override void Begin(Enemy enemy, EnemyWorld enemyWorld)
         {
@@ -151,11 +185,19 @@ namespace FroggedUp
             attacksLeft = attacksPerSummon;
             direction = self.transform.forward;
             phaseIndex = 0;
+            attacksDone = 0;
+            lastMove = null;
+            lastAttack = State.Walk;
+            if (moves == null)
+            {
+                moves = GetComponents<BossMove>();
+                foreach (BossMove move in moves) move.Initialize(this);
+            }
             rig.SetEnraged(false);
             if (shots != null)
             {
                 shots.Hit = (damage, push) => Hit(damage, push);
-                shots.Landed = (place, radius) => Acted?.Invoke(BossAction.Impact, place, radius);
+                shots.Landed = (place, radius) => Report(BossAction.Impact, place, radius);
             }
             End();
             Enter(State.Walk);
@@ -167,6 +209,8 @@ namespace FroggedUp
             telegraph.Hide();
             stars.gameObject.SetActive(false);
             if (shots != null) shots.Clear();
+            if (moves != null)
+                foreach (BossMove move in moves) move.Clear();
         }
 
         public override void Tick(float deltaTime)
@@ -174,7 +218,7 @@ namespace FroggedUp
             age += deltaTime;
             Vector3 toHero = world.Player.Position - self.Position;
             toHero.y = 0;
-            self.Lift = self.Tilt = 0;
+            self.Lift = self.Tilt = self.Shift = 0;
             isWalking = false;
             // Never cuts an attack or a stun short.
             if (state is State.Walk or State.Recover) CheckPhase();
@@ -192,7 +236,16 @@ namespace FroggedUp
                     if (age >= roarSeconds) Enter(State.Walk);
                     break;
                 case State.Recover:
-                    if (age >= recoverSeconds) Enter(State.Walk);
+                    if (age < recoverSeconds) break;
+                    if (attacksUntilTired > 0 && attacksDone >= attacksUntilTired) Rest();
+                    else Enter(State.Walk);
+                    break;
+                case State.Special:
+                    switch (special.Tick(deltaTime))
+                    {
+                        case MoveResult.Done: Enter(State.Recover); break;
+                        case MoveResult.Tired: Rest(); break;
+                    }
                     break;
                 case State.Stunned:
                     self.Tilt = 14 + Mathf.Sin(age * 5) * 5;
@@ -200,9 +253,18 @@ namespace FroggedUp
                     if (age >= stunSeconds) Enter(State.Walk);
                     break;
             }
-            if (state != State.Charge) KeepHeroOutside();
+            foreach (BossMove move in moves) move.TickLeftovers(deltaTime);
+            if (state != State.Charge && !(state == State.Special && special.IsAway)) KeepHeroOutside();
             if (shots != null) shots.Tick(world.Player.Position, world.Player.BodyRadius, deltaTime);
-            rig.Tick(isWalking, state is State.AimCharge or State.AimSlam or State.AimVolley or State.Barrage or State.Summon or State.Roar, deltaTime);
+            rig.Tick(isWalking, state is State.AimCharge or State.AimSlam or State.AimVolley or State.Barrage or State.Summon or State.Roar or State.Special, deltaTime);
+        }
+
+        /// <summary>Stands there helplessly for a while.</summary>
+        private void Rest()
+        {
+            attacksDone = 0;
+            Report(BossAction.Stunned, self.Position, self.Data.bodyRadius);
+            Enter(State.Stunned);
         }
 
         private void Enter(State next)
@@ -222,7 +284,7 @@ namespace FroggedUp
             // Calls bugs as its first act, when this phase can.
             attacksLeft = 0;
             rig.SetEnraged(Current.enraged);
-            Acted?.Invoke(BossAction.Enraged, self.Position, self.Data.bodyRadius * 3);
+            Report(BossAction.Enraged, self.Position, self.Data.bodyRadius * 3);
             PhaseChanged?.Invoke(Current);
             Enter(State.Roar);
         }
@@ -246,22 +308,46 @@ namespace FroggedUp
             else StartAttack(distance);
         }
 
+        /// <summary>An attack comes less often right after itself.</summary>
+        private float GetWeight(BossMove move, float distance) => move.GetWeight(phaseIndex, distance) * (move == lastMove ? repeatFactor : 1);
+
+        private float GetWeight(float weight, State attack) => weight * (lastMove == null && attack == lastAttack ? repeatFactor : 1);
+
         /// <summary>Picks one of the attacks that can reach the hero. Without any it keeps walking.</summary>
         private void StartAttack(float distance)
         {
             bool canShoot = shots != null && distance <= volleyRange;
-            float charge = distance <= chargeRange ? Current.chargeWeight : 0, slam = distance <= slamRange ? Current.slamWeight : 0,
-                volley = canShoot ? Current.volleyWeight : 0, barrage = canShoot ? Current.barrageWeight : 0;
-            float total = charge + slam + volley + barrage;
+            float charge = distance <= chargeRange ? GetWeight(Current.chargeWeight, State.AimCharge) : 0, slam = distance <= slamRange ? GetWeight(Current.slamWeight, State.AimSlam) : 0,
+                volley = canShoot ? GetWeight(Current.volleyWeight, State.AimVolley) : 0, barrage = canShoot ? GetWeight(Current.barrageWeight, State.Barrage) : 0;
+            float shared = charge + slam + volley + barrage, total = shared;
+            foreach (BossMove move in moves) total += GetWeight(move, distance);
             if (total <= 0) return;
             attacksLeft--;
+            attacksDone++;
             float roll = Random.value * total;
+            if (roll >= shared)
+            {
+                roll -= shared;
+                foreach (BossMove move in moves)
+                {
+                    float weight = GetWeight(move, distance);
+                    if (weight <= 0) continue;
+                    special = move;
+                    roll -= weight;
+                    if (roll < 0) break;
+                }
+                special.Begin(phaseIndex);
+                lastMove = special;
+                Enter(State.Special);
+                return;
+            }
+            lastMove = null;
             if (roll < slam) Enter(State.AimSlam);
             else if (roll < slam + volley) Enter(State.AimVolley);
             else if (roll < slam + volley + barrage)
             {
                 shots.Drop(world.Player.Position, Current.barrageShots, barrageRadius, barrageSpread, barrageWarning, barrageDelay, barrageDamage, world.Arena);
-                Acted?.Invoke(BossAction.Shoot, self.Position, self.Data.bodyRadius);
+                Report(BossAction.Shoot, self.Position, self.Data.bodyRadius);
                 Enter(State.Barrage);
             }
             else
@@ -269,6 +355,7 @@ namespace FroggedUp
                 chargesLeft = Current.chargesInRow;
                 Enter(State.AimCharge);
             }
+            lastAttack = state;
         }
 
         private void AimVolley(Vector3 toHero, float deltaTime)
@@ -280,7 +367,7 @@ namespace FroggedUp
             shots.Aim(self.Position, direction, Current.volleyShots, volleyAngle, volleyLength, volleyWidth, progress);
             if (progress < 1) return;
             shots.Fire(self.Position, direction, Current.volleyShots, volleyAngle, volleyLength, volleyWidth, volleySpeed, volleyDamage);
-            Acted?.Invoke(BossAction.Shoot, self.Position, self.Data.bodyRadius);
+            Report(BossAction.Shoot, self.Position, self.Data.bodyRadius);
             Enter(State.Recover);
         }
 
@@ -310,7 +397,7 @@ namespace FroggedUp
             if (progress < 1) return;
             telegraph.Hide();
             chargeStart = self.Position;
-            Acted?.Invoke(BossAction.Charge, self.Position, self.Data.bodyRadius);
+            Report(BossAction.Charge, self.Position, self.Data.bodyRadius);
             Enter(State.Charge);
         }
 
@@ -336,8 +423,7 @@ namespace FroggedUp
                     Enter(State.AimCharge);
                     return;
                 }
-                Acted?.Invoke(BossAction.Stunned, self.Position, self.Data.bodyRadius);
-                Enter(State.Stunned);
+                Rest();
             }
         }
 
@@ -352,7 +438,7 @@ namespace FroggedUp
             if (progress < 1) return;
             telegraph.Hide();
             self.Lift = 0;
-            Acted?.Invoke(BossAction.Slam, self.Position, slamRadius);
+            Report(BossAction.Slam, self.Position, slamRadius);
             if (toHero.magnitude <= slamRadius) Hit(slamDamage, toHero.normalized * slamPush);
             Enter(State.Recover);
         }
@@ -361,7 +447,7 @@ namespace FroggedUp
         {
             self.Tilt = -10 + Mathf.Sin(age * 45) * 5;
             if (age < summonSeconds) return;
-            Acted?.Invoke(BossAction.Summon, self.Position, self.Data.bodyRadius * 2);
+            Report(BossAction.Summon, self.Position, self.Data.bodyRadius * 2);
             for (int i = 0; i < Current.summonCount; i++)
             {
                 Vector3 offset = Quaternion.Euler(0, i * 360f / Current.summonCount, 0) * Vector3.forward * (self.Data.bodyRadius + 1);
@@ -370,16 +456,19 @@ namespace FroggedUp
             Enter(State.Recover);
         }
 
-        private void Hit(float damage, Vector3 push)
+        internal void Report(BossAction action, Vector3 place, float size) => Report(action, place, size, self.transform.rotation);
+        internal void Report(BossAction action, Vector3 place, float size, Quaternion rotation) => Acted?.Invoke(action, place, size, rotation);
+
+        internal void Hit(float damage, Vector3 push)
         {
             if (!world.Health.IsAlive) return;
             world.Player.Push(push);
             world.Health.TakeDamage(damage * Current.damage * self.DamageScale);
         }
 
-        private void MoveTo(Vector3 position) => self.Place(world.Arena.Clamp(position, self.Data.bodyRadius), self.transform.rotation);
+        internal void MoveTo(Vector3 position) => self.Place(world.Arena.Clamp(position, self.Data.bodyRadius), self.transform.rotation);
 
-        private void Turn(Vector3 towards, float deltaTime, float factor = 1)
+        internal void Turn(Vector3 towards, float deltaTime, float factor = 1)
         {
             if (towards.sqrMagnitude < 0.001f) return;
             self.Place(self.Position, Quaternion.RotateTowards(self.transform.rotation, Quaternion.LookRotation(towards),

@@ -23,6 +23,7 @@ MonoBehaviour:
   secondColor: {r: 1, g: 0.7882353, b: 0.23529412, a: 1}
   hat: {fileID: 0}
   startsOwned: 0
+  requiredLevel: 14
   price:
     currency: 1
     amount: 60

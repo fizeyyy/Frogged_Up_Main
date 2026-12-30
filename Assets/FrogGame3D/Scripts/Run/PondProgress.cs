@@ -21,7 +21,8 @@ namespace FroggedUp
             Data = Read(path) ?? Read(BackupPath) ?? new PondSave();
         }
 
-        public void Save()
+        /// <summary>Returns whether it was written.</summary>
+        public bool Save()
         {
             try
             {
@@ -30,10 +31,12 @@ namespace FroggedUp
                 File.WriteAllText(temporary, JsonUtility.ToJson(Data));
                 if (File.Exists(path)) File.Replace(temporary, path, BackupPath);
                 else File.Move(temporary, path);
+                return true;
             }
             catch (Exception error)
             {
                 Debug.LogWarning($"The save could not be written: {error.Message}");
+                return false;
             }
         }
 

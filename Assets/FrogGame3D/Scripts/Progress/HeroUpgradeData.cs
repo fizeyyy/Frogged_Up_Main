@@ -30,7 +30,8 @@ namespace FroggedUp
         [Min(1)] public float costGrowth = 1.3f;
 
         /// <summary>Price of the level after this one, rounded to a number that is easy to read.</summary>
-        public int GetCost(int level) => (int)(Math.Ceiling(baseCost * Math.Pow(costGrowth, level) / 5) * 5);
+        /// <param name="factor">From the Master Balance.</param>
+        public int GetCost(int level, float factor) => (int)(Math.Ceiling(baseCost * Math.Pow(costGrowth, level) * factor / 5) * 5);
         public float GetBonus(int level) => amountPerLevel * level;
 
         /// <summary>The value the player sees at a level, including what the frog has without upgrades.</summary>

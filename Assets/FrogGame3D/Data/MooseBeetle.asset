@@ -17,9 +17,9 @@ MonoBehaviour:
   isGiant: 1
   moveSpeed: 2.1
   speedVariation: 0
-  turnSpeed: 160
+  turnSpeed: 70
   bodyRadius: 1.75
-  maximumHealth: 18000
+  maximumHealth: 9000
   knockbackResistance: 1
   deathColor: {r: 0.627451, g: 0.54901963, b: 0.4862745, a: 1}
   attackDamage: 5

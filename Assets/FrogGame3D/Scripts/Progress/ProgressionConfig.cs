@@ -15,6 +15,14 @@ namespace FroggedUp
         [Min(0)] public int diamonds;
     }
 
+    /// <summary>What one day pays.</summary>
+    [Serializable]
+    public class DailyReward
+    {
+        [Min(0)] public int coins;
+        [Min(0)] public int diamonds;
+    }
+
     /// <summary>Everything about permanent progress: what can be owned, and how players earn levels, coins and diamonds.</summary>
     [CreateAssetMenu(menuName = "Frogged Up 3D/Progress/Progression Config", fileName = "Progression")]
     public class ProgressionConfig : ScriptableObject
@@ -26,10 +34,21 @@ namespace FroggedUp
         public List<HeroRank> ranks = new List<HeroRank>();
         public List<CosmeticData> cosmetics = new List<CosmeticData>();
         public List<OfferData> offers = new List<OfferData>();
+        [Tooltip("One entry for every day. After the last one it starts again. The window in the menu has 7 places.")]
+        public List<DailyReward> dailyRewards = new List<DailyReward>();
         [Tooltip("Values without upgrades, for the upgrade screen.")]
         public HeroData hero;
         public Sprite coinIcon;
         public Sprite diamondIcon;
+
+        [Tooltip("The first battles of a new player. Empty = new players start with the normal game.")]
+        public OnboardingConfig onboarding;
+
+        [Tooltip("The dials for the whole game. Its inspector shows everything on one page.")]
+        public PondBalance balance;
+
+        [Tooltip("Empty = the game has no ads.")]
+        public AdConfig ads;
 
         [Header("Loadout")]
         [Tooltip("One entry for every slot: the player level that opens it.")]
@@ -67,6 +86,14 @@ namespace FroggedUp
 
         /// <summary>Experience from this level to the next one.</summary>
         public int GetNeeded(int level) => firstLevel + levelGrowth * (level - 1);
+
+        /// <summary>All experience it takes to reach a level.</summary>
+        public int GetTotalExperience(int level)
+        {
+            int total = 0;
+            for (int i = 1; i < Mathf.Min(level, maximumLevel); i++) total += GetNeeded(i);
+            return total;
+        }
 
         public int GetLevelCoins(int level) => levelCoins + levelCoinsGrowth * level;
         public int GetLevelDiamonds(int level) => level % 5 == 0 ? fifthLevelDiamonds : levelDiamonds;

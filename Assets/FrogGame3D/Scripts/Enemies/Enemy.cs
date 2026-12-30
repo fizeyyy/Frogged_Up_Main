@@ -39,11 +39,17 @@ namespace FroggedUp
         /// <summary>Null for the normal swarm.</summary>
         public EnemyBrain Brain => brain;
         public float MaximumHealth { get; private set; }
+        /// <summary>Hits cannot take it below this many points. 0 = normal.</summary>
+        public float HealthFloor { get; set; }
         /// <summary>Multiplies the damage it deals.</summary>
         public float DamageScale { get; private set; }
         /// <summary>Extra height and forward tilt in degrees, set by a brain every frame.</summary>
         public float Lift { get; set; }
         public float Tilt { get; set; }
+        /// <summary>Extra distance to the front.</summary>
+        public float Shift { get; set; }
+        /// <summary>Under the ground, where no attack finds it.</summary>
+        public bool IsHidden { get; set; }
         /// <summary>On the ground. Kept here because reading a transform is slow with hundreds of bugs.</summary>
         public Vector3 Position { get; private set; }
         public float Speed { get; private set; }
@@ -90,17 +96,19 @@ namespace FroggedUp
         }
 
         /// <summary>1 = normal. Cold bugs are brittle, and special bugs can resist some attacks.</summary>
-        public float GetDamageFactor(AttackKind kind) => (IsChilled ? FrozenDamage : 1) * (brain != null ? brain.GetDamageFactor(kind) : 1)
+        public float GetDamageFactor(AttackKind kind, Vector3 direction) => (IsChilled ? FrozenDamage : 1) * (brain != null ? brain.GetDamageFactor(kind, direction) : 1)
             * GetBubbleEffect(kind) switch { BubbleEffect.Resisted => resistedDamage, BubbleEffect.Weak => weakDamage, _ => 1 };
 
-        public void Spawn(EnemyData data, Vector3 position, Quaternion rotation, float healthFactor, float damageFactor)
+        public void Spawn(EnemyData data, Vector3 position, Quaternion rotation, float healthFactor, float damageFactor, float speedFactor)
         {
             Data = data;
             SpawnId = ++lastSpawnId;
             Health = MaximumHealth = data.maximumHealth * healthFactor;
             DamageScale = damageFactor;
-            Lift = Tilt = 0;
-            Speed = data.moveSpeed * Random.Range(1 - data.speedVariation, 1 + data.speedVariation);
+            HealthFloor = 0;
+            Lift = Tilt = Shift = 0;
+            IsHidden = false;
+            Speed = data.moveSpeed * speedFactor * Random.Range(1 - data.speedVariation, 1 + data.speedVariation);
             Knockback = Vector3.zero;
             age = squash = lunge = windup = frozenLeft = 0;
             windingUp = IsGolden = HasBubble = DiedByWeakness = false;
@@ -128,6 +136,12 @@ namespace FroggedUp
             ShowState();
         }
 
+        /// <summary>Lowers its health to a share without a hit. Never kills.</summary>
+        public void Tire(float share)
+        {
+            if (IsAlive) Health = Mathf.Min(Health, Mathf.Max(1, HealthFloor, MaximumHealth * share));
+        }
+
         /// <summary>Turns the bug to gold: it drops three times the coins, whoever kills it.</summary>
         public void Gild()
         {
@@ -141,7 +155,7 @@ namespace FroggedUp
         /// <summary>Called by EnemySystem, which also reports the hit and removes dead bugs.</summary>
         internal void ApplyDamage(in DamageInfo hit)
         {
-            Health -= hit.amount;
+            Health = HealthFloor > 0 ? Mathf.Max(Mathf.Min(Health, HealthFloor), Health - hit.amount) : Health - hit.amount;
             LastHit = hit.kind;
             DiedByWeakness = !IsAlive && hit.bubble == BubbleEffect.Weak;
             flash.Play();
@@ -196,7 +210,7 @@ namespace FroggedUp
             // Pulls back, then snaps forward.
             float pull = windingUp ? Mathf.Clamp01(windup / Data.attackWindup) : 0;
             float forward = lunge * 0.55f - pull * 0.4f;
-            visual.localPosition = new Vector3(0, hoverHeight + Mathf.Sin(age * bobRate * Mathf.PI * 2 + phase) * bobHeight + pull * 0.2f + Lift, forward);
+            visual.localPosition = new Vector3(0, hoverHeight + Mathf.Sin(age * bobRate * Mathf.PI * 2 + phase) * bobHeight + pull * 0.2f + Lift, forward + Shift);
             visual.localRotation = Quaternion.Euler(lunge * 25 - pull * 25 - squash * hitReaction * 30 + Tilt, 0, 0);
             float size = Mathf.Max(0.01f, FrogGame.Easing.OutBack(Mathf.Clamp01(age / appearSeconds)));
             visual.localScale = new Vector3(1 + squash * hitReaction * 0.3f, 1 - squash * hitReaction * 0.3f, 1 + squash * hitReaction * 0.3f) * size;

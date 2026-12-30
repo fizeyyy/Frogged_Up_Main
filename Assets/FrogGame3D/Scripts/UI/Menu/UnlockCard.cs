@@ -33,6 +33,7 @@ namespace FroggedUp
         [SerializeField] private Color equippedFaceColor = new Color(0.87f, 1f, 0.8f);
 
         public UnlockData Data { get; private set; }
+        public RectTransform BuyPlace => (RectTransform)main.transform;
 
         public void Initialize(UnlockData item, Action<UnlockCard> clicked, Action<UnlockCard> leadClicked)
         {

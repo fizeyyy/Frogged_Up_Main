@@ -19,8 +19,8 @@ namespace FroggedUp
         /// <summary>The boss lost enough health to fight in a new way.</summary>
         public event Action<BossBrain.Phase> PhaseChanged;
         public event Action<Enemy> Defeated;
-        /// <summary>The boss did something worth showing. Arguments: what, where, and how large.</summary>
-        public event Action<BossAction, Vector3, float> Acted;
+        /// <summary>The boss did something worth showing. Arguments: what, where, how large, and which way.</summary>
+        public event Action<BossAction, Vector3, float, Quaternion> Acted;
 
         public void Initialize()
         {
@@ -32,12 +32,13 @@ namespace FroggedUp
             };
         }
 
-        public void Begin(EnemyData data, Vector3 hero, float healthFactor, float damageFactor)
+        public void Begin(EnemyData data, Vector3 hero, float healthFactor, float damageFactor, int skippedPhases = 0)
         {
             Boss = enemies.Spawn(data, hero + startOffset, healthFactor, damageFactor);
             if (Boss.Brain is BossBrain brain)
             {
-                brain.Acted = (action, position, size) => Acted?.Invoke(action, position, size);
+                brain.SkipPhases(skippedPhases);
+                brain.Acted = (action, position, size, rotation) => Acted?.Invoke(action, position, size, rotation);
                 brain.PhaseChanged = phase => PhaseChanged?.Invoke(phase);
             }
             Arrived?.Invoke(Boss);

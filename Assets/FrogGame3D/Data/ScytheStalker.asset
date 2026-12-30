@@ -19,7 +19,7 @@ MonoBehaviour:
   speedVariation: 0
   turnSpeed: 160
   bodyRadius: 1.45
-  maximumHealth: 15500
+  maximumHealth: 7750
   knockbackResistance: 1
   deathColor: {r: 0.54901963, g: 0.54509807, b: 0.627451, a: 1}
   attackDamage: 5

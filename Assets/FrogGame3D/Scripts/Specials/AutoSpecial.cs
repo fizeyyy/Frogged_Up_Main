@@ -7,7 +7,6 @@ namespace FroggedUp
     public abstract class AutoSpecial : MonoBehaviour
     {
         [SerializeField] private Sprite icon;
-        [SerializeField, Min(0.5f)] private float cooldown = 15f;
         [Tooltip("Seconds until the first use after unlocking.")]
         [SerializeField, Min(0)] private float firstDelay = 2f;
 
@@ -17,11 +16,13 @@ namespace FroggedUp
         protected SpecialContext Context { get; private set; }
 
         public abstract SpecialKind Kind { get; }
+        /// <summary>Seconds between two uses.</summary>
+        protected abstract float Cooldown { get; }
         public Sprite Icon => icon;
         /// <summary>0 = locked.</summary>
         public int Level { get; private set; }
         /// <summary>From 0 to 1.</summary>
-        public float Charge => Level == 0 ? 0 : 1 - Mathf.Clamp01(left / cooldown);
+        public float Charge => Level == 0 ? 0 : 1 - Mathf.Clamp01(left / Cooldown);
         /// <summary>While true, it does not recharge.</summary>
         protected virtual bool IsActive => false;
 
@@ -55,7 +56,7 @@ namespace FroggedUp
                 left = 0.2f;
                 return;
             }
-            left = cooldown;
+            left = Cooldown;
             fired();
         }
 

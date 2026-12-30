@@ -23,6 +23,36 @@ namespace FroggedUp.EditorTools
             BuildGlyphs();
             BuildPortraits();
             BuildShop();
+            BuildTutorial();
+        }
+
+        /// <summary>The hand and the frame that show a new player what to tap.</summary>
+        [MenuItem("Frogged Up 3D/Rebuild Tutorial Pictures")]
+        public static void BuildTutorial()
+        {
+            Draw("Frame", 160, 160, 60, c =>
+            {
+                var half = new Vector2(80, 80);
+                c.Fill(p => Box(p - half, new Vector2(78, 78), 34), Ink);
+                c.Fill(p => Box(p - half, new Vector2(73, 73), 30), White);
+                c.Cut(p => Box(p - half, new Vector2(61, 61), 20));
+            });
+            Draw("Hand", 200, 240, 0, c =>
+            {
+                float Shape(Vector2 p)
+                {
+                    // The index finger is at the edge, with three folded fingers beside it and the thumb low.
+                    float finger = Line(p, new Vector2(66, 208), new Vector2(66, 90), 17), palm = Box(p - new Vector2(110, 76), new Vector2(60, 40), 24), thumb = Line(p, new Vector2(28, 92), new Vector2(66, 52), 14);
+                    float knuckles = Mathf.Min(Line(p, new Vector2(98, 128), new Vector2(98, 90), 16), Mathf.Min(Line(p, new Vector2(129, 122), new Vector2(129, 90), 16), Line(p, new Vector2(157, 110), new Vector2(157, 86), 14)));
+                    return Mathf.Min(Mathf.Min(finger, palm), Mathf.Min(thumb, knuckles));
+                }
+                c.Fill(p => Shape(p) - 11, Ink);
+                c.Fill(p => Shape(p), Cream);
+                c.Fill(p => Mathf.Min(Line(p, new Vector2(82, 128), new Vector2(82, 98), 3), Mathf.Min(Line(p, new Vector2(114, 124), new Vector2(114, 98), 3), Line(p, new Vector2(144, 114), new Vector2(144, 94), 3))), Ink);
+                c.Fill(p => Box(p - new Vector2(112, 20), new Vector2(54, 16), 9), Ink);
+                c.Fill(p => Box(p - new Vector2(112, 21), new Vector2(45, 8), 5), Hex("E8382E"));
+            });
+            AssetDatabase.SaveAssets();
         }
 
         /// <summary>Everything the menu pages show. Photographs the main frog in every cosmetic, so run it again after adding or changing one.</summary>
@@ -250,13 +280,18 @@ namespace FroggedUp.EditorTools
             void Glyph(string name, Func<Vector2, float> shape, Color? color = null) =>
                 Draw(name, 192, 192, 0, c => c.Fill(p => shape((p - Vector2.one * 96) / 90) * 90, color ?? Ink), IconFolder);
 
-            Glyph("Glyph_Lock", p =>
+            float Lock(Vector2 p)
             {
                 float shackle = Mathf.Max(Ring(p, new Vector2(0, 0.26f), 0.36f, 0.1f), 0.2f - p.y);
                 float legs = Line(new Vector2(Mathf.Abs(p.x), p.y), new Vector2(0.36f, 0.28f), new Vector2(0.36f, 0), 0.1f);
                 float hole = Mathf.Min(Circle(p, new Vector2(0, -0.28f), 0.12f), Line(p, new Vector2(0, -0.3f), new Vector2(0, -0.5f), 0.06f));
                 return Mathf.Min(Mathf.Min(shackle, legs), Mathf.Max(Box(p - new Vector2(0, -0.38f), new Vector2(0.62f, 0.44f), 0.14f), -hole));
-            }, Cream);
+            }
+            Glyph("Glyph_Lock", Lock, Cream);
+            // For light backgrounds.
+            Glyph("Glyph_LockDark", Lock);
+            // A film with a play button: watch an ad.
+            Glyph("Glyph_Video", p => Mathf.Max(Box(p, new Vector2(0.88f, 0.64f), 0.2f), 0.04f - Polygon(p, new Vector2(-0.24f, 0.36f), new Vector2(-0.24f, -0.36f), new Vector2(0.4f, 0))), White);
             Glyph("Glyph_Check", p => Mathf.Min(Line(p, new Vector2(-0.6f, -0.02f), new Vector2(-0.18f, -0.46f), 0.17f), Line(p, new Vector2(-0.18f, -0.46f), new Vector2(0.62f, 0.46f), 0.17f)), White);
             Glyph("Glyph_Close", p => Mathf.Min(Line(p, new Vector2(-0.52f, -0.52f), new Vector2(0.52f, 0.52f), 0.17f), Line(p, new Vector2(-0.52f, 0.52f), new Vector2(0.52f, -0.52f), 0.17f)), Cream);
             // Shown in the colour of the trail it stands for.

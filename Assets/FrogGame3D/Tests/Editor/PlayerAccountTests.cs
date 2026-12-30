@@ -106,9 +106,10 @@ namespace FroggedUp.Tests
         public void NothingIsTakenWithoutEnoughMoney()
         {
             PlayerAccount account = Load(599, 44, 2000);
+            Assert.AreEqual(PurchaseResult.Locked, account.Buy(Cosmetic("skin_golden")));
             Assert.AreEqual(PurchaseResult.NotEnoughCoins, account.Buy(Unlock("frog_rage")));
             Assert.AreEqual(PurchaseResult.NotEnoughDiamonds, account.Buy(Unlock("ability_frog_storm")));
-            Assert.AreEqual(PurchaseResult.NotEnoughDiamonds, account.Buy(Cosmetic("skin_golden")));
+            Assert.AreEqual(PurchaseResult.NotEnoughDiamonds, account.Buy(Cosmetic("skin_frost")));
             Assert.AreEqual(599, account.Coins);
             Assert.AreEqual(44, account.Diamonds);
         }
@@ -184,7 +185,7 @@ namespace FroggedUp.Tests
         [Test]
         public void CosmeticsAreWornAfterBuyingAndSaved()
         {
-            PlayerAccount account = Load(400, 0, 0);
+            PlayerAccount account = Load(400, 0, config.GetTotalExperience(3));
             Assert.IsFalse(account.Wear(Cosmetic("skin_lagoon")));
             Assert.AreEqual(PurchaseResult.Done, account.Buy(Cosmetic("skin_lagoon")));
             Assert.AreEqual(PurchaseResult.AlreadyOwned, account.Buy(Cosmetic("skin_lagoon")));
@@ -195,23 +196,10 @@ namespace FroggedUp.Tests
         }
 
         [Test]
-        public void DailyGiftComesOnceADayEvenWhenTheClockIsTurnedBack()
-        {
-            OfferData gift = config.offers.Find(offer => offer.daily);
-            PlayerAccount account = Load();
-            Assert.AreEqual(PurchaseResult.Done, account.Buy(gift));
-            Assert.AreEqual(PurchaseResult.Unavailable, account.Buy(gift));
-            Assert.AreEqual(gift.coins, account.Coins);
-            day--;
-            Assert.IsFalse(Load().IsAvailable(gift));
-            day += 2;
-            Assert.IsTrue(Load().IsAvailable(gift));
-        }
-
-        [Test]
         public void ExchangingCurrenciesInACircleLosesMoney()
         {
-            OfferData[] coins = config.offers.Where(offer => !offer.daily && offer.coins > 0).ToArray(), diamonds = config.offers.Where(offer => !offer.daily && offer.diamonds > 0).ToArray();
+            OfferData[] sold = config.offers.Where(offer => !offer.NeedsAd && !offer.IsPurchase).ToArray();
+            OfferData[] coins = sold.Where(offer => offer.coins > 0).ToArray(), diamonds = sold.Where(offer => offer.diamonds > 0).ToArray();
             foreach (OfferData a in coins)
             foreach (OfferData b in diamonds)
                 Assert.Less((float)a.coins / a.price.amount * b.diamonds / b.price.amount, 1);
@@ -222,30 +210,30 @@ namespace FroggedUp.Tests
         {
             PlayerAccount account = Load();
             var win = new RunResult { won = true, pondLevel = 1, kills = 100, coins = 300, bossDamage = 1 };
-            RunReward reward = account.CompleteRun(win, Levels);
+            RunReward reward = account.CompleteRun(win);
             Assert.AreEqual(180, reward.experience);
             Assert.AreEqual(config.firstWinDiamonds, reward.diamonds);
             Assert.AreEqual(3, reward.levelAfter);
             CollectionAssert.Contains(reward.unlocked, Unlock("frog_rage"));
             Assert.AreEqual(300 + config.GetLevelCoins(2) + config.GetLevelCoins(3), account.Coins);
-            Assert.AreEqual(2, Load().GetPondLevel(Levels));
-            Assert.AreEqual(config.repeatWinDiamonds, account.CompleteRun(win, Levels).diamonds);
+            Assert.AreEqual(2, Load().PondLevel);
+            Assert.AreEqual(config.repeatWinDiamonds, account.CompleteRun(win).diamonds);
 
             win.pondLevel = Levels;
-            Assert.AreEqual(config.firstWinDiamonds, account.CompleteRun(win, Levels).diamonds);
-            Assert.AreEqual(config.repeatWinDiamonds, account.CompleteRun(win, Levels).diamonds);
-            Assert.AreEqual(Levels, account.GetPondLevel(Levels));
+            Assert.AreEqual(config.firstWinDiamonds, account.CompleteRun(win).diamonds);
+            Assert.AreEqual(config.repeatWinDiamonds, account.CompleteRun(win).diamonds);
+            Assert.AreEqual(Levels + 1, account.PondLevel, "The bosses come back stronger");
         }
 
         [Test]
         public void LossStillPaysAndStaysOnTheLevel()
         {
             PlayerAccount account = Load();
-            RunReward reward = account.CompleteRun(new RunResult { pondLevel = 1, kills = 50, coins = 40, bossDamage = 0.5f }, Levels);
+            RunReward reward = account.CompleteRun(new RunResult { pondLevel = 1, kills = 50, coins = 40, bossDamage = 0.5f });
             Assert.AreEqual(40, reward.experience);
             Assert.AreEqual(0, reward.diamonds);
             Assert.AreEqual(40, account.Coins);
-            Assert.AreEqual(1, account.GetPondLevel(Levels));
+            Assert.AreEqual(1, account.PondLevel);
         }
 
         [Test]
@@ -253,7 +241,7 @@ namespace FroggedUp.Tests
         {
             File.WriteAllText(path, "{\"level\":4}");
             PlayerAccount account = Load();
-            Assert.AreEqual(4, account.GetPondLevel(Levels));
+            Assert.AreEqual(4, account.PondLevel);
             Assert.AreEqual(3 * config.oldWinCoins, account.Coins);
             Assert.AreEqual(3 * config.firstWinDiamonds, account.Diamonds);
             Assert.Greater(account.Level, 1);

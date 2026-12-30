@@ -28,9 +28,13 @@ namespace FroggedUp
         }
 
         /// <summary>Fills the list with different cards. It is only shorter than asked for when nothing at all is left.</summary>
-        public void Deal(int heroLevel, int count, List<RunCard> offer)
+        /// <param name="planned">Dealt first, whatever hero level they need. Can be null.</param>
+        public void Deal(int heroLevel, int count, List<RunCard> offer, IReadOnlyList<RunCard> planned = null)
         {
             offer.Clear();
+            if (planned != null)
+                foreach (RunCard card in planned)
+                    if (offer.Count < count && !offer.Contains(card) && IsAvailable(card, int.MaxValue)) offer.Add(card);
             bool needsFrog = library.guaranteeFirstFrog && !OwnsFrog();
             while (offer.Count < count)
             {

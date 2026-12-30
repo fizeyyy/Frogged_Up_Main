@@ -15,14 +15,16 @@ namespace FroggedUp
         public HeroView View { get; }
         public SwordAttack Sword { get; }
         public HelperSquad Squad { get; }
+        public PondBalance Balance { get; }
 
-        public SpecialContext(CombatServices services, PlayerMotor player, HeroView view, SwordAttack sword, HelperSquad squad)
+        public SpecialContext(CombatServices services, PlayerMotor player, HeroView view, SwordAttack sword, HelperSquad squad, PondBalance balance)
         {
             Services = services;
             Player = player;
             View = view;
             Sword = sword;
             Squad = squad;
+            Balance = balance;
         }
     }
 

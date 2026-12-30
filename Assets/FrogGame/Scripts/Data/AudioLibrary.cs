@@ -8,7 +8,13 @@ namespace FrogGame
     {
         BugTap, BugDeath, TongueAttack, BugEaten, CoinEarned,
         FrogPurchased, UpgradePurchased, FrogDeath, ButtonClick, Reward,
-        StageUp
+        StageUp,
+        // Only used by the 3D game. New ones go to the end, because assets store the number.
+        SwordSwing, SwordHit, CriticalHit, ArmorBlock, Throw, Explosion, Freeze, Pearl,
+        HeroHurt, HeroDeath, HeroRevive, LevelUp, CardChosen, GodReady, GodSlash, WarCry, BladeStorm,
+        BossArrive, BossRoar, BossCharge, BossSlam, BossShoot, BossImpact, BossStunned, BossDefeated,
+        BossShriek, BossBurrow, BossDust, BossBurst, BossWeb, BossSlice, BossFly, BossDive, BossRoll, BossQuake,
+        Bubbles, Victory, Defeat, Denied, Heartbeat, Streak, PageOpen
     }
 
     [CreateAssetMenu(menuName = "Game Data/Config/Audio Library", fileName = "AudioLibrary", order = 24)]
@@ -28,6 +34,8 @@ namespace FrogGame
         }
 
         public AudioClip music;
+        [Tooltip("Optional. Exactly as long as the music, and mixed in when it gets exciting.")]
+        public AudioClip musicLayer;
         [Range(0, 1)] public float musicVolume = 0.5f;
         public List<Entry> sounds = new List<Entry>();
     }

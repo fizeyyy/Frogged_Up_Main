@@ -33,7 +33,7 @@ namespace FroggedUp
 
         private float phase, age, run, swingAge = 10, swingSide, deathAge;
         private bool dead;
-        private float spinLeft, spinAngle, leapSeconds, leapAge = 10;
+        private float spinLeft, spinAngle, leapSeconds, leapAge = 10, shieldLeft;
 
         /// <summary>Whirls around with the sword held out.</summary>
         public void Spin(float seconds) => spinLeft = seconds;
@@ -55,6 +55,14 @@ namespace FroggedUp
         public void ShowHurt() => flash.Play();
         public void ShowDeath() => dead = true;
 
+        /// <summary>Stands up again and glows while nothing can hurt it.</summary>
+        public void ShowRevival(float shieldSeconds)
+        {
+            dead = false;
+            deathAge = 0;
+            shieldLeft = shieldSeconds;
+        }
+
         /// <summary>Falls over backwards. Replaces Tick once the frog is dead.</summary>
         public void TickDeath(float deltaTime)
         {
@@ -75,6 +83,11 @@ namespace FroggedUp
         {
             age += deltaTime;
             flash.Tick(deltaTime);
+            if (shieldLeft > 0)
+            {
+                shieldLeft -= deltaTime;
+                flash.SetState(shieldLeft > 0 ? new Color(1.4f, 1.2f, 0.5f, 0.35f + 0.3f * Mathf.Sin(age * 16)) : Color.clear, false);
+            }
             run = Mathf.MoveTowards(run, speed, deltaTime * 8);
             // One full swing of the legs is two steps.
             phase = Mathf.Repeat(phase + deltaTime * stepRate * Mathf.PI * run, Mathf.PI * 2);

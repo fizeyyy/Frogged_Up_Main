@@ -7,29 +7,24 @@ namespace FroggedUp
     public class BladeStorm : AutoSpecial
     {
         [Header("Blade Storm")]
-        [SerializeField, Min(1)] private int waves = 8;
         [SerializeField, Min(0.02f)] private float interval = 0.2f;
-        [Tooltip("Reach compared with a normal swing.")]
-        [SerializeField, Min(0.1f)] private float reach = 1.35f;
-        [Tooltip("Damage of each wave compared with a normal swing.")]
-        [SerializeField, Min(0)] private float damage = 0.7f;
         [SerializeField, Min(0)] private float knockback = 5f;
-        [SerializeField, Min(0)] private float damagePerLevel = 0.25f;
-        [SerializeField, Min(0)] private float reachPerLevel = 0.08f;
         [SerializeField] private Color color = new Color(0.6f, 0.95f, 1f);
 
         private readonly List<Enemy> found = new List<Enemy>();
         private int wavesLeft;
         private float timer;
 
+        private BladeStormBalance Balance => Context.Balance.bladeStorm;
         public override SpecialKind Kind => SpecialKind.BladeStorm;
+        protected override float Cooldown => Balance.cooldown;
         protected override bool IsActive => wavesLeft > 0;
-        private float Radius => Context.Sword.Range * reach * Growth(reachPerLevel);
+        private float Radius => Context.Sword.Range * Balance.reach * Growth(Balance.reachPerLevel);
 
         protected override bool TryFire()
         {
             if (Context.Services.Enemies.FindNearest(Context.Player.Position, Radius) == null) return false;
-            wavesLeft = Mathf.RoundToInt(waves * Context.Services.Stats.Factor(RunStat.StormDuration));
+            wavesLeft = Mathf.RoundToInt(Balance.waves * Context.Services.Stats.Factor(RunStat.StormDuration));
             timer = 0;
             Context.View.Spin(wavesLeft * interval);
             return true;
@@ -48,7 +43,7 @@ namespace FroggedUp
             foreach (Enemy enemy in found)
                 Context.Services.Enemies.Damage(enemy, new DamageInfo
                 {
-                    kind = AttackKind.Sword, amount = Context.Sword.Damage * damage * Growth(damagePerLevel),
+                    kind = AttackKind.Sword, amount = Context.Sword.Damage * Balance.damage * Growth(Balance.damagePerLevel),
                     direction = enemy.Position - center, knockback = knockback * stats.Factor(RunStat.Knockback)
                 });
         }

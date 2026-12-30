@@ -13,11 +13,15 @@ namespace FroggedUp
         private EnemySystem enemies;
         private PlayerMotor player;
         private Arena arena;
-        private float timer;
+        private float timer, countFactor;
         private int returnIndex;
 
-        public void Initialize(EnemySystem enemySystem, PlayerMotor hero, Arena pond)
+        /// <param name="factor">Multiplies how many bugs come.</param>
+        /// <param name="special">Used instead of the normal bugs, or null.</param>
+        public void Initialize(EnemySystem enemySystem, PlayerMotor hero, Arena pond, float factor, SpawnConfig special = null)
         {
+            countFactor = factor;
+            if (special != null) config = special;
             enemies = enemySystem;
             player = hero;
             arena = pond;
@@ -35,11 +39,11 @@ namespace FroggedUp
             timer -= deltaTime;
             if (timer > 0) return;
             int groupSize = Mathf.Max(1, Mathf.RoundToInt(config.groupSizeOverTime.Evaluate(minutes)));
-            timer += groupSize / Mathf.Max(0.05f, config.bugsPerSecond.Evaluate(minutes));
+            timer += groupSize / Mathf.Max(0.05f, config.bugsPerSecond.Evaluate(minutes) * countFactor);
 
             EnemyData data = Pick(minutes);
             if (data == null || !TryFindPlace(out Vector3 place)) return;
-            int count = Mathf.Min(groupSize, Mathf.RoundToInt(config.maximumAliveOverTime.Evaluate(minutes)) - enemies.Active.Count);
+            int count = Mathf.Min(groupSize, Mathf.RoundToInt(config.maximumAliveOverTime.Evaluate(minutes) * countFactor) - enemies.Active.Count);
             for (int i = 0; i < count; i++)
             {
                 Vector2 scatter = Random.insideUnitCircle * GroupSpread;

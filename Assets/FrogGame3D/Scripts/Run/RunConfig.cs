@@ -20,5 +20,10 @@ namespace FroggedUp
         [Min(0)] public float damagePerPond = 0.2f;
 
         public int LevelCount => bosses.Count;
+        /// <summary>After the last boss the first one comes back, stronger.</summary>
+        /// <param name="level">Starting at 1.</param>
+        public EnemyData GetBoss(int level) => bosses[(level - 1) % bosses.Count];
+        /// <summary>How often the player has beaten all bosses before this level.</summary>
+        public int GetRound(int level) => (level - 1) / bosses.Count;
     }
 }

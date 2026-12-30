@@ -45,6 +45,13 @@ namespace FroggedUp
             check.SetActive(worn);
         }
 
+        /// <summary>Darkens the picture of something the player level does not allow yet.</summary>
+        public void SetLocked(bool locked)
+        {
+            icon.CrossFadeColor(locked ? new Color(0.45f, 0.42f, 0.4f) : Color.white, 0, true, false);
+            band.CrossFadeColor(locked ? new Color(0.6f, 0.58f, 0.55f) : Color.white, 0, true, false);
+        }
+
         public void SetSelected(bool selected)
         {
             if (selected && !selection.enabled) punch.Punch();

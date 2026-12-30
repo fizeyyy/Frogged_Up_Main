@@ -26,6 +26,7 @@ namespace FroggedUp
         private int shown;
 
         public int Choices => cards.Count;
+        public RectTransform GetPlace(int index) => (RectTransform)cards[index].transform;
 
         public void Initialize(Action<int> onChoose)
         {

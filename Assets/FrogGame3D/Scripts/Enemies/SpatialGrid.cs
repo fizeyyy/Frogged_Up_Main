@@ -38,6 +38,7 @@ namespace FroggedUp
             for (int i = 0; i < enemies.Count; i++)
             {
                 items[i] = enemies[i];
+                if (enemies[i].IsHidden) continue;
                 cells[i] = GetCell(enemies[i].Position);
                 int bucket = GetBucket(cells[i]);
                 next[i] = first[bucket];
