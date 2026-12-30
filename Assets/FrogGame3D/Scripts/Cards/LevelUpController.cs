@@ -36,11 +36,17 @@ namespace FroggedUp
             context = cardContext;
             Deck = new CardDeck(library, isAllowed);
             experience.LeveledUp += () => waiting++;
+            context.Squad.Left += frog => Deck.Return(frog.Data);
             panel.Initialize(Choose);
         }
 
         /// <summary>Takes a card without asking, for what the hero brings along from the start.</summary>
-        public void Give(RunCard card) => Deck.Take(card, context);
+        public void Give(RunCard card)
+        {
+            context.IsFromStart = true;
+            Deck.Take(card, context);
+            context.IsFromStart = false;
+        }
 
         /// <summary>Called at the end of a frame, so a level-up never interrupts other systems halfway.</summary>
         public void Tick()

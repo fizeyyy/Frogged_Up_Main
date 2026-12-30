@@ -10,6 +10,7 @@ namespace FroggedUp
         private const float CrowdRadius = 2.2f;
         private const int CrowdSamples = 8;
         private const float CrashSeconds = 0.55f, CrashHeight = 4f;
+        private const float LeaveSeconds = 0.5f, EndingSeconds = 6f;
 
         [SerializeField] private HelperAttack attack;
         [SerializeField] private Transform visual;
@@ -37,6 +38,9 @@ namespace FroggedUp
         private float crashAge;
         private Vector3 crashTarget;
         private System.Action<Vector3> crashLanded;
+        private float stay, stayLeft, leaveAge;
+        /// <summary>Null when the frog stays until the end.</summary>
+        private FrogTimer timer;
 
         public HelperFrogData Data { get; private set; }
         public float Damage => Data.damage * services.Stats.Factor(RunStat.FrogDamage);
@@ -53,6 +57,27 @@ namespace FroggedUp
             age = Random.value * 10;
             attack.Initialize(this, combat);
             Animate(0);
+        }
+
+        /// <summary>The time it stays is over, and it has finished its attack.</summary>
+        public bool IsTimeOver => timer != null && stayLeft <= 0 && !crashing && !attack.IsBusy;
+
+        /// <summary>Lets the frog leave after a while.</summary>
+        public void LimitStay(float seconds, FrogTimer ring)
+        {
+            stay = stayLeft = seconds;
+            timer = ring;
+            timer.Show(transform.position, 1, false);
+        }
+
+        /// <summary>Jumps out of the picture. Returns true when it is gone.</summary>
+        public bool TickLeaving(float deltaTime)
+        {
+            if (timer != null) Destroy(timer.gameObject);
+            timer = null;
+            leaveAge += deltaTime;
+            Animate(deltaTime);
+            return leaveAge >= LeaveSeconds;
         }
 
         /// <summary>Leaps onto a place in a high arc. Afterwards it hops back by itself.</summary>
@@ -87,6 +112,12 @@ namespace FroggedUp
         public void Tick(Vector3 place, float deltaTime, float attackSpeed)
         {
             spawnAge += deltaTime;
+            if (timer != null)
+            {
+                stayLeft -= deltaTime;
+                timer.Show(transform.position, stayLeft / stay, stayLeft < EndingSeconds);
+                if (stayLeft <= 0) attackSpeed = 0;
+            }
             if (crashing)
             {
                 TickCrash(deltaTime);
@@ -206,6 +237,9 @@ namespace FroggedUp
             float drop = Mathf.Clamp01(spawnAge / 0.4f);
             float leap = crashing ? Mathf.Sin(Mathf.Clamp01(crashAge / CrashSeconds) * Mathf.PI) : 0;
             float height = air * hopHeight + leap * CrashHeight + (1 - drop * drop) * 7;
+            // And they go the same way.
+            float leave = Mathf.Clamp01(leaveAge / LeaveSeconds);
+            height += leave * leave * 12;
             float stretch = air * 0.18f - recoil * 0.22f + Mathf.Sin(age * 2.8f) * 0.025f;
             visual.localPosition = Vector3.up * (height / transform.lossyScale.y);
             visual.localRotation = Quaternion.Euler(-air * 14 + (crashing ? Mathf.Clamp01(crashAge / CrashSeconds) * 360 : 0), 0, 0);

@@ -14,7 +14,13 @@ namespace FroggedUp
         [Tooltip("Seconds of the hero's movement the frogs jump ahead, so they do not trail behind.")]
         [SerializeField, Min(0)] private float lead = 0.3f;
 
+        [Header("Frogs that stay for a while")]
+        [Tooltip("Copied for every frog with a time limit.")]
+        [SerializeField] private FrogTimer timerPrefab;
+
         private readonly List<HelperFrog> frogs = new List<HelperFrog>();
+        /// <summary>On their way out. They no longer count.</summary>
+        private readonly List<HelperFrog> leaving = new List<HelperFrog>();
         private CombatServices services;
         private PlayerMotor player;
         private Arena arena;
@@ -24,6 +30,8 @@ namespace FroggedUp
         public float AttackBoost { get; set; } = 1;
         /// <summary>A frog joined.</summary>
         public event Action<HelperFrog> Joined;
+        /// <summary>The time of a frog is over. It is no longer part of the squad.</summary>
+        public event Action<HelperFrog> Left;
 
         public void Initialize(CombatServices combat, PlayerMotor hero, Arena pond)
         {
@@ -43,12 +51,14 @@ namespace FroggedUp
         public bool CanAdd(HelperFrogData data) => Count(data) < data.maximumCount;
 
         /// <summary>The first frog of a kind unlocks it; further ones strengthen it. Returns false at the maximum.</summary>
-        public bool Add(HelperFrogData data)
+        /// <param name="staysForever">Otherwise it leaves after the time in its data.</param>
+        public bool Add(HelperFrogData data, bool staysForever)
         {
             if (!CanAdd(data)) return false;
             HelperFrog frog = Instantiate(data.prefab, transform);
             frogs.Add(frog);
             frog.Initialize(data, services, arena, arena.Clamp(GetPlace(frogs.Count - 1), 0.5f));
+            if (!staysForever && data.staySeconds > 0) frog.LimitStay(data.staySeconds, Instantiate(timerPrefab, transform));
             Joined?.Invoke(frog);
             return true;
         }
@@ -57,6 +67,21 @@ namespace FroggedUp
         public void Tick(float deltaTime, bool mayAttack)
         {
             for (int i = 0; i < frogs.Count; i++) frogs[i].Tick(arena.Clamp(GetPlace(i), 0.5f), deltaTime, mayAttack ? AttackBoost : 0);
+            for (int i = frogs.Count - 1; i >= 0; i--)
+            {
+                HelperFrog frog = frogs[i];
+                if (!frog.IsTimeOver) continue;
+                frogs.RemoveAt(i);
+                leaving.Add(frog);
+                Left?.Invoke(frog);
+            }
+            for (int i = leaving.Count - 1; i >= 0; i--)
+            {
+                if (!leaving[i].TickLeaving(deltaTime)) continue;
+                // Its last bombs still land, because they only need its values.
+                Destroy(leaving[i].gameObject);
+                leaving.RemoveAt(i);
+            }
         }
 
         /// <summary>Evenly spread, starting behind the hero. The outer ring fills up once the inner one is full.</summary>

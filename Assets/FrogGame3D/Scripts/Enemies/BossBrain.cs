@@ -255,7 +255,7 @@ namespace FroggedUp
             }
             foreach (BossMove move in moves) move.TickLeftovers(deltaTime);
             if (state != State.Charge && !(state == State.Special && special.IsAway)) KeepHeroOutside();
-            if (shots != null) shots.Tick(world.Player.Position, world.Player.BodyRadius, deltaTime);
+            if (shots != null) shots.Tick(world.Player.Position, deltaTime);
             rig.Tick(isWalking, state is State.AimCharge or State.AimSlam or State.AimVolley or State.Barrage or State.Summon or State.Roar or State.Special, deltaTime);
         }
 
@@ -391,8 +391,7 @@ namespace FroggedUp
             }
             self.Tilt = -12 * Mathf.Clamp01(progress * 2);
             direction = self.transform.forward;
-            Vector3 end = world.Arena.Clamp(self.Position + direction * plannedLength, self.Data.bodyRadius);
-            chargeDistance = Vector3.Distance(self.Position, end);
+            chargeDistance = world.Arena.GetRoom(self.Position, direction, self.Data.bodyRadius, plannedLength);
             telegraph.ShowStrip(self.Position, direction, chargeDistance + self.Data.bodyRadius, self.Data.bodyRadius * 2, progress);
             if (progress < 1) return;
             telegraph.Hide();
@@ -406,9 +405,7 @@ namespace FroggedUp
             self.Tilt = 16;
             isWalking = true;
             float left = chargeDistance - Vector3.Distance(chargeStart, self.Position), step = Mathf.Min(chargeSpeed * deltaTime, left);
-            // Looks at the whole step, so a slow frame cannot jump over the hero.
-            float along = Mathf.Clamp(Vector3.Dot(toHero, direction), 0, step);
-            bool hit = (toHero - direction * along).magnitude <= self.Data.bodyRadius + world.Player.BodyRadius * 0.6f;
+            bool hit = Telegraph.HitsOnStrip(toHero, direction, 0, step, self.Data.bodyRadius * 2, out float along);
             MoveTo(self.Position + direction * (hit ? along : step));
             if (hit && world.Health.IsAlive)
             {

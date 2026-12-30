@@ -27,6 +27,18 @@ namespace FroggedUp
             card.Apply(context);
         }
 
+        /// <summary>A frog left: its card can be dealt again, and cards that need this frog no longer appear.</summary>
+        public void Return(HelperFrogData frog)
+        {
+            foreach (RunCard card in levels.Keys)
+            {
+                if (card is not HelperCard helper || helper.frog != frog) continue;
+                if (levels[card] > 1) levels[card]--;
+                else levels.Remove(card);
+                return;
+            }
+        }
+
         /// <summary>Fills the list with different cards. It is only shorter than asked for when nothing at all is left.</summary>
         /// <param name="planned">Dealt first, whatever hero level they need. Can be null.</param>
         public void Deal(int heroLevel, int count, List<RunCard> offer, IReadOnlyList<RunCard> planned = null)

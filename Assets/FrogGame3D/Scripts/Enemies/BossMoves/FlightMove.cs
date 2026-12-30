@@ -109,8 +109,7 @@ namespace FroggedUp
                 diveLength = ToHero.magnitude + overshoot;
             }
             direction = Self.transform.forward;
-            Vector3 end = World.Arena.Clamp(Self.Position + direction * diveLength, Self.Data.bodyRadius);
-            float length = Flat(end - Self.Position).magnitude;
+            float length = World.Arena.GetRoom(Self.Position, direction, Self.Data.bodyRadius, diveLength);
             GetMark(0).ShowStrip(Self.Position, direction, length + width / 2, width, progress);
             if (progress < 1) return;
             HideMarks();
@@ -124,9 +123,7 @@ namespace FroggedUp
         private void Dive(float deltaTime)
         {
             float distance = Mathf.Min(diveSpeed * deltaTime, diveLength - travelled);
-            // Looks at the whole step, so a slow frame cannot jump over the hero.
-            float along = Mathf.Clamp(Vector3.Dot(ToHero, direction), 0, distance);
-            if (!hasHit && (ToHero - direction * along).magnitude <= Self.Data.bodyRadius + World.Player.BodyRadius * 0.6f)
+            if (!hasHit && Telegraph.HitsOnStrip(ToHero, direction, 0, distance, Self.Data.bodyRadius * 2, out _))
             {
                 hasHit = true;
                 Brain.Hit(damage, direction * push);

@@ -23,5 +23,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 993f2bb53ea60814bbf7b27f3566ff8d, type: 2}
   stat: 14
   amount: 0.15
-  description: 'Spin Cut, Big Croak and Frog Rain come {0}% sooner'
+  description: '{1}: ready {0}% sooner'
+  mentions:
+  - card: {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
+    word: Spin Cut
+  - card: {fileID: 11400000, guid: 131809a46eae9794384e934d7162b2ef, type: 2}
+    word: Big Croak
+  - card: {fileID: 11400000, guid: 993f2bb53ea60814bbf7b27f3566ff8d, type: 2}
+    word: Frog Rain
   maximumLevel: 4

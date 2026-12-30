@@ -23,5 +23,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
   stat: 10
   amount: 0.15
-  description: Bombs, frost and gold reach {0}% further
+  description: '+{0}% area for {1}'
+  mentions:
+  - card: {fileID: 11400000, guid: 1316cb755bc85234490640996eedafd2, type: 2}
+    word: bombs
+  - card: {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
+    word: frost
+  - card: {fileID: 11400000, guid: 8106a4d77a789e0458f5d8fe081266ca, type: 2}
+    word: gold
   maximumLevel: 4

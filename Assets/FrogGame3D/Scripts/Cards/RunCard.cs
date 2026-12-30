@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ namespace FroggedUp
         public HelperSquad Squad { get; }
         public PlayerHealth Health { get; }
         public HeroSpecials Specials { get; }
+        /// <summary>The card is what the hero brings along from the start, so its frog has no time limit.</summary>
+        public bool IsFromStart { get; set; }
 
         public CardContext(RunStats stats, HelperSquad squad, PlayerHealth health, HeroSpecials specials)
         {
@@ -41,7 +44,8 @@ namespace FroggedUp
         /// <summary>How often it can be taken in one run.</summary>
         public abstract int MaximumLevel { get; }
         /// <param name="nextLevel">The level the card would reach, starting at 1.</param>
-        public abstract string Describe(int nextLevel);
+        /// <param name="isOwned">Whether a card was taken in this run, so that a text never mentions a frog that is not there.</param>
+        public abstract string Describe(int nextLevel, Predicate<RunCard> isOwned);
         public abstract void Apply(CardContext context);
     }
 }

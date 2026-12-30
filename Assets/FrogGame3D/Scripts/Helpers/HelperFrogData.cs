@@ -35,5 +35,7 @@ namespace FroggedUp
         [Header("Squad")]
         [Tooltip("How many frogs of this kind can follow the hero at once.")]
         [Min(1)] public int maximumCount = 3;
+        [Tooltip("Seconds a frog from a card stays. 0 = until the end of the battle. The frog the hero starts with always stays.")]
+        [Min(0)] public float staySeconds = 60f;
     }
 }

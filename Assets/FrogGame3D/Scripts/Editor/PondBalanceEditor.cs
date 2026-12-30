@@ -59,7 +59,8 @@ namespace FroggedUp.EditorTools
         };
         private static readonly Column[] FrogColumns =
         {
-            new Column("damage", "Damage"), new Column("attackInterval", "Seconds"), new Column("range", "Range"), new Column("maximumCount", "Max")
+            new Column("damage", "Damage"), new Column("attackInterval", "Seconds"), new Column("range", "Range"), new Column("maximumCount", "Max"),
+            new Column("staySeconds", "Stays s")
         };
         private static readonly Column[] FrogAttackColumns =
         {
@@ -166,7 +167,7 @@ namespace FroggedUp.EditorTools
             if (Section("Helper frogs", true))
             {
                 List<HelperFrogData> frogs = library.cards.OfType<HelperCard>().Select(card => card.frog).Where(frog => frog != null).ToList();
-                Table(frogs.Select(frog => ToRow(frog, frog.displayName)), FrogColumns, "Seconds = time between attacks. Max = frogs of this kind in one battle.");
+                Table(frogs.Select(frog => ToRow(frog, frog.displayName)), FrogColumns, "Seconds = time between attacks. Max = frogs of this kind at once. Stays = seconds a frog from a card stays, 0 = the whole battle.");
                 EditorGUILayout.Space(4);
                 Table(frogs.Select(frog => Part<HelperAttack>(frog.prefab, frog.displayName)), FrogAttackColumns, "What is special about each attack. Gold, Blast and Frost are sizes.");
             }

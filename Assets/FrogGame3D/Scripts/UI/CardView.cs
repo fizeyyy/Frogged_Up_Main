@@ -22,15 +22,16 @@ namespace FroggedUp
 
         public void Initialize(Action clicked) => button.onClick.AddListener(() => clicked());
 
-        /// <param name="ownedLevel">0 when the card is new in this run.</param>
-        public void Show(RunCard card, int ownedLevel, Color color)
+        public void Show(RunCard card, CardDeck deck, Color color)
         {
+            // 0 when the card is new in this run.
+            int ownedLevel = deck.GetLevel(card);
             band.color = levelTag.color = color;
             icon.sprite = card.icon;
             icon.enabled = card.icon != null;
             title.text = card.title;
             paper.SetActive(card is HelperCard);
-            description.text = card.Describe(ownedLevel + 1);
+            description.text = card.Describe(ownedLevel + 1, other => deck.GetLevel(other) > 0);
             bool repeatable = card.MaximumLevel == int.MaxValue;
             level.text = repeatable ? "" : ownedLevel == 0 ? "NEW" : ownedLevel + 1 >= card.MaximumLevel ? "MAX" : $"LV {ownedLevel + 1}";
             level.color = ownedLevel == 0 ? newColor : levelColor;

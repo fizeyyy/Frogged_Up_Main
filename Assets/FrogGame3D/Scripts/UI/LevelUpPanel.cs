@@ -47,7 +47,7 @@ namespace FroggedUp
             {
                 bool used = i < shown;
                 cards[i].gameObject.SetActive(used);
-                if (used) cards[i].Show(offer[i], deck.GetLevel(offer[i]), categoryColors[(int)offer[i].category]);
+                if (used) cards[i].Show(offer[i], deck, categoryColors[(int)offer[i].category]);
             }
             age = 0;
             gameObject.SetActive(true);

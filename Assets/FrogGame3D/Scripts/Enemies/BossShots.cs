@@ -79,7 +79,7 @@ namespace FroggedUp
             }
         }
 
-        public void Tick(Vector3 hero, float heroRadius, float deltaTime)
+        public void Tick(Vector3 hero, float deltaTime)
         {
             for (int i = active.Count - 1; i >= 0; i--)
             {
@@ -87,7 +87,7 @@ namespace FroggedUp
                 float before = shot.age;
                 shot.age = Mathf.Min(shot.age + deltaTime, shot.seconds);
                 if (shot.mark != null) Fall(shot, hero);
-                else Fly(shot, before, hero, heroRadius);
+                else Fly(shot, before, hero);
                 if (shot.age < shot.seconds) continue;
                 Release(shot);
                 active.RemoveAt(i);
@@ -101,14 +101,15 @@ namespace FroggedUp
             active.Clear();
         }
 
-        private void Fly(Shot shot, float before, Vector3 hero, float heroRadius)
+        private void Fly(Shot shot, float before, Vector3 hero)
         {
             Place(shot.model, shot.start + shot.direction * (shot.age * shot.speed) + Vector3.up * FlyHeight, shot.direction);
             Vector3 toHero = hero - shot.start;
             toHero.y = 0;
-            // Looks at the whole step, so a slow frame cannot jump over the hero.
-            float along = Mathf.Clamp(Vector3.Dot(toHero, shot.direction), before * shot.speed, shot.age * shot.speed);
-            if ((toHero - shot.direction * along).magnitude <= shot.radius + heroRadius * 0.6f) Hurt(shot, shot.direction * 6);
+            // The tip must not reach past the end of the mark.
+            float last = shot.seconds * shot.speed - shot.radius;
+            if (Telegraph.HitsOnStrip(toHero, shot.direction, Mathf.Min(before * shot.speed, last), Mathf.Min(shot.age * shot.speed, last), shot.radius * 2, out _))
+                Hurt(shot, shot.direction * 6);
         }
 
         private void Fall(Shot shot, Vector3 hero)

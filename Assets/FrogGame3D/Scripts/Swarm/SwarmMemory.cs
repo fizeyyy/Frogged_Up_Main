@@ -29,6 +29,8 @@ namespace FroggedUp
         public float GetDamage(AttackKind kind) => damage[(int)kind];
 
         public event Action Adapted;
+        /// <summary>The frog with the attack that bubbles were weak to has left, so new ones are weak to another.</summary>
+        public event Action WeaknessChanged;
 
         public void Initialize(SwarmBalance swarmBalance, EnemySystem enemies, HelperSquad helperSquad)
         {
@@ -39,6 +41,14 @@ namespace FroggedUp
             {
                 // Damage beyond the last bit of health was wasted and taught nobody anything.
                 if ((int)hit.kind < Kinds) damage[(int)hit.kind] += hit.amount + Mathf.Min(0, enemy.Health);
+            };
+            squad.Left += _ =>
+            {
+                if (!HasAdapted || Owns(Weakness)) return;
+                int next = FindNeglected((int)Resisted);
+                if (next < 0) return;
+                Weakness = (AttackKind)next;
+                WeaknessChanged?.Invoke();
             };
             enemies.Spawned += enemy =>
             {
@@ -59,24 +69,32 @@ namespace FroggedUp
         public void Adapt()
         {
             left = balance.seconds;
-            int favourite = -1, neglected = -1;
+            int favourite = -1;
             for (int i = 0; i < Kinds; i++)
             {
                 // Never the same attack twice in a row, so no build stays blocked.
                 if (!Owns((AttackKind)i) || HasAdapted && i == (int)Resisted) continue;
                 if (favourite < 0 || damage[i] > damage[favourite]) favourite = i;
             }
-            for (int i = 0; i < Kinds; i++)
-            {
-                if (i == favourite || !Owns((AttackKind)i)) continue;
-                if (neglected < 0 || damage[i] < damage[neglected]) neglected = i;
-            }
+            int neglected = FindNeglected(favourite);
             if (favourite < 0 || neglected < 0) return;
             Resisted = (AttackKind)favourite;
             Weakness = (AttackKind)neglected;
             HasAdapted = true;
             Array.Clear(damage, 0, Kinds);
             Adapted?.Invoke();
+        }
+
+        /// <summary>The owned attack that did the least damage, or -1.</summary>
+        private int FindNeglected(int except)
+        {
+            int neglected = -1;
+            for (int i = 0; i < Kinds; i++)
+            {
+                if (i == except || !Owns((AttackKind)i)) continue;
+                if (neglected < 0 || damage[i] < damage[neglected]) neglected = i;
+            }
+            return neglected;
         }
 
         private bool Owns(AttackKind kind)

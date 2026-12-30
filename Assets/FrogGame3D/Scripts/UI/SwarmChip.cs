@@ -22,6 +22,7 @@ namespace FroggedUp
                 weakness.sprite = palette.GetIcon(swarm.Weakness);
                 gameObject.SetActive(true);
             };
+            swarm.WeaknessChanged += () => weakness.sprite = palette.GetIcon(swarm.Weakness);
             gameObject.SetActive(false);
         }
 

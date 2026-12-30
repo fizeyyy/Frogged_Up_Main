@@ -42,6 +42,19 @@ namespace FroggedUp
             Show(center, Quaternion.LookRotation(Vector3.down, direction), new Vector2(width, length), 1, progress);
         }
 
+        /// <summary>
+        /// Whether something that moves along a strip hits the hero on a part of its way. Only the hero's middle counts, like in a circle:
+        /// whoever stands beside the mark is safe.
+        /// </summary>
+        /// <param name="toHero">From the start of the way, flat on the ground.</param>
+        /// <param name="along">Where on the way the hero is hit.</param>
+        public static bool HitsOnStrip(Vector3 toHero, Vector3 direction, float from, float to, float width, out float along)
+        {
+            // Looks at the whole part, so a slow frame cannot jump over the hero.
+            along = Mathf.Clamp(Vector3.Dot(toHero, direction), from, to);
+            return (toHero - direction * along).magnitude <= width / 2;
+        }
+
         public void Hide() => gameObject.SetActive(false);
 
         private void Show(Vector3 center, Quaternion rotation, Vector2 size, float strip, float progress, float inner = 0, float cone = 1)

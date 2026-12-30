@@ -21,6 +21,17 @@ namespace FroggedUp
             return transform.position + offset;
         }
 
+        /// <summary>How far something can go straight on before it reaches the shore.</summary>
+        /// <param name="direction">Flat and 1 long.</param>
+        public float GetRoom(Vector3 from, Vector3 direction, float margin, float maximum)
+        {
+            Vector3 offset = from - transform.position;
+            offset.y = 0;
+            float limit = Mathf.Max(0, radius - margin), towards = Vector3.Dot(offset, direction);
+            float root = towards * towards - offset.sqrMagnitude + limit * limit;
+            return root <= 0 ? 0 : Mathf.Clamp(Mathf.Sqrt(root) - towards, 0, maximum);
+        }
+
         private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.cyan;

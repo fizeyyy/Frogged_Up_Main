@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace FroggedUp
@@ -13,7 +14,7 @@ namespace FroggedUp
         [Range(0, 1)] public float share = 0.3f;
 
         public override int MaximumLevel => int.MaxValue;
-        public override string Describe(int nextLevel) => points > 0
+        public override string Describe(int nextLevel, Predicate<RunCard> isOwned) => points > 0
             ? $"Restores {points} health"
             : $"Restores {Mathf.RoundToInt(share * 100)}% of your health";
         public override void Apply(CardContext context) => context.Health.Heal(points > 0 ? points : context.Health.Maximum * share);

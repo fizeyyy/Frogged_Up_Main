@@ -22,3 +22,4 @@ MonoBehaviour:
   targeting: 0
   attackKind: 2
   maximumCount: 3
+  staySeconds: 60

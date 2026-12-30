@@ -89,6 +89,7 @@ namespace FroggedUp
                 ShowRing(frog.transform.position, 1.6f, Color.white, 10);
                 sounds.Play(SoundId.FrogPurchased);
             };
+            squad.Left += frog => ShowRing(frog.transform.position, 1.6f, Color.white, 10);
             pickups.CoinsCollected += _ => sounds.Play(SoundId.CoinEarned);
             pickups.ExperienceCollected += _ => sounds.Play(SoundId.Pearl);
             swarm.Adapted += () => sounds.Play(SoundId.Bubbles);

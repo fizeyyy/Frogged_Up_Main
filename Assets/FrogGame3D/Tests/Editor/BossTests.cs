@@ -57,6 +57,39 @@ namespace FroggedUp.Tests
         }
 
         [Test]
+        public void StandingBesideTheMarkIsSafe()
+        {
+            const float width = 3.5f;
+            for (float along = 0; along <= 10; along += 0.5f)
+            {
+                Assert.IsTrue(Telegraph.HitsOnStrip(new Vector3(width / 2 - 0.05f, 0, along), Vector3.forward, 0, 10, width, out _));
+                Assert.IsFalse(Telegraph.HitsOnStrip(new Vector3(width / 2 + 0.05f, 0, along), Vector3.forward, 0, 10, width, out _));
+            }
+            Assert.IsFalse(Telegraph.HitsOnStrip(new Vector3(0, 0, 10 + width / 2 + 0.05f), Vector3.forward, 0, 10, width, out _), "Past the end");
+        }
+
+        [Test]
+        public void StraightAttacksStopAtTheShore()
+        {
+            var arena = new GameObject("Arena").AddComponent<Arena>();
+            try
+            {
+                const float margin = 1.75f;
+                Assert.AreEqual(5, arena.GetRoom(Vector3.zero, Vector3.forward, margin, 5), 0.001f);
+                for (int angle = 0; angle < 360; angle += 15)
+                {
+                    Vector3 from = Vector3.right * (arena.Radius - margin - 1), direction = Quaternion.Euler(0, angle, 0) * Vector3.forward;
+                    Vector3 end = from + direction * arena.GetRoom(from, direction, margin, 13);
+                    Assert.Less(Vector3.Distance(end, arena.Clamp(end, margin)), 0.001f, $"Leaves the strip at {angle} degrees");
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(arena.gameObject);
+            }
+        }
+
+        [Test]
         public void BossesComeBackStronger()
         {
             var balance = ScriptableObject.CreateInstance<PondBalance>();

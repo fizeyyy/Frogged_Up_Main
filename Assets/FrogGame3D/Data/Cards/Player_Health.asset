@@ -15,7 +15,7 @@ MonoBehaviour:
   title: Small Fly
   icon: {fileID: 21300000, guid: 102a97a89ef1f91438f86aabdad77d58, type: 3}
   category: 1
-  weight: 1
+  weight: 2.5
   minimumHeroLevel: 1
   requiresAny: []
   points: 10
