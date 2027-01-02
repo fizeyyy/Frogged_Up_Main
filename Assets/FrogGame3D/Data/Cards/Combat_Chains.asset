@@ -22,4 +22,7 @@ MonoBehaviour:
   stat: 13
   amount: 1
   description: Common Frogs chain to {0} more bug
+  mentions: []
+  trains:
+  - {fileID: 11400000, guid: e86209f158d42e1428b4069af6d1b4fa, type: 2}
   maximumLevel: 3

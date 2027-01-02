@@ -22,4 +22,7 @@ MonoBehaviour:
   stat: 9
   amount: 1
   description: Speed Frogs throw {0} more shuriken
+  mentions: []
+  trains:
+  - {fileID: 11400000, guid: 508de11b026b63e4f8d8d4636a438458, type: 2}
   maximumLevel: 2

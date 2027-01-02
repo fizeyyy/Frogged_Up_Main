@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc5a82a258d57446b8c5f9ced9a3952, type: 3}
+  m_Name: Look_Hero
+  m_EditorClassIdentifier: 
+  body: {fileID: 4300000, guid: 2b919a824752baf47ad218a1f94abe89, type: 2}
+  cape: {fileID: 4300000, guid: ff6a652683592fa4480722b170232796, type: 2}
+  leftArm: {fileID: 4300000, guid: 39fea8b87e7e142488e5383140ad0508, type: 2}
+  swordArm: {fileID: 4300000, guid: 21bf9b7c83e122f4d9e2f250d862f9e6, type: 2}
+  leftLeg: {fileID: 4300000, guid: 73799c4b2f2c98e4dbafa519c099cda9, type: 2}
+  rightLeg: {fileID: 4300000, guid: dc3dbfc1319dd6e4d8b589d033285526, type: 2}
+  helmet: {fileID: 0}
+  leftWing: {fileID: 0}
+  rightWing: {fileID: 0}
+  hasCape: 1
+  capeColor: {r: 0.9098039, g: 0.21960784, b: 0.18039216, a: 1}
+  capeFolds: {r: 0.7058824, g: 0.13725491, b: 0.16862746, a: 1}
+  blade: {r: 0.8352941, g: 0.88235295, b: 0.91764706, a: 1}
+  glow: {r: 0, g: 0, b: 0, a: 1}

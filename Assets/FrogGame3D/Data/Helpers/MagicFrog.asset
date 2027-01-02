@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.HelperFrogData
   displayName: Magic Frog
   role: FREEZER
-  icon: {fileID: 21300000, guid: 9ae0852fd74a630449061a56a48732a9, type: 3}
+  icon: {fileID: 21300000, guid: 482cbb840e2d4144e9afcbc344502ee2, type: 3}
   prefab: {fileID: 6837371079634824329, guid: 0097264f48f39f74091fe9e906f26522, type: 3}
   damage: 9
   attackInterval: 2.3

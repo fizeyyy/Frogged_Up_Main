@@ -13,6 +13,8 @@ namespace FroggedUp
         private readonly List<Enemy> around = new List<Enemy>();
 
         protected override int ExtraChains => 0;
+        protected override float DamageFactor => 1;
+        public override float SpeedFactor => Services.Stats.Factor(RunStat.GoldenSpeed);
 
         protected override void BeforeHit(Enemy enemy)
         {

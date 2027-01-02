@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cc5a82a258d57446b8c5f9ced9a3952, type: 3}
+  m_Name: Look_Winged
+  m_EditorClassIdentifier: 
+  body: {fileID: 4300000, guid: 49c192364512832429894608be2a021f, type: 2}
+  cape: {fileID: 4300000, guid: eccbd07ce6f1f2e4a8baaf798882ad55, type: 2}
+  leftArm: {fileID: 4300000, guid: 6658c5e2c40d0f848934b6bac53f8fcb, type: 2}
+  swordArm: {fileID: 4300000, guid: d97d4cc5eb4385e44a05ddd1d95bb988, type: 2}
+  leftLeg: {fileID: 4300000, guid: e76f584ac040f13429286bc1b41d3e7a, type: 2}
+  rightLeg: {fileID: 4300000, guid: fc31ae7484ae3fd469e7b4f84826dcfa, type: 2}
+  helmet: {fileID: 4300000, guid: a7777c1c03417f94d99b48fd321a23b6, type: 2}
+  leftWing: {fileID: 4300000, guid: 006c8f32199653b4fbbc0918edd06e8a, type: 2}
+  rightWing: {fileID: 4300000, guid: 3c9df78e02be2ac4d8aa6d7031e2489c, type: 2}
+  hasCape: 1
+  capeColor: {r: 0.91764706, g: 0.9411765, b: 0.98039216, a: 1}
+  capeFolds: {r: 0.7254902, g: 0.78431374, b: 0.87058824, a: 1}
+  blade: {r: 0.55, g: 1.05, b: 1.35, a: 1}
+  glow: {r: 0.1, g: 0.55, b: 0.9, a: 1}

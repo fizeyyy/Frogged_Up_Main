@@ -149,6 +149,14 @@ namespace FroggedUp
             Coins += whole;
         }
 
+        /// <summary>Spends gold collected in this battle. What is left is paid at the end. Returns false when there is not enough.</summary>
+        public bool TrySpend(int amount)
+        {
+            if (IsOver || amount < 0 || Coins < amount) return false;
+            Coins -= amount;
+            return true;
+        }
+
         /// <summary>Saved at once, so leaving on the result screen still counts.</summary>
         private void Pay()
         {

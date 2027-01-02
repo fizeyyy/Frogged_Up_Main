@@ -190,7 +190,7 @@ namespace FroggedUp
         private void TryOn(CosmeticData item)
         {
             CosmeticData Pick(CosmeticSlot slot) => item.slot == slot ? item : Account.GetWorn(slot);
-            Context.Stage.Outfit.Wear(Pick(CosmeticSlot.Skin), Pick(CosmeticSlot.Hat), Pick(CosmeticSlot.Cape), Pick(CosmeticSlot.Blade));
+            Context.Stage.Outfit.Wear(Account.Look, Pick(CosmeticSlot.Skin), Pick(CosmeticSlot.Hat), Pick(CosmeticSlot.Cape), Pick(CosmeticSlot.Blade));
         }
 
         private void Act()

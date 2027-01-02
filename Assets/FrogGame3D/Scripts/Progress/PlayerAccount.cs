@@ -144,6 +144,9 @@ namespace FroggedUp
             }
         }
 
+        /// <summary>The model of the main frog at its rank.</summary>
+        public HeroLook Look => Config.ranks[RankIndex].look;
+
         /// <summary>Position in the config's ranks.</summary>
         public int RankIndex
         {

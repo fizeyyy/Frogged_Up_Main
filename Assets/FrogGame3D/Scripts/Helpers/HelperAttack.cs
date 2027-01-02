@@ -11,6 +11,9 @@ namespace FroggedUp
         /// <summary>While true, the frog does not start another attack.</summary>
         public virtual bool IsBusy => false;
 
+        /// <summary>From cards for this kind of frog only. 2 = twice as fast.</summary>
+        public virtual float SpeedFactor => 1;
+
         public virtual void Initialize(HelperFrog frog, CombatServices services)
         {
             Frog = frog;

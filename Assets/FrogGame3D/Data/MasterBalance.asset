@@ -49,6 +49,11 @@ MonoBehaviour:
     damage: 22
     damagePerLevel: 0.3
     radius: 2.3
+  frogLevels:
+    cardsPerLevel: 5
+    prices: 2c01000058020000
+    staySeconds: 30
+    damage: 0.2
   swarm:
     firstSeconds: 75
     seconds: 60

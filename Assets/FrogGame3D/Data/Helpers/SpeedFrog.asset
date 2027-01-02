@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.HelperFrogData
   displayName: Speed Frog
   role: SHOOTER
-  icon: {fileID: 21300000, guid: 45227c36f79f74245bcb5c882131747a, type: 3}
+  icon: {fileID: 21300000, guid: d4b3573446a82794faa26a2657389417, type: 3}
   prefab: {fileID: 7779905848669429162, guid: efa532333129b74488e964d8e7541b8d, type: 3}
   damage: 7
   attackInterval: 0.85

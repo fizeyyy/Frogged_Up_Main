@@ -33,6 +33,19 @@ namespace FroggedUp
         /// <summary>The time of a frog is over. It is no longer part of the squad.</summary>
         public event Action<HelperFrog> Left;
 
+        /// <summary>Levels of the frogs. Null = all stay as they are.</summary>
+        public FrogTraining Training { get; private set; }
+
+        public void UseTraining(FrogTraining training)
+        {
+            Training = training;
+            training.LeveledUp += data =>
+            {
+                foreach (HelperFrog frog in frogs)
+                    if (frog.Data == data) frog.SetLevel(training.GetLevel(data), training.GetDamageFactor(data), training.ExtraStay);
+            };
+        }
+
         public void Initialize(CombatServices combat, PlayerMotor hero, Arena pond)
         {
             services = combat;
@@ -58,7 +71,9 @@ namespace FroggedUp
             HelperFrog frog = Instantiate(data.prefab, transform);
             frogs.Add(frog);
             frog.Initialize(data, services, arena, arena.Clamp(GetPlace(frogs.Count - 1), 0.5f));
-            if (!staysForever && data.staySeconds > 0) frog.LimitStay(data.staySeconds, Instantiate(timerPrefab, transform));
+            float stay = Training != null ? Training.GetStay(data) : data.staySeconds;
+            if (!staysForever && stay > 0) frog.LimitStay(stay, Instantiate(timerPrefab, transform));
+            if (Training != null) frog.SetLevel(Training.GetLevel(data), Training.GetDamageFactor(data), 0);
             Joined?.Invoke(frog);
             return true;
         }

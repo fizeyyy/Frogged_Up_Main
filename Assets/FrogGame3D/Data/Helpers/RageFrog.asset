@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.HelperFrogData
   displayName: Rage Frog
   role: BOMBER
-  icon: {fileID: 21300000, guid: bb5c244afce1a5f4ba253c0f29fbdadf, type: 3}
+  icon: {fileID: 21300000, guid: be26eaa79d4654d4abdb7dbf3cdf47b6, type: 3}
   prefab: {fileID: 3272197683160551885, guid: 7a5dba2c998136d49b2f924693b17ce6, type: 3}
   damage: 26
   attackInterval: 2.6

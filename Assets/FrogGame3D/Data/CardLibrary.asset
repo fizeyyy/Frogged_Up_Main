@@ -32,12 +32,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 50735ef3630ba634c9da22a4d64045a1, type: 2}
   - {fileID: 11400000, guid: 2ff71f06dfb54664692c2267964674c2, type: 2}
   - {fileID: 11400000, guid: 17fdbb3df4b609b49a3e3981aa3ac8b9, type: 2}
+  - {fileID: 11400000, guid: b5b770ced003bc04e90a7d024f345542, type: 2}
+  - {fileID: 11400000, guid: 746df3b4f7ec99f42b20b6a66e82cab4, type: 2}
+  - {fileID: 11400000, guid: 06f44b1eaefbc2247be3ee88d3c4c19e, type: 2}
   - {fileID: 11400000, guid: 6bf43626e8dd12e438540cc2dffc1c93, type: 2}
   - {fileID: 11400000, guid: 131809a46eae9794384e934d7162b2ef, type: 2}
   - {fileID: 11400000, guid: 993f2bb53ea60814bbf7b27f3566ff8d, type: 2}
   - {fileID: 11400000, guid: 5e3327254ad9db848a3a796ddc230317, type: 2}
   - {fileID: 11400000, guid: df8ac8c119f8e88448f08bc14dddf753, type: 2}
   - {fileID: 11400000, guid: ebf20a23640f12349981b1715ce88ef9, type: 2}
+  chances: {fileID: 11400000, guid: 978d7c278e8ae3b45a1920876bd4bab0, type: 2}
   fallback: {fileID: 11400000, guid: e1a3576a8fb82d94caf44066a0fd9af9, type: 2}
   maximumPerCategory: 2
   guaranteeFirstFrog: 1

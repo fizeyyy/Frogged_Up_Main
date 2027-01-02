@@ -11,6 +11,8 @@ namespace FroggedUp
         public string title;
         [Tooltip("Upgrade levels bought in total.")]
         [Min(0)] public int upgrades;
+        [Tooltip("The model of the frog from this rank on.")]
+        public HeroLook look;
         [Tooltip("Paid once, when the rank is reached.")]
         [Min(0)] public int diamonds;
     }

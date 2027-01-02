@@ -34,7 +34,7 @@ namespace FroggedUp
                 away.y = 0;
                 Services.Enemies.Damage(enemy, new DamageInfo
                 {
-                    kind = AttackKind.Explosion, amount = Frog.Damage,
+                    kind = AttackKind.Explosion, amount = Frog.Damage * Services.Stats.Factor(RunStat.BombDamage),
                     direction = away.sqrMagnitude > 0.001f ? away : Vector3.forward, knockback = push
                 });
             }

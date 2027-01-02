@@ -66,6 +66,19 @@ namespace FroggedUp
     }
 
     [Serializable]
+    public class FrogLevelBalance
+    {
+        [Tooltip("Cards for a frog until its next level can be bought.")]
+        [Min(1)] public int cardsPerLevel = 5;
+        [Tooltip("Gold of the battle for level 2, level 3 and so on. The number of prices decides the highest level.")]
+        public int[] prices = { 300, 600 };
+        [Tooltip("Seconds a frog from a card stays longer with every level.")]
+        [Min(0)] public float staySeconds = 30;
+        [Tooltip("0.2 = 20% more damage with every level. Also helps the frog that stays all battle.")]
+        [Min(0)] public float damage = 0.2f;
+    }
+
+    [Serializable]
     public class SwarmBalance
     {
         [Tooltip("Seconds until the swarm adapts for the first time.")]
@@ -113,6 +126,8 @@ namespace FroggedUp
         public BladeStormBalance bladeStorm = new BladeStormBalance();
         public WarCryBalance warCry = new WarCryBalance();
         public FrogStormBalance frogStorm = new FrogStormBalance();
+        [Tooltip("Levels of the helper frogs. They last for one battle.")]
+        public FrogLevelBalance frogLevels = new FrogLevelBalance();
         [Tooltip("The swarm learns to resist the attack the player uses most.")]
         public SwarmBalance swarm = new SwarmBalance();
 

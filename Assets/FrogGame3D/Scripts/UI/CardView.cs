@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,8 +18,12 @@ namespace FroggedUp
         [SerializeField] private GameObject paper;
         [SerializeField] private TMP_Text description;
         [SerializeField] private TMP_Text level;
+        [Tooltip("How far the frog of this card is on its way to the next level.")]
+        [SerializeField] private TMP_Text training;
         [SerializeField] private Color newColor = new Color(0.95f, 0.45f, 0.1f);
         [SerializeField] private Color levelColor = new Color(0.35f, 0.4f, 0.45f);
+
+        private readonly List<HelperFrogData> trained = new List<HelperFrogData>();
 
         public void Initialize(Action clicked) => button.onClick.AddListener(() => clicked());
 
@@ -31,7 +36,10 @@ namespace FroggedUp
             icon.enabled = card.icon != null;
             title.text = card.title;
             paper.SetActive(card is HelperCard);
-            description.text = card.Describe(ownedLevel + 1, other => deck.GetLevel(other) > 0);
+            description.text = card.Describe(ownedLevel + 1, deck);
+            deck.FindTrained(card, trained);
+            training.text = string.Join("   ", trained.ConvertAll(frog =>
+                $"{frog.displayName} {Mathf.Min(deck.Training.GetPoints(frog) + 1, deck.Training.PointsNeeded)}/{deck.Training.PointsNeeded}"));
             bool repeatable = card.MaximumLevel == int.MaxValue;
             level.text = repeatable ? "" : ownedLevel == 0 ? "NEW" : ownedLevel + 1 >= card.MaximumLevel ? "MAX" : $"LV {ownedLevel + 1}";
             level.color = ownedLevel == 0 ? newColor : levelColor;

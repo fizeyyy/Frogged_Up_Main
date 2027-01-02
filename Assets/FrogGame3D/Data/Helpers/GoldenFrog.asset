@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.HelperFrogData
   displayName: Golden Frog
   role: GOLD MAKER
-  icon: {fileID: 21300000, guid: 1868d212f6d4eea4ab2c1eeb3434c794, type: 3}
+  icon: {fileID: 21300000, guid: b5cbe8cbd232f8e4b91067039cca9608, type: 3}
   prefab: {fileID: 3279980147197956767, guid: 4c678a6f44338fe459ff71f5eb4f5baa, type: 3}
   damage: 6
   attackInterval: 1.7

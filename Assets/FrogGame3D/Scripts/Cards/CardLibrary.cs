@@ -8,6 +8,8 @@ namespace FroggedUp
     public class CardLibrary : ScriptableObject
     {
         public List<RunCard> cards = new List<RunCard>();
+        [Tooltip("How often each group of cards comes up. Empty = only the weights of the cards count.")]
+        public CardChances chances;
         [Tooltip("Offered when fewer upgrades than choices are left.")]
         public RunCard fallback;
         [Tooltip("Cards of the same category in one offer, while others are available.")]

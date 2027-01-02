@@ -49,6 +49,7 @@ namespace FroggedUp
         [SerializeField] private SpecialsBar specialsBar;
         [SerializeField] private GodSlashButton godButton;
         [SerializeField] private KillStreak streak;
+        [SerializeField] private FrogOffers frogOffers;
         [SerializeField] private DangerOverlay danger;
         [SerializeField] private SettingsPanel pause;
 
@@ -87,7 +88,21 @@ namespace FroggedUp
             godSlash.Initialize(specialContext);
             experience.Initialize(balance.heroLevels, pickups);
             levelUps.Initialize(experience, new CardContext(stats, squad, health, specials), account.IsAvailable);
+            // The tutorial battles teach enough without it.
+            FrogTraining training = battle == null ? new FrogTraining(balance.frogLevels, frog => squad.Count(frog) > 0, run.TrySpend) : null;
+            if (training != null)
+            {
+                squad.UseTraining(training);
+                levelUps.Deck.Training = training;
+                training.LeveledUp += data =>
+                {
+                    foreach (HelperFrog frog in squad.Frogs)
+                        if (frog.Data == data) feedback.ShowFrogLevel(frog.transform.position);
+                };
+            }
+            frogOffers.Initialize(training, run, feedback);
             outfit.Wear(account);
+            hud.HatHeight = outfit.HatHeight;
             feedback.SlashColor = account.GetWorn(CosmeticSlot.Blade).color;
             hud.Initialize(run, health, experience, followCamera.GetComponent<Camera>(), account.GetWorn(CosmeticSlot.Skin).icon);
             run.CanRevive = () => ads.HasRewarded;
@@ -164,6 +179,7 @@ namespace FroggedUp
             swarmChip.Tick();
             specialsBar.Tick();
             godButton.Tick();
+            frogOffers.Tick();
             bubbles.Draw();
         }
     }

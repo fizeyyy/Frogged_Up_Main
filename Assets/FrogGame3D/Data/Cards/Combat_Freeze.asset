@@ -22,4 +22,7 @@ MonoBehaviour:
   stat: 12
   amount: 0.25
   description: Bugs stay frozen {0}% longer
+  mentions: []
+  trains:
+  - {fileID: 11400000, guid: a455597e06a559344bdfab973e013d3a, type: 2}
   maximumLevel: 4

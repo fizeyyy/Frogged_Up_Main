@@ -11,6 +11,7 @@ namespace FroggedUp
         [SerializeField] private LevelUpPanel panel;
 
         private readonly List<RunCard> offer = new List<RunCard>();
+        private readonly List<HelperFrogData> trained = new List<HelperFrogData>();
         private ExperienceSystem experience;
         private CardContext context;
         private int waiting;
@@ -65,6 +66,8 @@ namespace FroggedUp
             RunCard card = offer[index];
             if (Filter != null && !Filter(card)) return;
             Deck.Take(card, context);
+            Deck.FindTrained(card, trained);
+            foreach (HelperFrogData frog in trained) Deck.Training.AddPoint(frog);
             Chosen?.Invoke(card);
             if (waiting > 0) ShowNext();
             else Close();

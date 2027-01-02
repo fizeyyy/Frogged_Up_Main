@@ -377,7 +377,7 @@ namespace FroggedUp.EditorTools
                 {
                     if (item.slot == CosmeticSlot.Blade) continue;
                     CosmeticData Pick(CosmeticSlot slot) => item.slot == slot ? item : Plain(slot);
-                    void Dress(GameObject hero) => hero.GetComponent<HeroOutfit>().Wear(Pick(CosmeticSlot.Skin), Pick(CosmeticSlot.Hat), Pick(CosmeticSlot.Cape), Pick(CosmeticSlot.Blade));
+                    void Dress(GameObject hero) => hero.GetComponent<HeroOutfit>().Wear(config.ranks[0].look, Pick(CosmeticSlot.Skin), Pick(CosmeticSlot.Hat), Pick(CosmeticSlot.Cape), Pick(CosmeticSlot.Blade));
                     string picture = "Shop_" + item.name;
                     if (item.slot == CosmeticSlot.Skin) Photograph(picture, "Hero", new Vector3(0, 1.32f, 0), 1.08f, 158, 10, Dress);
                     else if (item.slot == CosmeticSlot.Hat) Photograph(picture, "Hero", new Vector3(0, 1.98f, 0), 0.9f, 158, 10, Dress);

@@ -38,12 +38,14 @@ namespace FroggedUp
         private float crashAge;
         private Vector3 crashTarget;
         private System.Action<Vector3> crashLanded;
-        private float stay, stayLeft, leaveAge;
+        private const float GrowthPerLevel = 0.12f;
+        private float stay, stayLeft, leaveAge, levelDamage = 1;
+        private Vector3 normalScale;
         /// <summary>Null when the frog stays until the end.</summary>
         private FrogTimer timer;
 
         public HelperFrogData Data { get; private set; }
-        public float Damage => Data.damage * services.Stats.Factor(RunStat.FrogDamage);
+        public float Damage => Data.damage * levelDamage * services.Stats.Factor(RunStat.FrogDamage);
         public Vector3 MouthPosition => mouth.position;
 
         public void Initialize(HelperFrogData data, CombatServices combat, Arena pond, Vector3 position)
@@ -68,6 +70,18 @@ namespace FroggedUp
             stay = stayLeft = seconds;
             timer = ring;
             timer.Show(transform.position, 1, false);
+        }
+
+        /// <summary>Makes it stronger and a little larger.</summary>
+        /// <param name="extraStay">Seconds added to the time it has left. Changes nothing for a frog that stays until the end.</param>
+        public void SetLevel(int level, float damageFactor, float extraStay)
+        {
+            if (normalScale == Vector3.zero) normalScale = transform.localScale;
+            transform.localScale = normalScale * (1 + GrowthPerLevel * (level - 1));
+            levelDamage = damageFactor;
+            if (timer == null) return;
+            stay += extraStay;
+            stayLeft += extraStay;
         }
 
         /// <summary>Jumps out of the picture. Returns true when it is gone.</summary>
@@ -142,7 +156,7 @@ namespace FroggedUp
                 cooldown = 0.12f;
                 return;
             }
-            cooldown = Data.attackInterval / services.Stats.Factor(RunStat.FrogAttackSpeed);
+            cooldown = Data.attackInterval / (services.Stats.Factor(RunStat.FrogAttackSpeed) * attack.SpeedFactor);
             Vector3 direction = target.Position - transform.position;
             direction.y = 0;
             if (direction.sqrMagnitude > 0.001f) look = Quaternion.LookRotation(direction);

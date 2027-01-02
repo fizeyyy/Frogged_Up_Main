@@ -31,6 +31,9 @@ namespace FroggedUp
         private Camera view;
         private int shownSeconds = -1, shownKills = -1, shownCoins = -1, shownLevel = -1, shownHealth = -1;
 
+        /// <summary>Moves the health bar up, above what the main frog wears.</summary>
+        public float HatHeight { get; set; }
+
         public void Initialize(RunController runController, PlayerHealth playerHealth, ExperienceSystem experienceSystem, Camera worldCamera, Sprite heroPortrait)
         {
             portrait.sprite = heroPortrait;
@@ -83,7 +86,7 @@ namespace FroggedUp
             }
             healthFill.color = healthColors.Evaluate(share);
             healthTrail.fillAmount = Mathf.Max(share, Mathf.MoveTowards(healthTrail.fillAmount, share, deltaTime * 0.5f));
-            healthBar.position = view.WorldToScreenPoint(health.transform.position + healthOffset);
+            healthBar.position = view.WorldToScreenPoint(health.transform.position + healthOffset + Vector3.up * HatHeight);
             if (healthBar.gameObject.activeSelf != health.IsAlive) healthBar.gameObject.SetActive(health.IsAlive);
         }
 

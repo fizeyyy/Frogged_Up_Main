@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -44,8 +43,10 @@ namespace FroggedUp
         /// <summary>How often it can be taken in one run.</summary>
         public abstract int MaximumLevel { get; }
         /// <param name="nextLevel">The level the card would reach, starting at 1.</param>
-        /// <param name="isOwned">Whether a card was taken in this run, so that a text never mentions a frog that is not there.</param>
-        public abstract string Describe(int nextLevel, Predicate<RunCard> isOwned);
+        /// <param name="deck">Knows what was taken in this run, so that a text never mentions a frog that is not there.</param>
+        public abstract string Describe(int nextLevel, CardDeck deck);
+        /// <summary>Whether it is made for this kind of frog and counts for its next level.</summary>
+        public virtual bool Trains(HelperFrogData frog) => false;
         public abstract void Apply(CardContext context);
     }
 }

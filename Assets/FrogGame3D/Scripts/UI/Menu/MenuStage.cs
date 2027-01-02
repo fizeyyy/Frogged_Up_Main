@@ -21,6 +21,9 @@ namespace FroggedUp
         [SerializeField] private float backTurn = 150f;
         [SerializeField, Min(0.1f)] private float speed = 9f;
 
+        private const float CelebrationSeconds = 0.9f;
+
+        private float celebration = CelebrationSeconds;
         private Vector3 farPosition;
         private float farSize, frontAngle, zoom;
         private BossRig boss;
@@ -40,6 +43,9 @@ namespace FroggedUp
             boss = Instantiate(bossData.prefab, bossPlace).GetComponent<BossRig>();
         }
 
+        /// <summary>The frog has a new model: it jumps and spins around once.</summary>
+        public void Celebrate() => celebration = 0;
+
         private void Update()
         {
             zoom = Mathf.Lerp(zoom, IsClose ? 1 : 0, 1 - Mathf.Exp(-speed * Time.deltaTime));
@@ -53,7 +59,15 @@ namespace FroggedUp
             if (showBoss) boss.Tick(false, false, Time.deltaTime);
             hero.localScale = new Vector3(1, 1 + Mathf.Sin(Time.time * 4) * 0.025f, 1);
             Quaternion turn = Quaternion.Euler(0, frontAngle + (ShowsBack ? backTurn : 0), 0);
-            hero.localRotation = Quaternion.Slerp(hero.localRotation, turn, 1 - Mathf.Exp(-speed * Time.deltaTime));
+            if (celebration >= CelebrationSeconds)
+            {
+                hero.localRotation = Quaternion.Slerp(hero.localRotation, turn, 1 - Mathf.Exp(-speed * Time.deltaTime));
+                return;
+            }
+            celebration += Time.deltaTime;
+            float t = Mathf.Clamp01(celebration / CelebrationSeconds);
+            hero.localRotation = turn * Quaternion.Euler(0, 360 * FrogGame.Easing.OutCubic(t), 0);
+            hero.localScale *= 1 + 0.25f * Mathf.Sin(t * Mathf.PI);
         }
     }
 }

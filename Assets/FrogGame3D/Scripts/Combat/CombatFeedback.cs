@@ -174,6 +174,17 @@ namespace FroggedUp
             };
         }
 
+        public void PlayDenied() => sounds.Play(SoundId.Denied);
+        /// <summary>A frog can reach its next level.</summary>
+        public void PlayOffer() => sounds.Play(SoundId.PageOpen);
+
+        public void ShowFrogLevel(Vector3 position)
+        {
+            ShowRing(position, 2.2f, levelUpColor, 24);
+            sounds.Play(SoundId.LevelUp);
+            Haptics.Play(HapticStrength.Medium);
+        }
+
         public void PlayTongue() => sounds.Play(SoundId.TongueAttack);
         public void PlayThrow() => sounds.Play(SoundId.Throw);
         public void PlayFreeze() => sounds.Play(SoundId.Freeze);

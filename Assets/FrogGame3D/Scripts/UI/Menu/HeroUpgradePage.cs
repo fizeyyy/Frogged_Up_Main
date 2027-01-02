@@ -30,6 +30,8 @@ namespace FroggedUp
             }
             Account.RankedUp += reached =>
             {
+                Context.Stage.Outfit.Wear(Account);
+                Context.Stage.Celebrate();
                 Context.Sounds.Play(SoundId.StageUp);
                 Context.Toast.Show($"You're a {reached.title} now. +{reached.diamonds} diamonds", true);
             };

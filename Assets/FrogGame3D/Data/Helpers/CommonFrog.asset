@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: FrogGame3D::FroggedUp.HelperFrogData
   displayName: Common Frog
   role: CHAINER
-  icon: {fileID: 21300000, guid: bd144b3e9386da742b763f958b50c54d, type: 3}
+  icon: {fileID: 21300000, guid: 4feaa6996ddafbf47bd4df751f69f85b, type: 3}
   prefab: {fileID: 5836819435106447514, guid: 7ac4f0021d86e7543bd2adff7844d553, type: 3}
   damage: 10
   attackInterval: 1.5

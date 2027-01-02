@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace FroggedUp
@@ -14,7 +13,7 @@ namespace FroggedUp
         [SerializeField, Min(1)] private int maximumLevel = 5;
 
         public override int MaximumLevel => maximumLevel;
-        public override string Describe(int nextLevel, Predicate<RunCard> isOwned) => nextLevel <= 1 ? unlockText : upgradeText;
+        public override string Describe(int nextLevel, CardDeck deck) => nextLevel <= 1 ? unlockText : upgradeText;
         public override void Apply(CardContext context) => context.Specials.Upgrade(special);
     }
 }

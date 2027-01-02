@@ -25,17 +25,21 @@ namespace FroggedUp
         [TextArea] public string description = "+{0}%";
         [Tooltip("What {1} lists. Only the words of cards taken in this run are shown.")]
         public List<Mention> mentions = new List<Mention>();
+        [Tooltip("Counts for the next level of these frogs. Leave empty for upgrades that help all frogs or the hero.")]
+        public List<HelperFrogData> trains = new List<HelperFrogData>();
         [SerializeField, Min(1)] private int maximumLevel = 5;
 
         public override int MaximumLevel => maximumLevel;
 
-        public override string Describe(int nextLevel, Predicate<RunCard> isOwned) => string.Format(CultureInfo.InvariantCulture, description,
-            Mathf.RoundToInt(RunStats.IsPoints(stat) ? amount : amount * 100), ListMentions(isOwned));
+        public override string Describe(int nextLevel, CardDeck deck) => string.Format(CultureInfo.InvariantCulture, description,
+            Mathf.RoundToInt(RunStats.IsPoints(stat) ? amount : amount * 100), ListMentions(deck));
+
+        public override bool Trains(HelperFrogData frog) => trains.Contains(frog);
 
         /// <summary>Such as "bombs, frost and gold".</summary>
-        private string ListMentions(Predicate<RunCard> isOwned)
+        private string ListMentions(CardDeck deck)
         {
-            List<string> words = mentions.FindAll(mention => isOwned(mention.card)).ConvertAll(mention => mention.word);
+            List<string> words = mentions.FindAll(mention => deck.GetLevel(mention.card) > 0).ConvertAll(mention => mention.word);
             if (words.Count < 2) return string.Concat(words);
             int last = words.Count - 1;
             return $"{string.Join(", ", words.GetRange(0, last))} and {words[last]}";

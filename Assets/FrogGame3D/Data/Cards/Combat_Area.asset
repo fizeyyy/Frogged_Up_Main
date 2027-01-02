@@ -23,7 +23,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9dff5997bb66a704697db7747aa25448, type: 2}
   stat: 10
   amount: 0.15
-  description: '+{0}% area for {1}'
+  description: +{0}% area for {1}
   mentions:
   - card: {fileID: 11400000, guid: 1316cb755bc85234490640996eedafd2, type: 2}
     word: bombs
@@ -31,4 +31,8 @@ MonoBehaviour:
     word: frost
   - card: {fileID: 11400000, guid: 8106a4d77a789e0458f5d8fe081266ca, type: 2}
     word: gold
+  trains:
+  - {fileID: 11400000, guid: 6a7e7cd6ee8b00c42a65470c70b9e105, type: 2}
+  - {fileID: 11400000, guid: a455597e06a559344bdfab973e013d3a, type: 2}
+  - {fileID: 11400000, guid: 63b979427642708418e84ad0740a520d, type: 2}
   maximumLevel: 4

@@ -9,7 +9,8 @@ namespace FroggedUp
         FrogDamage, FrogAttackSpeed,
         ShurikenDamage, ShurikenCount, Area, Knockback, FreezeDuration, Chains,
         SpecialSpeed, StormDuration, GodCharge,
-        CoinGain
+        CoinGain,
+        BombDamage, TongueDamage, GoldenSpeed
     }
 
     /// <summary>

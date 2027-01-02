@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace FroggedUp
@@ -15,8 +14,9 @@ namespace FroggedUp
         [TextArea] public string furtherText = "One more joins you";
 
         public override int MaximumLevel => frog.maximumCount;
-        public override string Describe(int nextLevel, Predicate<RunCard> isOwned) => (nextLevel <= 1 ? unlockText : furtherText)
-            + (frog.staySeconds > 0 ? $"\nStays {Mathf.RoundToInt(frog.staySeconds)} seconds" : "");
+        public override string Describe(int nextLevel, CardDeck deck) => (nextLevel <= 1 ? unlockText : furtherText)
+            + (deck.GetStay(frog) > 0 ? $"\nStays {Mathf.RoundToInt(deck.GetStay(frog))} seconds" : "");
+        public override bool Trains(HelperFrogData kind) => kind == frog;
         public override void Apply(CardContext context) => context.Squad.Add(frog, context.IsFromStart);
     }
 }

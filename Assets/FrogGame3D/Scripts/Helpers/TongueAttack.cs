@@ -37,6 +37,9 @@ namespace FroggedUp
         /// <summary>From cards. The golden tongue does not chain.</summary>
         protected virtual int ExtraChains => Mathf.RoundToInt(Services.Stats.Bonus(RunStat.Chains));
 
+        /// <summary>From cards for the Common Frog.</summary>
+        protected virtual float DamageFactor => Services.Stats.Factor(RunStat.TongueDamage);
+
         public override void Initialize(HelperFrog frog, CombatServices services)
         {
             base.Initialize(frog, services);
@@ -90,7 +93,7 @@ namespace FroggedUp
                 BeforeHit(enemy);
                 Services.Enemies.Damage(enemy, new DamageInfo
                 {
-                    kind = AttackKind.Tongue, amount = Frog.Damage * (hits.Count > 1 ? chainDamage : 1),
+                    kind = AttackKind.Tongue, amount = Frog.Damage * DamageFactor * (hits.Count > 1 ? chainDamage : 1),
                     direction = position - Frog.transform.position, knockback = 2 * Services.Stats.Factor(RunStat.Knockback)
                 });
                 Enemy next = hits.Count <= maximumChains ? FindNext(position) : null;

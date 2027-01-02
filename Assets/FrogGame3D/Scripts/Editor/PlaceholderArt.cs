@@ -11,7 +11,7 @@ namespace FroggedUp.EditorTools
     {
         private const string Folder = "Assets/FrogGame3D/Art/Meshes/";
 
-        private static readonly Color Green = Hex("6FBF3F"), Belly = Hex("E4F2B0"), White = Hex("FFFFFF"), Black = Hex("14141C"),
+        internal static readonly Color Green = Hex("6FBF3F"), Belly = Hex("E4F2B0"), White = Hex("FFFFFF"), Black = Hex("14141C"),
             Blush = Hex("F08A80"), Cape = Hex("E8382E"), DarkCape = Hex("B4232B"), Steel = Hex("D5E1EA"), DarkSteel = Hex("6B7685"),
             Pad = Hex("58A83E"), PadLight = Hex("7CC653"), Petal = Hex("FFB3D1"), PetalCore = Hex("FFD75E"),
             Reed = Hex("4F9440"), Cattail = Hex("8A5A34"), Stone = Hex("8E98A6"), StoneLight = Hex("ABB5C0"), Moss = Hex("6FAE4B"),
@@ -30,7 +30,20 @@ namespace FroggedUp.EditorTools
             BuildShots();
             BuildIconShapes();
             HatArt.Build();
+            HeroLookArt.Build();
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>The head of the main frog, the same at every rank.</summary>
+        internal static void AddHead(MeshSculptor body)
+        {
+            body.Ball(new Vector3(0, 1.17f, 0.04f), new Vector3(0.56f, 0.36f, 0.46f), Green, default, 18)
+                .Ball(new Vector3(0, 1.06f, 0.47f), new Vector3(0.24f, 0.022f, 0.05f), Black);
+            foreach (float side in new[] { -1f, 1f })
+                body.Ball(new Vector3(side * 0.3f, 1.47f, 0.1f), new Vector3(0.21f, 0.21f, 0.2f), Green)
+                    .Ball(new Vector3(side * 0.31f, 1.51f, 0.2f), new Vector3(0.155f, 0.16f, 0.14f), White)
+                    .Ball(new Vector3(side * 0.3f, 1.54f, 0.31f), new Vector3(0.085f, 0.095f, 0.06f), Black)
+                    .Ball(new Vector3(side * 0.4f, 1.12f, 0.36f), new Vector3(0.09f, 0.055f, 0.05f), Blush);
         }
 
         private static void BuildHero()
@@ -38,14 +51,8 @@ namespace FroggedUp.EditorTools
             var body = new MeshSculptor()
                 .Ball(new Vector3(0, 0.55f, 0), new Vector3(0.36f, 0.4f, 0.32f), Green)
                 .Ball(new Vector3(0, 0.53f, 0.09f), new Vector3(0.27f, 0.32f, 0.26f), Belly)
-                .Ball(new Vector3(0, 0.9f, 0), new Vector3(0.4f, 0.12f, 0.36f), Cape)
-                .Ball(new Vector3(0, 1.17f, 0.04f), new Vector3(0.56f, 0.36f, 0.46f), Green, default, 18)
-                .Ball(new Vector3(0, 1.06f, 0.47f), new Vector3(0.24f, 0.022f, 0.05f), Black);
-            foreach (float side in new[] { -1f, 1f })
-                body.Ball(new Vector3(side * 0.3f, 1.47f, 0.1f), new Vector3(0.21f, 0.21f, 0.2f), Green)
-                    .Ball(new Vector3(side * 0.31f, 1.51f, 0.2f), new Vector3(0.155f, 0.16f, 0.14f), White)
-                    .Ball(new Vector3(side * 0.3f, 1.54f, 0.31f), new Vector3(0.085f, 0.095f, 0.06f), Black)
-                    .Ball(new Vector3(side * 0.4f, 1.12f, 0.36f), new Vector3(0.09f, 0.055f, 0.05f), Blush);
+                .Ball(new Vector3(0, 0.9f, 0), new Vector3(0.4f, 0.12f, 0.36f), Cape);
+            AddHead(body);
             Save(body, "Hero_Body");
 
             // Limbs and cape start at their joint, so they can simply be rotated.

@@ -34,18 +34,23 @@ MonoBehaviour:
   ranks:
   - title: Hero Frog
     upgrades: 0
+    look: {fileID: 11400000, guid: 2a9fc39113d73314a87813fc9337e539, type: 2}
     diamonds: 0
   - title: Squire Frog
     upgrades: 8
+    look: {fileID: 11400000, guid: 6f76c5ca00cd7ae46bcb96c56784d909, type: 2}
     diamonds: 15
   - title: Knight Frog
     upgrades: 22
+    look: {fileID: 11400000, guid: 1f68617357cf196459fe4709659d76ac, type: 2}
     diamonds: 25
   - title: Winged Frog
     upgrades: 45
+    look: {fileID: 11400000, guid: eedba0646352fae43b3a095e336f9664, type: 2}
     diamonds: 40
   - title: Legend Frog
     upgrades: 75
+    look: {fileID: 11400000, guid: cb8ec9635ae06a942b26305e54e1e962, type: 2}
     diamonds: 80
   cosmetics:
   - {fileID: 11400000, guid: 356b4ddfe416f6249a340c8fbd6b1e94, type: 2}

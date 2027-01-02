@@ -22,4 +22,7 @@ MonoBehaviour:
   stat: 8
   amount: 0.25
   description: +{0}% shuriken damage
+  mentions: []
+  trains:
+  - {fileID: 11400000, guid: 508de11b026b63e4f8d8d4636a438458, type: 2}
   maximumLevel: 4
